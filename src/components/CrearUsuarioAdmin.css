@@ -34,6 +34,13 @@
   margin-bottom: 0.9rem;
 }
 
+.crear-usuario-archivo {
+  max-width: 56rem;
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
 .crear-usuario-usuario {
   display: flex;
   align-items: center;

@@ -26,6 +26,7 @@ import { ImportarProductosCSV } from './ImportarProductosCSV';
 import { DescargarPublicacionesActivas } from './DescargarPublicacionesActivas';
 import { CargaApifyAdmin } from './CargaApifyAdmin';
 import { CrearUsuarioAdmin } from './CrearUsuarioAdmin';
+import { DirectorioTalleresGruasAdmin } from './DirectorioTalleresGruasAdmin';
 import { VisorMostrador } from './VisorMostrador';
 import {
   aplicarTerminosTextoABusquedaTiendas,
@@ -154,6 +155,7 @@ type AdminTab =
   | 'descarga_publicaciones'
   | 'apify'
   | 'crear_usuario'
+  | 'directorio_talleres_gruas'
   | 'talleres'
   | 'gruas'
   | 'compradores';
@@ -242,6 +244,7 @@ function etiquetaPestañaAdmin(t: AdminTab): string {
     descarga_publicaciones: 'Descarga de publicaciones activas',
     apify: 'Apify',
     crear_usuario: 'Crear usuario',
+    directorio_talleres_gruas: 'Crear talleres y grúas',
     talleres: 'Talleres',
     gruas: 'Grúas',
     compradores: 'Compradores',
@@ -3660,6 +3663,7 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
           <button type="button" className={`dashboard-menu-item ${tab === 'descarga_publicaciones' ? 'activo' : ''}`} onClick={() => setTab('descarga_publicaciones')}>Descarga de publicaciones activas</button>
           <button type="button" className={`dashboard-menu-item ${tab === 'apify' ? 'activo' : ''}`} onClick={() => setTab('apify')}>Apify</button>
           <button type="button" className={`dashboard-menu-item ${tab === 'crear_usuario' ? 'activo' : ''}`} onClick={() => setTab('crear_usuario')}>Crear usuario</button>
+          <button type="button" className={`dashboard-menu-item ${tab === 'directorio_talleres_gruas' ? 'activo' : ''}`} onClick={() => setTab('directorio_talleres_gruas')}>Crear talleres y grúas</button>
           <button type="button" className={`dashboard-menu-item ${tab === 'talleres' ? 'activo' : ''}`} onClick={() => setTab('talleres')}>Talleres</button>
           <button type="button" className={`dashboard-menu-item ${tab === 'gruas' ? 'activo' : ''}`} onClick={() => setTab('gruas')}>Grúas</button>
           <button type="button" className={`dashboard-menu-item ${tab === 'compradores' ? 'activo' : ''}`} onClick={() => setTab('compradores')}>Compradores</button>
@@ -5262,6 +5266,10 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
               )}
 
               {tab === 'crear_usuario' && <CrearUsuarioAdmin onCreado={() => void cargar()} />}
+
+              {tab === 'directorio_talleres_gruas' && (
+                <DirectorioTalleresGruasAdmin onImportado={() => void cargar()} />
+              )}
 
               {tab === 'talleres' && (
                 <section className="dashboard-seccion">
