@@ -26,10 +26,30 @@ export function esRestoTelefonoValido(restoTel: string): boolean {
   return /^\d{7}$/.test(restoTel.replace(/\D/g, ''));
 }
 
+/**
+ * Número como se marca en Venezuela: 0 + código de área + 7 dígitos.
+ * Acepta el guardado sin el 0 (414…, 212…) y el internacional 58…
+ */
+export function telefonoNacionalVenezuela(telefono: string | null | undefined): string | null {
+  let digits = String(telefono ?? '').replace(/\D/g, '');
+  if (!digits) return null;
+  if (digits.startsWith('58') && (digits.length === 12 || digits.length === 13)) {
+    digits = digits.slice(2);
+  }
+  if (digits.length === 10 && /^[24]/.test(digits)) {
+    digits = `0${digits}`;
+  }
+  if ((digits.length === 10 || digits.length === 11) && digits.startsWith('0')) return digits;
+  return null;
+}
+
 /** Teléfono guardado (código + número, típicamente 11 dígitos en VE). */
 export function esTelefonoVenezuelaValido(telefono: string | null | undefined): boolean {
   const digits = String(telefono ?? '').replace(/\D/g, '');
-  return digits.length >= 10 && digits.length <= 11 && digits.startsWith('0');
+  if ((digits.length === 10 || digits.length === 11) && digits.startsWith('0')) return true;
+  if (digits.length === 10 && /^[24]/.test(digits)) return true;
+  if (digits.startsWith('58') && (digits.length === 12 || digits.length === 13)) return true;
+  return false;
 }
 
 /** RIF en formulario: tipo + número/texto; al menos un carácter alfanumérico. */

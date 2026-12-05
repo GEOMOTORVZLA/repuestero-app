@@ -1,4 +1,4 @@
-import { esTelefonoVenezuelaValido, esRestoTelefonoValido } from './validarDatosNegocio';
+import { esTelefonoVenezuelaValido, esRestoTelefonoValido, telefonoNacionalVenezuela } from './validarDatosNegocio';
 import { urlWhatsAppGeomotor } from './linkWhatsAppGeomotor';
 
 export type TelefonosNegocio = {
@@ -19,7 +19,7 @@ function digitos(valor: string | null | undefined): string {
 }
 
 export function formatearTelefonoVisible(telefono: string): string {
-  const d = digitos(telefono);
+  const d = telefonoNacionalVenezuela(telefono) ?? digitos(telefono);
   if (d.length <= 7) return d;
   return `${d.slice(0, d.length - 7)}-${d.slice(-7)}`;
 }
@@ -79,14 +79,15 @@ export function listaContactosWhatsapp(
   const lista: ContactoWhatsapp[] = [];
   for (const raw of crudos) {
     const d = digitos(raw);
-    if (!d || vistos.has(d)) continue;
+    const clave = telefonoNacionalVenezuela(raw) ?? d;
+    if (!clave || vistos.has(clave)) continue;
     if (!esTelefonoVenezuelaValido(d)) continue;
-    const href = urlWhatsAppGeomotor(d, mensaje);
+    const href = urlWhatsAppGeomotor(clave, mensaje);
     if (!href) continue;
-    vistos.add(d);
+    vistos.add(clave);
     lista.push({
       etiqueta: `${prefijo} ${lista.length + 1}`,
-      numeroVisible: formatearTelefonoVisible(d),
+      numeroVisible: formatearTelefonoVisible(clave),
       href,
     });
   }

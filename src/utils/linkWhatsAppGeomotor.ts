@@ -1,4 +1,6 @@
-﻿export function mensajeWhatsappVendedorProducto(nombreProducto: string): string {
+﻿import { telefonoNacionalVenezuela } from './validarDatosNegocio';
+
+export function mensajeWhatsappVendedorProducto(nombreProducto: string): string {
   const n = nombreProducto.trim() || 'un repuesto';
   return `Hola, te escribo desde Geomotor. Me interesa el repuesto: "${n}". ¿Sigue disponible?`;
 }
@@ -24,9 +26,11 @@ export function mensajeWhatsappSoporteGeomotor(): string {
 export const TELEFONO_SOPORTE_GEOMOTOR = '04241978797';
 
 export function urlWhatsAppGeomotor(telefono: string, mensaje: string): string | null {
-  const digits = telefono.replace(/\D/g, '');
-  if (!digits) return null;
-  const num = digits.startsWith('58') ? digits : `58${digits}`;
+  const nacional = telefonoNacionalVenezuela(telefono);
+  const base = (nacional ?? telefono).replace(/\D/g, '');
+  const local = base.replace(/^0+/, '');
+  if (!local) return null;
+  const num = local.startsWith('58') ? local : `58${local}`;
   const text = encodeURIComponent(mensaje.trim());
   return `https://wa.me/${num}?text=${text}`;
 }
