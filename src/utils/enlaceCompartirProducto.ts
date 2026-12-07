@@ -106,6 +106,54 @@ export function mensajeWhatsappCompartirCatalogoVendedor(nombreTienda: string, u
   return `Mira el catálogo de repuestos de ${n} en Geomotor:\n${url}`;
 }
 
+/** Query param para abrir la ficha de un taller (?taller=uuid). */
+export const PARAM_TALLER_COMPARTIDO = 'taller';
+
+/** Query param para abrir la ficha de una grúa (?grua=uuid). */
+export const PARAM_GRUA_COMPARTIDA = 'grua';
+
+export function construirUrlTallerCompartido(tallerId: string, vertical: VerticalVehiculo): string {
+  const base = baseUrlSitioPublicoCompartir();
+  const path = rutaInicioVertical(vertical);
+  const q = new URLSearchParams({ [PARAM_TALLER_COMPARTIDO]: tallerId.trim() });
+  return `${base}${path}?${q.toString()}`;
+}
+
+export function construirUrlGruaCompartida(gruaId: string, vertical: VerticalVehiculo): string {
+  const base = baseUrlSitioPublicoCompartir();
+  const path = rutaInicioVertical(vertical);
+  const q = new URLSearchParams({ [PARAM_GRUA_COMPARTIDA]: gruaId.trim() });
+  return `${base}${path}?${q.toString()}`;
+}
+
+function mensajeWhatsappCompartirFicha(
+  nombre: string,
+  respaldo: string,
+  url: string,
+  distanciaKm?: number | null
+): string {
+  const n = nombre.trim() || respaldo;
+  const km =
+    distanciaKm != null && Number.isFinite(distanciaKm) ? `, a ${distanciaKm.toFixed(1)} km` : '';
+  return `Mira ${n} en Geomotor${km}:\n${url}`;
+}
+
+export function mensajeWhatsappCompartirTaller(
+  nombre: string,
+  url: string,
+  distanciaKm?: number | null
+): string {
+  return mensajeWhatsappCompartirFicha(nombre, 'este taller', url, distanciaKm);
+}
+
+export function mensajeWhatsappCompartirGrua(
+  nombre: string,
+  url: string,
+  distanciaKm?: number | null
+): string {
+  return mensajeWhatsappCompartirFicha(nombre, 'esta grúa', url, distanciaKm);
+}
+
 export async function abrirWhatsappConTexto(texto: string): Promise<void> {
   const u = `https://wa.me/?text=${encodeURIComponent(texto)}`;
   const pl = Capacitor.getPlatform();

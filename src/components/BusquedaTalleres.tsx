@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { ESTADOS_VENEZUELA, getCiudadesPorEstado, valoresCiudadFiltroBd } from '../data/ciudadesVenezuela';
 import { ESPECIALIDADES_TALLER, ESPECIALIDADES_TALLER_MOTO } from '../data/registroVenezuela';
@@ -14,12 +15,36 @@ import { abrirNavegacionGoogleMapsDesdeAqui, urlGoogleMapsDirSoloDestino } from 
 import { mensajeWhatsappTaller } from '../utils/linkWhatsAppGeomotor';
 import { BotonesWhatsappContacto } from './BotonesWhatsappContacto';
 import { registrarEventoContacto } from '../services/eventoContactoFlujo';
+import {
+  abrirWhatsappConTexto,
+  construirUrlTallerCompartido,
+  esIdProductoUuid,
+  mensajeWhatsappCompartirTaller,
+  PARAM_TALLER_COMPARTIDO,
+} from '../utils/enlaceCompartirProducto';
+import { ordenarPorCercania, pedirUbicacionActual, type PuntoUsuario } from '../utils/ordenarPorCercania';
 import './avisoSeleccionarEstado.css';
 import './BusquedaRepuestos.css';
 import './VendedoresCercaDeMi.css';
 import './BusquedaTalleres.css';
 import type { VerticalVehiculo } from '../utils/verticalVehiculo';
 import { VERTICAL_AUTO } from '../utils/verticalVehiculo';
+
+const SELECT_TALLER =
+  'id, nombre, nombre_comercial, rif, especialidad, marca_vehiculo, acerca_de, estado, ciudad, telefono, telefono_2, telefono_3, telefono_4, email, direccion, latitud, longitud, metodos_pago';
+const LOTE_TALLERES = 200;
+const MAX_TALLERES = 1000;
+
+function IconoCompartir() {
+  return (
+    <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"
+      />
+    </svg>
+  );
+}
 
 export interface Taller {
   id: string;
@@ -41,6 +66,7 @@ export interface Taller {
   latitud: number | null;
   longitud: number | null;
   metodos_pago: string[] | null;
+  distanciaKm?: number;
 }
 
 interface BusquedaTalleresProps {
@@ -49,16 +75,16 @@ interface BusquedaTalleresProps {
 }
 
 export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: BusquedaTalleresProps) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [especialidad, setEspecialidad] = useState('');
   const [estado, setEstado] = useState('');
   const [ciudad, setCiudad] = useState('');
   const [talleres, setTalleres] = useState<Taller[]>([]);
-  const [hayMasTalleres, setHayMasTalleres] = useState(false);
-  const [totalTalleres, setTotalTalleres] = useState<number | null>(null);
-  const [cargandoMasTalleres, setCargandoMasTalleres] = useState(false);
+  const [limite, setLimite] = useState(PAGE_SIZE_TALLERES_BUSQUEDA);
   const [cargando, setCargando] = useState(false);
   const [buscado, setBuscado] = useState(false);
   const [avisoSeleccionarEstado, setAvisoSeleccionarEstado] = useState(false);
+  const [ubicacionUsuario, setUbicacionUsuario] = useState<PuntoUsuario | null>(null);
   const [contactarTaller, setContactarTaller] = useState<Taller | null>(null);
   const especialidadesOpciones =
     vertical === 'moto' ? ESPECIALIDADES_TALLER_MOTO : ESPECIALIDADES_TALLER;
@@ -68,18 +94,13 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
     setEspecialidad('');
     setBuscado(false);
     setTalleres([]);
-    setHayMasTalleres(false);
+    setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
+    setUbicacionUsuario(null);
     setAvisoSeleccionarEstado(false);
   }, [vertical]);
 
-  const construirQueryTalleres = (conTotal = false) => {
-    let query = supabase
-      .from('talleres')
-      .select(
-        'id, nombre, nombre_comercial, rif, especialidad, marca_vehiculo, acerca_de, estado, ciudad, telefono, telefono_2, telefono_3, telefono_4, email, direccion, latitud, longitud, metodos_pago',
-        conTotal ? { count: 'exact' } : undefined
-      )
-      .eq('vertical', vertical);
+  const construirQueryTalleres = () => {
+    let query = supabase.from('talleres').select(SELECT_TALLER).eq('vertical', vertical);
 
     if (especialidad) {
       query = query.contains('especialidad', [especialidad]);
@@ -100,6 +121,8 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
     onBuscar?.();
     setBuscado(true);
     setTalleres([]);
+    setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
+    setUbicacionUsuario(null);
 
     if (!estado.trim()) {
       setAvisoSeleccionarEstado(true);
@@ -109,45 +132,37 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
 
     setAvisoSeleccionarEstado(false);
     setCargando(true);
-    setHayMasTalleres(false);
 
-    const { data, error, count } = await construirQueryTalleres(true).range(0, PAGE_SIZE_TALLERES_BUSQUEDA);
+    const ubicacionPromesa = pedirUbicacionActual();
+    const filas: Taller[] = [];
+    let errorConsulta = false;
+    let desde = 0;
+    while (desde < MAX_TALLERES) {
+      const hasta = Math.min(desde + LOTE_TALLERES, MAX_TALLERES) - 1;
+      const { data, error } = await construirQueryTalleres().range(desde, hasta);
+      if (error) {
+        errorConsulta = true;
+        console.error('Error buscando talleres:', error);
+        break;
+      }
+      const lote = ((data ?? []) as Taller[]).filter((t) => t && typeof t.id === 'string');
+      filas.push(...lote);
+      if (lote.length < hasta - desde + 1) break;
+      desde += lote.length;
+    }
 
-    if (error) {
+    const ubicacion = await ubicacionPromesa;
+    if (errorConsulta) {
       setTalleres([]);
-      setHayMasTalleres(false);
-      console.error('Error buscando talleres:', error);
     } else {
-      const filas = ((data ?? []) as Taller[]).filter((t) => t && typeof t.id === 'string');
-      const mas = filas.length > PAGE_SIZE_TALLERES_BUSQUEDA;
-      setTalleres(mas ? filas.slice(0, PAGE_SIZE_TALLERES_BUSQUEDA) : filas);
-      setHayMasTalleres(mas);
-      setTotalTalleres(typeof count === 'number' ? count : null);
+      setUbicacionUsuario(ubicacion);
+      setTalleres(ordenarPorCercania(filas, ubicacion));
     }
     setCargando(false);
   };
 
-  const cargarMasTalleres = async () => {
-    if (cargando || cargandoMasTalleres || !hayMasTalleres || !estado.trim()) return;
-    setCargandoMasTalleres(true);
-    const offset = talleres.length;
-    const { data, error } = await construirQueryTalleres().range(
-      offset,
-      offset + PAGE_SIZE_TALLERES_BUSQUEDA
-    );
-
-    if (error) {
-      console.error('Error cargando más talleres:', error);
-      setCargandoMasTalleres(false);
-      return;
-    }
-
-    const filas = ((data ?? []) as Taller[]).filter((t) => t && typeof t.id === 'string');
-    const mas = filas.length > PAGE_SIZE_TALLERES_BUSQUEDA;
-    const chunk = mas ? filas.slice(0, PAGE_SIZE_TALLERES_BUSQUEDA) : filas;
-    setTalleres((prev) => [...prev, ...chunk]);
-    setHayMasTalleres(mas);
-    setCargandoMasTalleres(false);
+  const cargarMasTalleres = () => {
+    setLimite((actual) => actual + PAGE_SIZE_TALLERES_BUSQUEDA);
   };
 
   const nombreTaller = (t: Taller) => t.nombre_comercial || t.nombre || 'Sin nombre';
@@ -160,30 +175,62 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
       tallerId: t.id,
     });
   };
-  const cerrarContactar = () => {
-    setContactarTaller(null);
+  const compartirTaller = (t: Taller) => {
+    const url = construirUrlTallerCompartido(t.id, vertical);
+    void abrirWhatsappConTexto(mensajeWhatsappCompartirTaller(nombreTaller(t), url, t.distanciaKm));
   };
+
+  const cerrarContactar = useCallback(() => {
+    setContactarTaller(null);
+    if (!searchParams.has(PARAM_TALLER_COMPARTIDO)) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete(PARAM_TALLER_COMPARTIDO);
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  useEffect(() => {
+    const raw = searchParams.get(PARAM_TALLER_COMPARTIDO)?.trim() ?? '';
+    if (!esIdProductoUuid(raw)) return;
+    let vivo = true;
+    void (async () => {
+      const [respuesta, ubicacion] = await Promise.all([
+        supabase.from('talleres').select(SELECT_TALLER).eq('id', raw).eq('vertical', vertical).maybeSingle(),
+        pedirUbicacionActual(),
+      ]);
+      if (!vivo || respuesta.error || !respuesta.data || typeof respuesta.data.id !== 'string') return;
+      if (ubicacion) setUbicacionUsuario(ubicacion);
+      const taller = respuesta.data as Taller;
+      setContactarTaller(taller);
+      registrarEventoContacto({
+        tipo: 'contactar_modal',
+        origen: 'busqueda_talleres',
+        tallerId: taller.id,
+      });
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [searchParams, vertical]);
 
   useEffect(() => {
     if (!contactarTaller) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setContactarTaller(null);
-      }
+      if (e.key === 'Escape') cerrarContactar();
     };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener('keydown', onKey);
     };
-  }, [contactarTaller]);
+  }, [contactarTaller, cerrarContactar]);
 
   const cerrarPanelResultadosTalleres = useCallback(() => {
     setBuscado(false);
     setTalleres([]);
-    setHayMasTalleres(false);
+    setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
+    setUbicacionUsuario(null);
     setAvisoSeleccionarEstado(false);
   }, []);
 
@@ -209,6 +256,8 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
 
   const tieneUbicacion = (t: Taller) =>
     t.latitud != null && t.longitud != null;
+  const talleresVisibles = talleres.slice(0, limite);
+  const hayMasTalleres = limite < talleres.length;
 
   return (
     <div className="busqueda-talleres">
@@ -222,7 +271,8 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
               setEspecialidad(e.target.value);
               setBuscado(false);
               setTalleres([]);
-              setHayMasTalleres(false);
+              setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
+              setUbicacionUsuario(null);
               setAvisoSeleccionarEstado(false);
             }}
           >
@@ -243,7 +293,8 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
               setAvisoSeleccionarEstado(false);
               setBuscado(false);
               setTalleres([]);
-              setHayMasTalleres(false);
+              setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
+              setUbicacionUsuario(null);
             }}
           >
             <option value="">Selecciona el estado</option>
@@ -261,7 +312,8 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
               setCiudad(e.target.value);
               setBuscado(false);
               setTalleres([]);
-              setHayMasTalleres(false);
+              setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
+              setUbicacionUsuario(null);
               setAvisoSeleccionarEstado(false);
             }}
             disabled={!estado}
@@ -319,8 +371,13 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
                 </p>
               ) : (
                 <div className="busqueda-talleres-resultados busqueda-talleres-resultados--en-overlay">
+                  <p className="busqueda-talleres-orden" role="status">
+                    {ubicacionUsuario
+                      ? 'Del más cercano al más lejano según tu ubicación.'
+                      : 'Activa la ubicación para ver la distancia y ordenarlos del más cercano al más lejano.'}
+                  </p>
                   <div className="busqueda-talleres-grid">
-                    {talleres.map((t) => {
+                    {talleresVisibles.map((t) => {
                       const espList = normalizeEspecialidadesTallerDb(t.especialidad);
                       const labelCard = `Ver datos de ${nombreTaller(t)}`;
                       return (
@@ -333,7 +390,14 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
                           >
                             <div className="vendedores-cerca-card-cuerpo busqueda-talleres-card-cuerpo-solo">
                               <div className="vendedores-cerca-card-info">
-                                <h4 className="vendedores-cerca-card-nombre">{nombreTaller(t)}</h4>
+                                <div className="busqueda-servicio-card-cabeza">
+                                  <h4 className="vendedores-cerca-card-nombre">{nombreTaller(t)}</h4>
+                                  {t.distanciaKm != null && (
+                                    <span className="busqueda-servicio-card-km">
+                                      {t.distanciaKm.toFixed(1)} km
+                                    </span>
+                                  )}
+                                </div>
                                 <div className="vendedores-cerca-card-meta">
                                   {(t.ciudad || t.estado) && (
                                     <span className="vendedores-cerca-card-ubicacion">
@@ -355,21 +419,29 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
                               </div>
                             </div>
                           </button>
+                          <button
+                            type="button"
+                            className="vendedores-cerca-card-compartir busqueda-talleres-card-compartir"
+                            onClick={() => compartirTaller(t)}
+                            title="Compartir este taller por WhatsApp"
+                            aria-label={`Compartir ${nombreTaller(t)} por WhatsApp`}
+                          >
+                            <IconoCompartir />
+                          </button>
                         </article>
                       );
                     })}
                   </div>
-                  {(hayMasTalleres || totalTalleres != null) && (
+                  {(hayMasTalleres || talleres.length > 0) && (
                     <div className="vendedores-cerca-cargar-mas">
-                      <ConteoListado mostrados={talleres.length} total={totalTalleres}>
+                      <ConteoListado mostrados={talleresVisibles.length} total={talleres.length}>
                         {hayMasTalleres && (
                           <button
                             type="button"
                             className="vendedores-cerca-cargar-mas-btn"
-                            onClick={() => void cargarMasTalleres()}
-                            disabled={cargandoMasTalleres}
+                            onClick={cargarMasTalleres}
                           >
-                            {cargandoMasTalleres ? 'Cargando…' : 'Ver más talleres'}
+                            Ver más talleres
                           </button>
                         )}
                       </ConteoListado>
@@ -491,6 +563,8 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
                   lng={contactarTaller.longitud!}
                   nombreVendedor={nombreTaller(contactarTaller)}
                   tipoPunto="taller"
+                  userLat={ubicacionUsuario?.lat}
+                  userLng={ubicacionUsuario?.lng}
                 />
               </>
             )}

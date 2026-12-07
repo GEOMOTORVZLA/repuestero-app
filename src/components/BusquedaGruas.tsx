@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import { ESTADOS_VENEZUELA, getCiudadesPorEstado, valoresCiudadFiltroBd } from '../data/ciudadesVenezuela';
 import { nombreTipoGrua, TIPOS_GRUA, type TipoGruaId } from '../data/tiposGrua';
@@ -12,8 +13,32 @@ import {
 import { abrirNavegacionGoogleMapsDesdeAqui, urlGoogleMapsDirSoloDestino } from '../utils/googleMapsNavegar';
 import { mensajeWhatsappGrua } from '../utils/linkWhatsAppGeomotor';
 import { BotonesWhatsappContacto } from './BotonesWhatsappContacto';
+import {
+  abrirWhatsappConTexto,
+  construirUrlGruaCompartida,
+  esIdProductoUuid,
+  mensajeWhatsappCompartirGrua,
+  PARAM_GRUA_COMPARTIDA,
+} from '../utils/enlaceCompartirProducto';
+import { ordenarPorCercania, pedirUbicacionActual, type PuntoUsuario } from '../utils/ordenarPorCercania';
 import type { VerticalVehiculo } from '../utils/verticalVehiculo';
 import { VERTICAL_AUTO } from '../utils/verticalVehiculo';
+
+const SELECT_GRUA =
+  'id, nombre, nombre_comercial, rif, tipos, servicio_24h, auxilio_vial, acerca_de, estado, ciudad, telefono, telefono_2, telefono_3, telefono_4, email, direccion, latitud, longitud';
+const LOTE_GRUAS = 200;
+const MAX_GRUAS = 1000;
+
+function IconoCompartir() {
+  return (
+    <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"
+      />
+    </svg>
+  );
+}
 import './avisoSeleccionarEstado.css';
 import './BusquedaRepuestos.css';
 import './VendedoresCercaDeMi.css';
@@ -39,6 +64,7 @@ export type Grua = {
   direccion: string | null;
   latitud: number | null;
   longitud: number | null;
+  distanciaKm?: number;
 };
 
 type BusquedaGruasProps = {
@@ -50,19 +76,19 @@ function nombreGrua(g: Grua) {
 }
 
 export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [tipo, setTipo] = useState<TipoGruaId | ''>(vertical === 'moto' ? 'motos' : '');
   const [solo24h, setSolo24h] = useState(false);
   const [soloAuxilio, setSoloAuxilio] = useState(false);
   const [estado, setEstado] = useState('');
   const [ciudad, setCiudad] = useState('');
   const [gruas, setGruas] = useState<Grua[]>([]);
-  const [hayMas, setHayMas] = useState(false);
-  const [totalGruas, setTotalGruas] = useState<number | null>(null);
-  const [cargandoMas, setCargandoMas] = useState(false);
+  const [limite, setLimite] = useState(PAGE_SIZE_GRUAS_BUSQUEDA);
   const [cargando, setCargando] = useState(false);
   const [buscado, setBuscado] = useState(false);
   const [avisoSeleccionarEstado, setAvisoSeleccionarEstado] = useState(false);
   const [errorDirectorio, setErrorDirectorio] = useState(false);
+  const [ubicacionUsuario, setUbicacionUsuario] = useState<PuntoUsuario | null>(null);
   const [contactar, setContactar] = useState<Grua | null>(null);
   const ciudadesOpciones = estado ? getCiudadesPorEstado(estado) : [];
 
@@ -72,7 +98,8 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
     setSoloAuxilio(false);
     setBuscado(false);
     setGruas([]);
-    setHayMas(false);
+    setLimite(PAGE_SIZE_GRUAS_BUSQUEDA);
+    setUbicacionUsuario(null);
     setAvisoSeleccionarEstado(false);
     setErrorDirectorio(false);
   }, [vertical]);
@@ -83,17 +110,11 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
       solo24h?: boolean;
       soloAuxilio?: boolean;
     },
-    conTotal = false
   ) => {
     const tipoQ = filtros?.tipo ?? tipo;
     const h24 = filtros?.solo24h ?? solo24h;
     const auxilio = filtros?.soloAuxilio ?? soloAuxilio;
-    let query = supabase
-      .from('gruas')
-      .select(
-        'id, nombre, nombre_comercial, rif, tipos, servicio_24h, auxilio_vial, acerca_de, estado, ciudad, telefono, telefono_2, telefono_3, telefono_4, email, direccion, latitud, longitud',
-        conTotal ? { count: 'exact' } : undefined
-      );
+    let query = supabase.from('gruas').select(SELECT_GRUA);
 
     if (tipoQ) query = query.contains('tipos', [tipoQ]);
     if (h24) query = query.eq('servicio_24h', true);
@@ -118,6 +139,8 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
   }) => {
     setBuscado(true);
     setGruas([]);
+    setLimite(PAGE_SIZE_GRUAS_BUSQUEDA);
+    setUbicacionUsuario(null);
     setErrorDirectorio(false);
 
     if (!estado.trim()) {
@@ -128,47 +151,45 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
 
     setAvisoSeleccionarEstado(false);
     setCargando(true);
-    setHayMas(false);
 
-    const { data, error, count } = await construirQuery(filtros, true).range(0, PAGE_SIZE_GRUAS_BUSQUEDA);
+    const ubicacionPromesa = pedirUbicacionActual();
+    const filas: Grua[] = [];
+    let errorConsulta = false;
+    let desde = 0;
+    while (desde < MAX_GRUAS) {
+      const hasta = Math.min(desde + LOTE_GRUAS, MAX_GRUAS) - 1;
+      const { data, error } = await construirQuery(filtros).range(desde, hasta);
+      if (error) {
+        errorConsulta = true;
+        console.error('Error buscando grúas:', error);
+        break;
+      }
+      const lote = ((data ?? []) as Grua[]).filter((g) => g && typeof g.id === 'string');
+      filas.push(...lote);
+      if (lote.length < hasta - desde + 1) break;
+      desde += lote.length;
+    }
 
-    if (error) {
+    const ubicacion = await ubicacionPromesa;
+    if (errorConsulta) {
       setGruas([]);
-      setHayMas(false);
       setErrorDirectorio(true);
-      console.error('Error buscando grúas:', error);
     } else {
-      const filas = ((data ?? []) as Grua[]).filter((g) => g && typeof g.id === 'string');
-      const mas = filas.length > PAGE_SIZE_GRUAS_BUSQUEDA;
-      setGruas(mas ? filas.slice(0, PAGE_SIZE_GRUAS_BUSQUEDA) : filas);
-      setHayMas(mas);
-      setTotalGruas(typeof count === 'number' ? count : null);
+      setUbicacionUsuario(ubicacion);
+      setGruas(ordenarPorCercania(filas, ubicacion));
     }
     setCargando(false);
   };
 
-  const cargarMas = async () => {
-    if (cargando || cargandoMas || !hayMas || !estado.trim()) return;
-    setCargandoMas(true);
-    const offset = gruas.length;
-    const { data, error } = await construirQuery().range(offset, offset + PAGE_SIZE_GRUAS_BUSQUEDA);
-    if (error) {
-      console.error('Error cargando más grúas:', error);
-      setCargandoMas(false);
-      return;
-    }
-    const filas = ((data ?? []) as Grua[]).filter((g) => g && typeof g.id === 'string');
-    const mas = filas.length > PAGE_SIZE_GRUAS_BUSQUEDA;
-    const chunk = mas ? filas.slice(0, PAGE_SIZE_GRUAS_BUSQUEDA) : filas;
-    setGruas((prev) => [...prev, ...chunk]);
-    setHayMas(mas);
-    setCargandoMas(false);
+  const cargarMas = () => {
+    setLimite((actual) => actual + PAGE_SIZE_GRUAS_BUSQUEDA);
   };
 
   const cerrarPanel = useCallback(() => {
     setBuscado(false);
     setGruas([]);
-    setHayMas(false);
+    setLimite(PAGE_SIZE_GRUAS_BUSQUEDA);
+    setUbicacionUsuario(null);
     setAvisoSeleccionarEstado(false);
     setErrorDirectorio(false);
   }, []);
@@ -182,26 +203,60 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
     };
   }, [buscado, contactar]);
 
+  const cerrarContactar = useCallback(() => {
+    setContactar(null);
+    if (!searchParams.has(PARAM_GRUA_COMPARTIDA)) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete(PARAM_GRUA_COMPARTIDA);
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   useEffect(() => {
-    if (!buscado) return;
+    const raw = searchParams.get(PARAM_GRUA_COMPARTIDA)?.trim() ?? '';
+    if (!esIdProductoUuid(raw)) return;
+    let vivo = true;
+    void (async () => {
+      const [respuesta, ubicacion] = await Promise.all([
+        supabase.from('gruas').select(SELECT_GRUA).eq('id', raw).maybeSingle(),
+        pedirUbicacionActual(),
+      ]);
+      if (!vivo || respuesta.error || !respuesta.data || typeof respuesta.data.id !== 'string') return;
+      if (ubicacion) setUbicacionUsuario(ubicacion);
+      setContactar(respuesta.data as Grua);
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (!buscado && !contactar) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (contactar) {
-        setContactar(null);
+        cerrarContactar();
         return;
       }
       cerrarPanel();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [buscado, contactar, cerrarPanel]);
+  }, [buscado, contactar, cerrarPanel, cerrarContactar]);
 
   const tieneUbicacion = (g: Grua) => g.latitud != null && g.longitud != null;
+  const gruasVisibles = gruas.slice(0, limite);
+  const hayMas = limite < gruas.length;
+
+  const compartirGrua = (g: Grua) => {
+    const url = construirUrlGruaCompartida(g.id, vertical);
+    void abrirWhatsappConTexto(mensajeWhatsappCompartirGrua(nombreGrua(g), url, g.distanciaKm));
+  };
 
   const resetLista = () => {
     setBuscado(false);
     setGruas([]);
-    setHayMas(false);
+    setLimite(PAGE_SIZE_GRUAS_BUSQUEDA);
+    setUbicacionUsuario(null);
     setAvisoSeleccionarEstado(false);
   };
 
@@ -338,8 +393,13 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
                 </p>
               ) : (
                 <div className="busqueda-talleres-resultados busqueda-talleres-resultados--en-overlay">
+                  <p className="busqueda-talleres-orden" role="status">
+                    {ubicacionUsuario
+                      ? 'Del más cercano al más lejano según tu ubicación.'
+                      : 'Activa la ubicación para ver la distancia y ordenarlos del más cercano al más lejano.'}
+                  </p>
                   <div className="busqueda-talleres-grid">
-                    {gruas.map((g) => {
+                    {gruasVisibles.map((g) => {
                       const tipos = Array.isArray(g.tipos) ? g.tipos : [];
                       return (
                         <article key={g.id} className="vendedores-cerca-card busqueda-talleres-card">
@@ -351,7 +411,14 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
                           >
                             <div className="vendedores-cerca-card-cuerpo busqueda-talleres-card-cuerpo-solo">
                               <div className="vendedores-cerca-card-info">
-                                <h4 className="vendedores-cerca-card-nombre">{nombreGrua(g)}</h4>
+                                <div className="busqueda-servicio-card-cabeza">
+                                  <h4 className="vendedores-cerca-card-nombre">{nombreGrua(g)}</h4>
+                                  {g.distanciaKm != null && (
+                                    <span className="busqueda-servicio-card-km">
+                                      {g.distanciaKm.toFixed(1)} km
+                                    </span>
+                                  )}
+                                </div>
                                 <div className="vendedores-cerca-card-meta">
                                   {(g.ciudad || g.estado) && (
                                     <span className="vendedores-cerca-card-ubicacion">
@@ -372,21 +439,29 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
                               </div>
                             </div>
                           </button>
+                          <button
+                            type="button"
+                            className="vendedores-cerca-card-compartir busqueda-talleres-card-compartir"
+                            onClick={() => compartirGrua(g)}
+                            title="Compartir esta grúa por WhatsApp"
+                            aria-label={`Compartir ${nombreGrua(g)} por WhatsApp`}
+                          >
+                            <IconoCompartir />
+                          </button>
                         </article>
                       );
                     })}
                   </div>
-                  {(hayMas || totalGruas != null) && (
+                  {(hayMas || gruas.length > 0) && (
                     <div className="vendedores-cerca-cargar-mas">
-                      <ConteoListado mostrados={gruas.length} total={totalGruas}>
+                      <ConteoListado mostrados={gruasVisibles.length} total={gruas.length}>
                       {hayMas && (
                       <button
                         type="button"
                         className="vendedores-cerca-cargar-mas-btn"
-                        onClick={() => void cargarMas()}
-                        disabled={cargandoMas}
+                        onClick={cargarMas}
                       >
-                        {cargandoMas ? 'Cargando…' : 'Ver más grúas'}
+                        Ver más grúas
                       </button>
                       )}
                       </ConteoListado>
@@ -402,7 +477,7 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
       {contactar && (
         <div
           className="busqueda-repuestos-modal-overlay busqueda-repuestos-modal-overlay--detalle"
-          onClick={() => setContactar(null)}
+          onClick={cerrarContactar}
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-grua-titulo"
@@ -418,7 +493,7 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
               <button
                 type="button"
                 className="busqueda-repuestos-modal-cerrar-x"
-                onClick={() => setContactar(null)}
+                onClick={cerrarContactar}
                 aria-label="Cerrar ventana"
               >
                 ×
@@ -472,6 +547,8 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
                     lng={contactar.longitud!}
                     nombreVendedor={nombreGrua(contactar)}
                     tipoPunto="grua"
+                    userLat={ubicacionUsuario?.lat}
+                    userLng={ubicacionUsuario?.lng}
                   />
                 </>
               )}
@@ -500,7 +577,7 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
                   </a>
                 </div>
               )}
-              <button type="button" className="busqueda-repuestos-modal-cerrar" onClick={() => setContactar(null)}>
+              <button type="button" className="busqueda-repuestos-modal-cerrar" onClick={cerrarContactar}>
                 Cerrar
               </button>
             </div>
