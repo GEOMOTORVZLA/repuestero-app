@@ -8,6 +8,57 @@
   color: #1f2937;
 }
 
+.carga-apify-buscador {
+  position: relative;
+}
+
+.carga-apify-buscador-lista {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.15rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  max-height: 220px;
+  overflow: auto;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.carga-apify-buscador-opcion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.carga-apify-buscador-opcion:hover {
+  background: #f1f5f9;
+}
+
+.carga-apify-buscador-mas,
+.carga-apify-buscador-vacio {
+  margin: 0.25rem 0 0;
+  padding: 0 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.carga-apify-buscador-mas {
+  padding: 0.35rem 0.55rem 0.2rem;
+}
+
 .carga-apify-pasar {
   margin-top: 1.25rem;
   padding-top: 1rem;

@@ -59,6 +59,86 @@ function vendedorCoincide(v: VendedorApify, consulta: string): boolean {
   return palabras.every((palabra) => nombre.includes(palabra));
 }
 
+function opcionVendedor(v: VendedorApify): string {
+  const rif = v.rif?.trim();
+  return rif ? `${etiquetaVendedor(v)} · ${rif}` : etiquetaVendedor(v);
+}
+
+function BuscadorVendedor({
+  vendedores,
+  elegidoId,
+  disabled,
+  placeholder,
+  sinResultados,
+  onElegir,
+}: {
+  vendedores: VendedorApify[];
+  elegidoId: string;
+  disabled: boolean;
+  placeholder: string;
+  sinResultados: string;
+  onElegir: (id: string) => void;
+}) {
+  const [texto, setTexto] = useState('');
+  const [abierto, setAbierto] = useState(false);
+  const elegido = vendedores.find((v) => v.id === elegidoId) ?? null;
+  const consulta = texto.trim();
+  const coinciden = consulta ? vendedores.filter((v) => vendedorCoincide(v, consulta)) : [];
+  const visibles = coinciden.slice(0, 12);
+
+  return (
+    <div className="carga-apify-buscador">
+      <input
+        type="text"
+        value={abierto ? texto : elegido ? opcionVendedor(elegido) : ''}
+        disabled={disabled}
+        placeholder={placeholder}
+        autoComplete="off"
+        onFocus={() => {
+          setTexto('');
+          setAbierto(true);
+        }}
+        onBlur={() => {
+          window.setTimeout(() => setAbierto(false), 120);
+        }}
+        onChange={(e) => {
+          const valor = e.target.value;
+          setTexto(valor);
+          setAbierto(true);
+          const lista = valor.trim() ? vendedores.filter((v) => vendedorCoincide(v, valor)) : [];
+          if (lista.length === 1) onElegir(lista[0].id);
+          else if (elegidoId && !lista.some((v) => v.id === elegidoId)) onElegir('');
+        }}
+      />
+      {abierto && consulta && visibles.length > 1 && (
+        <ul className="carga-apify-buscador-lista" role="listbox">
+          {visibles.map((v) => (
+            <li key={v.id}>
+              <button
+                type="button"
+                className="carga-apify-buscador-opcion"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  onElegir(v.id);
+                  setAbierto(false);
+                }}
+              >
+                {opcionVendedor(v)}
+              </button>
+            </li>
+          ))}
+          {coinciden.length > visibles.length && (
+            <li className="carga-apify-buscador-mas">Hay más. Escribe otra palabra.</li>
+          )}
+        </ul>
+      )}
+      {abierto && consulta && coinciden.length === 0 && (
+        <p className="carga-apify-buscador-vacio">{sinResultados}</p>
+      )}
+    </div>
+  );
+}
+
 function normalizarCodigo(raw: string): string {
   return raw.trim().toUpperCase().replace(/\s+/g, '-');
 }
@@ -271,8 +351,6 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
   const confirmacionRef = useRef<HTMLDivElement>(null);
   const filasRef = useRef<FilaApifyLista[]>([]);
   const [tiendaId, setTiendaId] = useState('');
-  const [busquedaVendedor, setBusquedaVendedor] = useState('');
-  const [busquedaPaso, setBusquedaPaso] = useState('');
   const [archivo, setArchivo] = useState<File | null>(null);
   const [filas, setFilas] = useState<FilaApifyLista[]>([]);
   const [resumen, setResumen] = useState('');
@@ -316,11 +394,6 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
       .sort((a, b) => etiquetaVendedor(a).localeCompare(etiquetaVendedor(b), 'es'));
   }, [vendedores, vertical]);
 
-  const vendedoresFiltrados = useMemo(
-    () => vendedoresVertical.filter((v) => vendedorCoincide(v, busquedaVendedor)),
-    [vendedoresVertical, busquedaVendedor]
-  );
-
   const vendedor = vendedoresVertical.find((v) => v.id === tiendaId) ?? null;
   const tiendasParaPaso = useMemo(() => {
     return vendedores
@@ -332,11 +405,6 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
       })
       .sort((a, b) => etiquetaVendedor(a).localeCompare(etiquetaVendedor(b), 'es'));
   }, [vendedores, vertical]);
-
-  const tiendasPasoFiltradas = useMemo(
-    () => tiendasParaPaso.filter((v) => vendedorCoincide(v, busquedaPaso)),
-    [tiendasParaPaso, busquedaPaso]
-  );
 
   const limpiarLote = () => {
     filasRef.current = [];
@@ -918,9 +986,7 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
             onChange={(e) => {
               setVertical(e.target.value === VERTICAL_MOTO ? VERTICAL_MOTO : VERTICAL_AUTO);
               setTiendaId('');
-              setBusquedaVendedor('');
               setPasoTiendaId('');
-              setBusquedaPaso('');
               setPasoEstado('idle');
               setPasoMensaje('');
               setResetEstado('idle');
@@ -968,38 +1034,14 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
         ) : (
           <label>
             Vendedor
-            <input
-              type="text"
-              value={busquedaVendedor}
+            <BuscadorVendedor
+              vendedores={vendedoresVertical}
+              elegidoId={tiendaId}
               disabled={ocupado}
               placeholder="Una palabra del nombre"
-              onChange={(e) => {
-                const valor = e.target.value;
-                setBusquedaVendedor(valor);
-                const coinciden = vendedoresVertical.filter((v) => vendedorCoincide(v, valor));
-                if (coinciden.length === 1) setTiendaId(coinciden[0].id);
-                else if (tiendaId && !coinciden.some((v) => v.id === tiendaId)) setTiendaId('');
-              }}
+              sinResultados="Ningún vendedor con esa palabra"
+              onElegir={setTiendaId}
             />
-            <select
-              value={tiendaId}
-              disabled={ocupado || vendedoresFiltrados.length === 0}
-              onChange={(e) => setTiendaId(e.target.value)}
-            >
-              <option value="">
-                {busquedaVendedor.trim()
-                  ? vendedoresFiltrados.length === 0
-                    ? 'Ningún vendedor con esa palabra'
-                    : 'Elige entre los encontrados…'
-                  : 'Selecciona un vendedor…'}
-              </option>
-              {vendedoresFiltrados.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {etiquetaVendedor(v)}
-                  {v.rif?.trim() ? ` · ${v.rif.trim()}` : ''}
-                </option>
-              ))}
-            </select>
           </label>
         )}
       </div>
@@ -1143,44 +1185,18 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
         <div className="dashboard-admin-import-vendedor-controles">
           <label>
             Tienda ya creada
-            <input
-              type="text"
-              value={busquedaPaso}
+            <BuscadorVendedor
+              vendedores={tiendasParaPaso}
+              elegidoId={pasoTiendaId}
               disabled={ocupado}
               placeholder="Una palabra del nombre"
-              onChange={(e) => {
-                const valor = e.target.value;
-                setBusquedaPaso(valor);
-                const coinciden = tiendasParaPaso.filter((v) => vendedorCoincide(v, valor));
-                if (coinciden.length === 1) setPasoTiendaId(coinciden[0].id);
-                else if (pasoTiendaId && !coinciden.some((v) => v.id === pasoTiendaId)) setPasoTiendaId('');
+              sinResultados="Ninguna tienda con esa palabra"
+              onElegir={(id) => {
+                setPasoTiendaId(id);
                 setPasoEstado('idle');
                 setPasoMensaje('');
               }}
             />
-            <select
-              value={pasoTiendaId}
-              disabled={ocupado || tiendasPasoFiltradas.length === 0}
-              onChange={(e) => {
-                setPasoTiendaId(e.target.value);
-                setPasoEstado('idle');
-                setPasoMensaje('');
-              }}
-            >
-              <option value="">
-                {busquedaPaso.trim()
-                  ? tiendasPasoFiltradas.length === 0
-                    ? 'Ninguna tienda con esa palabra'
-                    : 'Elige entre las encontradas…'
-                  : 'Selecciona una tienda…'}
-              </option>
-              {tiendasPasoFiltradas.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {etiquetaVendedor(v)}
-                  {v.rif?.trim() ? ` · ${v.rif.trim()}` : ''}
-                </option>
-              ))}
-            </select>
           </label>
         </div>
         <div className="importar-productos-botones-row">
