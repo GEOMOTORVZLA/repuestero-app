@@ -42,9 +42,21 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
   const [bannerTienda, setBannerTienda] = useState<BannerEstadoCuenta | null>(null);
   const [avisoNormasEliminados, setAvisoNormasEliminados] = useState(0);
   const [cerrandoAvisoNormas, setCerrandoAvisoNormas] = useState(false);
+  const [pausaAutomaticaActiva, setPausaAutomaticaActiva] = useState(true);
   const esMoto = vertical === VERTICAL_MOTO;
   const etiquetaVertical = esMoto ? 'motocicleta' : 'automóvil';
   const etiquetaVerticalMayus = esMoto ? 'Motocicleta' : 'Automóvil';
+  useEffect(() => {
+    let cancelado = false;
+    void (async () => {
+      const { data, error } = await supabase.rpc('pausa_articulos_activa');
+      if (cancelado || error) return;
+      setPausaAutomaticaActiva(data === true);
+    })();
+    return () => {
+      cancelado = true;
+    };
+  }, []);
   useEffect(() => {
     if (!user) {
       setBannerTienda(null);
@@ -284,11 +296,13 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
           {tab === 'productos' && (
             <section className="dashboard-seccion">
               <h2 className="dashboard-seccion-titulo">Editar productos</h2>
-              <div className="mis-productos-alerta-stock mis-productos-alerta-stock--titilar" role="alert">
-                <strong>Control de inventario:</strong> todo producto con más de 60 días sin actualización de
-                stock será pausado automáticamente y dejará de verse en búsquedas públicas hasta que lo
-                reactives.
-              </div>
+              {pausaAutomaticaActiva && (
+                <div className="mis-productos-alerta-stock mis-productos-alerta-stock--titilar" role="alert">
+                  <strong>Control de inventario:</strong> todo producto con más de 60 días sin actualización de
+                  stock será pausado automáticamente y dejará de verse en búsquedas públicas hasta que lo
+                  reactives.
+                </div>
+              )}
               <div
                 className="dashboard-productos-toolbar"
                 role="group"

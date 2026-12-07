@@ -854,6 +854,8 @@ const ADMIN_PRODUCTOS_SELECT_SIN_CODIGO =
  * PostgREST suele devolver como máximo 1000 filas; no pedimos 1001 para detectar hayMás.
  */
 const ADMIN_PRODUCTOS_LIMIT = 1000;
+/** Cada pausa, activación o borrado masivo sale en grupos de este tamaño. 1000 en una sola llamada se pasa del tiempo de Supabase. */
+const ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE = 200;
 
 type FiltrosConsultaAdminProductos = {
   texto: string;
@@ -1036,11 +1038,22 @@ type AjusteCobroAdmin = {
   activa: boolean;
 };
 
+type AjustePausaArticulosAdmin = {
+  modo: 'pausar' | 'no_pausar';
+};
+
 function fechaCobroLegible(iso: string): string {
   const s = iso.slice(0, 10);
   const partes = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!partes) return iso;
   return `${partes[3]}/${partes[2]}/${partes[1]}`;
+}
+
+function leerAjustePausaArticulos(data: unknown): AjustePausaArticulosAdmin | null {
+  if (data == null || typeof data !== 'object') return null;
+  const modo = (data as { modo?: unknown }).modo;
+  if (modo !== 'pausar' && modo !== 'no_pausar') return null;
+  return { modo };
 }
 
 function leerAjusteCobro(data: unknown): AjusteCobroAdmin | null {
@@ -1060,6 +1073,9 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
   const [ajusteCobro, setAjusteCobro] = useState<AjusteCobroAdmin | null>(null);
   const [ajusteCobroAviso, setAjusteCobroAviso] = useState<string | null>(null);
   const [guardandoAjusteCobro, setGuardandoAjusteCobro] = useState(false);
+  const [ajustePausaArticulos, setAjustePausaArticulos] = useState<AjustePausaArticulosAdmin | null>(null);
+  const [ajustePausaArticulosAviso, setAjustePausaArticulosAviso] = useState<string | null>(null);
+  const [guardandoAjustePausaArticulos, setGuardandoAjustePausaArticulos] = useState(false);
   cobroCortesiaActiva = ajusteCobro?.activa === true;
   const defaultVerticalFiltro: 'todos' | 'auto' | 'moto' =
     verticalEntrada === 'moto' ? 'moto' : 'todos';
@@ -1808,13 +1824,59 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
     await cargarKpis();
   };
 
+  const cargarAjustePausaArticulos = async () => {
+    const { data, error: rpcError } = await supabase.rpc('admin_leer_ajuste_pausa_articulos');
+    if (rpcError) {
+      setAjustePausaArticulos(null);
+      setAjustePausaArticulosAviso(
+        'Para usar este control, ejecuta el archivo supabase-ajuste-pausa-articulos.sql en el editor SQL de Supabase.'
+      );
+      return;
+    }
+    const leido = leerAjustePausaArticulos(data);
+    if (!leido) {
+      setAjustePausaArticulos(null);
+      setAjustePausaArticulosAviso('No se pudo leer el ajuste de pausa de artículos.');
+      return;
+    }
+    setAjustePausaArticulos(leido);
+    setAjustePausaArticulosAviso(null);
+  };
+
+  const cambiarAjustePausaArticulos = async (modo: 'pausar' | 'no_pausar') => {
+    if (ajustePausaArticulos == null || ajustePausaArticulos.modo === modo) return;
+    const confirmar =
+      modo === 'no_pausar'
+        ? '¿Dejar de pausar artículos por fecha? El proceso diario no pausará más. Los que ya están pausados siguen pausados, y la pausa manual sigue igual.'
+        : '¿Volver al modo de pausar artículos? Lo que lleve más de 60 días sin confirmar stock se pausará en la próxima corrida automática.';
+    if (!window.confirm(confirmar)) return;
+    setGuardandoAjustePausaArticulos(true);
+    setAjustePausaArticulosAviso(null);
+    const { data, error: rpcError } = await supabase.rpc('admin_set_ajuste_pausa_articulos', {
+      p_modo: modo,
+    });
+    setGuardandoAjustePausaArticulos(false);
+    if (rpcError) {
+      setAjustePausaArticulosAviso(rpcError.message);
+      return;
+    }
+    const leido = leerAjustePausaArticulos(data);
+    if (leido) setAjustePausaArticulos(leido);
+  };
+
   const cargar = async (opts?: { silencioso?: boolean }) => {
     const silencioso = opts?.silencioso === true;
     if (!silencioso) {
       setCargando(true);
       setError(null);
     }
-    await Promise.all([cargarKpis(), cargarAjusteCobro(), cargarFlujoContactos(), cargarConteoPorEstado()]);
+    await Promise.all([
+      cargarKpis(),
+      cargarAjusteCobro(),
+      cargarAjustePausaArticulos(),
+      cargarFlujoContactos(),
+      cargarConteoPorEstado(),
+    ]);
     await Promise.all([
       cargarUsuarios(''),
       cargarCompradores(''),
@@ -2471,11 +2533,15 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
           ? `pausar ${ids.length} producto(s) filtrado(s)`
           : `ELIMINAR DEFINITIVAMENTE ${ids.length} producto(s) filtrado(s)`;
 
+    const enGrupos =
+      ids.length > ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE
+        ? ` Se enviarán de ${ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE} en ${ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE}.`
+        : '';
     if (
       !window.confirm(
         accion === 'eliminar'
-          ? `¿Confirmas ${etiqueta}? El vendedor verá en su panel: se eliminaron esos productos por no cumplir las normas. Esta acción no se puede deshacer desde el panel.`
-          : `¿${etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1)}?`
+          ? `¿Confirmas ${etiqueta}? El vendedor verá en su panel: se eliminaron esos productos por no cumplir las normas. Esta acción no se puede deshacer desde el panel.${enGrupos}`
+          : `¿${etiqueta.charAt(0).toUpperCase() + etiqueta.slice(1)}?${enGrupos}`
       )
     ) {
       return;
@@ -2484,33 +2550,49 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
     setAccionando('bulk-productos-masivo');
     setError(null);
 
+    const lotes: string[][] = [];
+    for (let i = 0; i < ids.length; i += ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE) {
+      lotes.push(ids.slice(i, i + ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE));
+    }
+
+    let hechos = 0;
     try {
       if (accion === 'eliminar') {
-        const { data, error: rpcError } = await supabase.rpc('admin_eliminar_productos', {
-          p_producto_ids: ids,
-        });
-        if (rpcError) throw rpcError;
-        const n = typeof data === 'number' ? data : ids.length;
-        setProductos((prev) => prev.filter((p) => !ids.includes(p.id)));
-        void cargarKpis();
-        if (n < ids.length) {
-          setError(`Solo se eliminaron ${n} de ${ids.length} producto(s). Revisa permisos o restricciones en BD.`);
+        for (const lote of lotes) {
+          const { data, error: rpcError } = await supabase.rpc('admin_eliminar_productos', {
+            p_producto_ids: lote,
+          });
+          if (rpcError) throw rpcError;
+          const n = typeof data === 'number' ? data : lote.length;
+          setProductos((prev) => prev.filter((p) => !lote.includes(p.id)));
+          hechos += n;
+          if (n < lote.length) {
+            setError(`Solo se eliminaron ${hechos} de ${ids.length} producto(s). Revisa permisos o restricciones en BD.`);
+            void cargarKpis();
+            return;
+          }
         }
+        void cargarKpis();
       } else {
         const activo = accion === 'activar';
-        const { data, error: rpcError } = await supabase.rpc('admin_set_productos_activo_bulk', {
-          p_producto_ids: ids,
-          p_activo: activo,
-        });
-        if (rpcError) throw rpcError;
-        const n = typeof data === 'number' ? data : ids.length;
-        setProductos((prev) =>
-          prev.map((p) => (ids.includes(p.id) ? { ...p, activo } : p))
-        );
-        void cargarKpis();
-        if (n < ids.length) {
-          setError(`Solo se actualizaron ${n} de ${ids.length} producto(s). ¿Ejecutaste supabase-admin-panel.sql con las funciones bulk?`);
+        for (const lote of lotes) {
+          const { data, error: rpcError } = await supabase.rpc('admin_set_productos_activo_bulk', {
+            p_producto_ids: lote,
+            p_activo: activo,
+          });
+          if (rpcError) throw rpcError;
+          const n = typeof data === 'number' ? data : lote.length;
+          setProductos((prev) => prev.map((p) => (lote.includes(p.id) ? { ...p, activo } : p)));
+          hechos += n;
+          if (n < lote.length) {
+            setError(
+              `Solo se actualizaron ${hechos} de ${ids.length} producto(s). ¿Ejecutaste supabase-admin-panel.sql con las funciones bulk?`
+            );
+            void cargarKpis();
+            return;
+          }
         }
+        void cargarKpis();
       }
       setBulkProductosAccion('');
     } catch (e) {
@@ -2518,9 +2600,11 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
         e && typeof e === 'object' && 'message' in e
           ? String((e as { message: string }).message)
           : 'Error en acción masiva.';
+      const avance = hechos > 0 ? `Quedaron ${hechos} de ${ids.length}. El resto no se tocó. ` : '';
       setError(
-        `${msg} Si ves “function does not exist”, ejecuta en Supabase el bloque admin_set_productos_activo_bulk y admin_eliminar_productos de supabase-admin-panel.sql.`
+        `${avance}${msg} Si ves “function does not exist”, ejecuta en Supabase el bloque admin_set_productos_activo_bulk y admin_eliminar_productos de supabase-admin-panel.sql.`
       );
+      if (hechos > 0) void cargarKpis();
     } finally {
       setAccionando(null);
     }
@@ -3726,6 +3810,37 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                     </div>
                     {ajusteCobroAviso ? <p className="dashboard-ajuste-cobro-aviso">{ajusteCobroAviso}</p> : null}
                   </div>
+                  <div className="dashboard-ajuste-cobro">
+                    <p className="dashboard-ajuste-cobro-titulo">Pausa automática de artículos</p>
+                    <p className="dashboard-ajuste-cobro-texto">
+                      {ajustePausaArticulos == null
+                        ? 'Este control se activa cuando el ajuste ya está en la base de datos.'
+                        : ajustePausaArticulos.modo === 'no_pausar'
+                          ? 'La pausa automática está apagada. Ningún artículo se pausa por fecha. Los que ya están pausados siguen así hasta que los actives. La pausa manual sigue igual.'
+                          : 'Modo de pausar artículos: lo que lleve más de 60 días sin confirmar stock se pausa solo.'}
+                    </p>
+                    <div className="dashboard-ajuste-cobro-acciones">
+                      <button
+                        type="button"
+                        className={`dashboard-admin-btn${ajustePausaArticulos?.modo === 'no_pausar' ? ' dashboard-ajuste-cobro-btn--activo' : ''}`}
+                        disabled={guardandoAjustePausaArticulos || ajustePausaArticulos == null}
+                        onClick={() => void cambiarAjustePausaArticulos('no_pausar')}
+                      >
+                        No pausar artículos
+                      </button>
+                      <button
+                        type="button"
+                        className={`dashboard-admin-btn${ajustePausaArticulos?.modo === 'pausar' ? ' dashboard-ajuste-cobro-btn--activo' : ''}`}
+                        disabled={guardandoAjustePausaArticulos || ajustePausaArticulos == null}
+                        onClick={() => void cambiarAjustePausaArticulos('pausar')}
+                      >
+                        Volver al modo de pausar artículos
+                      </button>
+                    </div>
+                    {ajustePausaArticulosAviso ? (
+                      <p className="dashboard-ajuste-cobro-aviso">{ajustePausaArticulosAviso}</p>
+                    ) : null}
+                  </div>
                   <p className="dashboard-kpi-grid-hint">Pulsa una tarjeta para ver el listado detallado (datos ya cargados en esta sesión).</p>
                   <div className="dashboard-kpi-grupos">
                     <div className="dashboard-kpi-grupo">
@@ -4378,7 +4493,7 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                           hayMasProductosAdmin ? ' (hay más de 1000; afina el filtro o carga otro bloque)' : ''
                         }. `}
                     Hasta {ADMIN_PRODUCTOS_LIMIT} por consulta. Pulsa «Aplicar filtros» (o Intro) para buscar.
-                    Las acciones masivas aplican a esta lista cargada (máximo {ADMIN_PRODUCTOS_LIMIT} por bloque).
+                    Las acciones masivas aplican a esta lista y se envían de {ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE} en {ADMIN_PRODUCTOS_ACCION_MASIVA_LOTE}.
                   </p>
                   <div className="dashboard-admin-acciones-masivas dashboard-admin-bulk-productos-toolbar">
                     <label htmlFor="admin-bulk-productos-accion" className="dashboard-admin-filtro-vertical">
