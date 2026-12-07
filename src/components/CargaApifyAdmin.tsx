@@ -44,6 +44,21 @@ function etiquetaVendedor(v: VendedorApify): string {
   return v.nombre_comercial?.trim() || v.nombre?.trim() || v.id;
 }
 
+function textoParaBuscar(valor: string): string {
+  return valor
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '');
+}
+
+/** Cada palabra escrita tiene que aparecer en el nombre comercial o en el nombre. */
+function vendedorCoincide(v: VendedorApify, consulta: string): boolean {
+  const palabras = textoParaBuscar(consulta).split(/\s+/).filter((p) => p.length > 0);
+  if (palabras.length === 0) return true;
+  const nombre = textoParaBuscar(`${v.nombre_comercial ?? ''} ${v.nombre ?? ''}`);
+  return palabras.every((palabra) => nombre.includes(palabra));
+}
+
 function normalizarCodigo(raw: string): string {
   return raw.trim().toUpperCase().replace(/\s+/g, '-');
 }
@@ -256,6 +271,8 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
   const confirmacionRef = useRef<HTMLDivElement>(null);
   const filasRef = useRef<FilaApifyLista[]>([]);
   const [tiendaId, setTiendaId] = useState('');
+  const [busquedaVendedor, setBusquedaVendedor] = useState('');
+  const [busquedaPaso, setBusquedaPaso] = useState('');
   const [archivo, setArchivo] = useState<File | null>(null);
   const [filas, setFilas] = useState<FilaApifyLista[]>([]);
   const [resumen, setResumen] = useState('');
@@ -299,6 +316,11 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
       .sort((a, b) => etiquetaVendedor(a).localeCompare(etiquetaVendedor(b), 'es'));
   }, [vendedores, vertical]);
 
+  const vendedoresFiltrados = useMemo(
+    () => vendedoresVertical.filter((v) => vendedorCoincide(v, busquedaVendedor)),
+    [vendedoresVertical, busquedaVendedor]
+  );
+
   const vendedor = vendedoresVertical.find((v) => v.id === tiendaId) ?? null;
   const tiendasParaPaso = useMemo(() => {
     return vendedores
@@ -310,6 +332,11 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
       })
       .sort((a, b) => etiquetaVendedor(a).localeCompare(etiquetaVendedor(b), 'es'));
   }, [vendedores, vertical]);
+
+  const tiendasPasoFiltradas = useMemo(
+    () => tiendasParaPaso.filter((v) => vendedorCoincide(v, busquedaPaso)),
+    [tiendasParaPaso, busquedaPaso]
+  );
 
   const limpiarLote = () => {
     filasRef.current = [];
@@ -891,7 +918,9 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
             onChange={(e) => {
               setVertical(e.target.value === VERTICAL_MOTO ? VERTICAL_MOTO : VERTICAL_AUTO);
               setTiendaId('');
+              setBusquedaVendedor('');
               setPasoTiendaId('');
+              setBusquedaPaso('');
               setPasoEstado('idle');
               setPasoMensaje('');
               setResetEstado('idle');
@@ -939,13 +968,32 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
         ) : (
           <label>
             Vendedor
+            <input
+              type="text"
+              value={busquedaVendedor}
+              disabled={ocupado}
+              placeholder="Una palabra del nombre"
+              onChange={(e) => {
+                const valor = e.target.value;
+                setBusquedaVendedor(valor);
+                const coinciden = vendedoresVertical.filter((v) => vendedorCoincide(v, valor));
+                if (coinciden.length === 1) setTiendaId(coinciden[0].id);
+                else if (tiendaId && !coinciden.some((v) => v.id === tiendaId)) setTiendaId('');
+              }}
+            />
             <select
               value={tiendaId}
-              disabled={ocupado}
+              disabled={ocupado || vendedoresFiltrados.length === 0}
               onChange={(e) => setTiendaId(e.target.value)}
             >
-              <option value="">Selecciona un vendedor…</option>
-              {vendedoresVertical.map((v) => (
+              <option value="">
+                {busquedaVendedor.trim()
+                  ? vendedoresFiltrados.length === 0
+                    ? 'Ningún vendedor con esa palabra'
+                    : 'Elige entre los encontrados…'
+                  : 'Selecciona un vendedor…'}
+              </option>
+              {vendedoresFiltrados.map((v) => (
                 <option key={v.id} value={v.id}>
                   {etiquetaVendedor(v)}
                   {v.rif?.trim() ? ` · ${v.rif.trim()}` : ''}
@@ -1095,17 +1143,38 @@ export function CargaApifyAdmin({ vendedores, onImportado, onAbrirVisor, onVitri
         <div className="dashboard-admin-import-vendedor-controles">
           <label>
             Tienda ya creada
+            <input
+              type="text"
+              value={busquedaPaso}
+              disabled={ocupado}
+              placeholder="Una palabra del nombre"
+              onChange={(e) => {
+                const valor = e.target.value;
+                setBusquedaPaso(valor);
+                const coinciden = tiendasParaPaso.filter((v) => vendedorCoincide(v, valor));
+                if (coinciden.length === 1) setPasoTiendaId(coinciden[0].id);
+                else if (pasoTiendaId && !coinciden.some((v) => v.id === pasoTiendaId)) setPasoTiendaId('');
+                setPasoEstado('idle');
+                setPasoMensaje('');
+              }}
+            />
             <select
               value={pasoTiendaId}
-              disabled={ocupado}
+              disabled={ocupado || tiendasPasoFiltradas.length === 0}
               onChange={(e) => {
                 setPasoTiendaId(e.target.value);
                 setPasoEstado('idle');
                 setPasoMensaje('');
               }}
             >
-              <option value="">Selecciona una tienda…</option>
-              {tiendasParaPaso.map((v) => (
+              <option value="">
+                {busquedaPaso.trim()
+                  ? tiendasPasoFiltradas.length === 0
+                    ? 'Ninguna tienda con esa palabra'
+                    : 'Elige entre las encontradas…'
+                  : 'Selecciona una tienda…'}
+              </option>
+              {tiendasPasoFiltradas.map((v) => (
                 <option key={v.id} value={v.id}>
                   {etiquetaVendedor(v)}
                   {v.rif?.trim() ? ` · ${v.rif.trim()}` : ''}
