@@ -12,9 +12,13 @@
   position: relative;
 }
 
+.carga-apify-buscador:focus-within {
+  z-index: 30;
+}
+
 .carga-apify-buscador-lista {
   position: absolute;
-  z-index: 5;
+  z-index: 30;
   top: calc(100% + 0.15rem);
   left: 0;
   right: 0;
@@ -42,8 +46,9 @@
   cursor: pointer;
 }
 
-.carga-apify-buscador-opcion:hover {
-  background: #f1f5f9;
+.carga-apify-buscador-opcion:hover,
+.carga-apify-buscador-opcion--activa {
+  background: #e0e7ff;
 }
 
 .carga-apify-buscador-mas,

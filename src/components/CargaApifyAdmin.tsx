@@ -110,30 +110,31 @@ function BuscadorVendedor({
           else if (elegidoId && !lista.some((v) => v.id === elegidoId)) onElegir('');
         }}
       />
-      {abierto && consulta && visibles.length > 1 && (
+      {abierto && consulta && (
         <ul className="carga-apify-buscador-lista" role="listbox">
-          {visibles.map((v) => (
-            <li key={v.id}>
-              <button
-                type="button"
-                className="carga-apify-buscador-opcion"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => {
-                  onElegir(v.id);
-                  setAbierto(false);
-                }}
-              >
-                {opcionVendedor(v)}
-              </button>
-            </li>
-          ))}
+          {visibles.length === 0 ? (
+            <li className="carga-apify-buscador-vacio">{sinResultados}</li>
+          ) : (
+            visibles.map((v) => (
+              <li key={v.id}>
+                <button
+                  type="button"
+                  className={`carga-apify-buscador-opcion${v.id === elegidoId ? ' carga-apify-buscador-opcion--activa' : ''}`}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    onElegir(v.id);
+                    setAbierto(false);
+                  }}
+                >
+                  {opcionVendedor(v)}
+                </button>
+              </li>
+            ))
+          )}
           {coinciden.length > visibles.length && (
             <li className="carga-apify-buscador-mas">Hay más. Escribe otra palabra.</li>
           )}
         </ul>
-      )}
-      {abierto && consulta && coinciden.length === 0 && (
-        <p className="carga-apify-buscador-vacio">{sinResultados}</p>
       )}
     </div>
   );
