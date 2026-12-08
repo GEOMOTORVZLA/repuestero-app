@@ -235,4 +235,80 @@ $$;
 
 grant execute on function public.admin_flujo_contactos() to authenticated;
 
+-- Listado de fichas abiertas hoy (hora de Venezuela). Solo administrador.
+create or replace function public.admin_flujo_fichas_hoy()
+returns table (
+  clase text,
+  nombre text,
+  dueno text,
+  veces int
+)
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  hoy_ini timestamptz;
+begin
+  if not exists (
+    select 1
+    from auth.users me
+    where me.id = auth.uid()
+      and coalesce(me.raw_app_meta_data ->> 'role', '') = 'admin'
+  ) then
+    raise exception 'No autorizado';
+  end if;
+
+  hoy_ini := ((timezone('America/Caracas', now()))::date::timestamp AT TIME ZONE 'America/Caracas');
+
+  return query
+  select q.clase, q.nombre, q.dueno, q.veces
+  from (
+    select
+      'producto'::text as clase,
+      coalesce(nullif(trim(p.nombre), ''), 'Producto ya no está') as nombre,
+      coalesce(nullif(trim(t.nombre_comercial), ''), nullif(trim(t.nombre), ''), '—') as dueno,
+      count(*)::int as veces
+    from public.contactos_productos c
+    left join public.productos p on p.id = c.producto_id
+    left join public.tiendas t on t.id = c.tienda_id
+    where c.created_at >= hoy_ini
+      and c.tipo_contacto = 'contactar_modal'
+      and c.producto_id is not null
+    group by c.producto_id, p.nombre, t.nombre_comercial, t.nombre
+
+    union all
+
+    select
+      'vendedor'::text,
+      coalesce(nullif(trim(t.nombre_comercial), ''), nullif(trim(t.nombre), ''), 'Vendedor'),
+      coalesce(nullif(trim(t.nombre_comercial), ''), nullif(trim(t.nombre), ''), '—'),
+      count(*)::int
+    from public.contactos_productos c
+    left join public.tiendas t on t.id = c.tienda_id
+    where c.created_at >= hoy_ini
+      and c.tipo_contacto = 'contactar_modal'
+      and c.producto_id is null
+      and c.tienda_id is not null
+    group by c.tienda_id, t.nombre_comercial, t.nombre
+
+    union all
+
+    select
+      'taller'::text,
+      coalesce(nullif(trim(tl.nombre_comercial), ''), nullif(trim(tl.nombre), ''), 'Taller'),
+      coalesce(nullif(trim(tl.nombre_comercial), ''), nullif(trim(tl.nombre), ''), '—'),
+      count(*)::int
+    from public.contactos_talleres c
+    left join public.talleres tl on tl.id = c.taller_id
+    where c.created_at >= hoy_ini
+      and c.tipo_contacto = 'contactar_modal'
+    group by c.taller_id, tl.nombre_comercial, tl.nombre
+  ) q
+  order by q.veces desc, q.nombre;
+end;
+$$;
+
+grant execute on function public.admin_flujo_fichas_hoy() to authenticated;
+
 NOTIFY pgrst, 'reload schema';

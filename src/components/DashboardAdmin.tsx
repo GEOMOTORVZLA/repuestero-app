@@ -75,7 +75,8 @@ type AdminKpiDetalle =
   | 'vendedores_pendientes'
   | 'talleres_pendientes'
   | 'gruas_pendientes'
-  | 'productos_pendientes_web';
+  | 'productos_pendientes_web'
+  | 'flujo_hoy_fichas';
 
 type MotivoPausaProducto = 'stock0' | 'fecha' | 'vendedor';
 
@@ -132,6 +133,7 @@ const KPI_DETALLE_TITULO: Record<AdminKpiDetalle, string> = {
   talleres_pendientes: 'Talleres nuevos (últimos 5 días)',
   gruas_pendientes: 'Grúas nuevas (últimos 5 días)',
   productos_pendientes_web: 'Productos por autorizar (web)',
+  flujo_hoy_fichas: 'Fichas abiertas hoy',
 };
 
 /** Escapa % y _ para patrones ILIKE en filtros .or() de PostgREST */
@@ -161,7 +163,6 @@ type AdminTab =
   | 'compradores';
 
 const KPI_DETALLE_IR_TAB: Partial<Record<AdminKpiDetalle, AdminTab>> = {
-  usuarios_total: 'usuarios',
   vendedores_total: 'vendedores',
   vendedores_suspendidos_impago: 'vendedores',
   talleres_suspendidos_impago: 'talleres',
@@ -181,6 +182,7 @@ const KPI_DETALLE_IR_TAB: Partial<Record<AdminKpiDetalle, AdminTab>> = {
   productos_pendientes_web: 'productos',
 };
 
+type FilaFichaHoy = { clase: string; nombre: string | null; dueno: string | null; veces: number };
 type FlujoConteoPeriodo = { modal: number; whatsapp: number; total: number };
 type FlujoTopFila = { nombre?: string | null; total?: number };
 type AdminFlujoContactos = {
@@ -918,6 +920,52 @@ function aplicarFiltroEstadoAdminProductosQuery(
   return query;
 }
 
+async function cuentaExactaProductos(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  armar: (query: any) => any
+): Promise<number | null> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const base: any = (supabase.from('productos') as any).select('id', { count: 'exact', head: true });
+  const { count, error } = await armar(base);
+  if (error || typeof count !== 'number') return null;
+  return count;
+}
+
+/** Conteos del catálogo directo a la tabla. No depende de la lista cargada en pantalla. */
+async function contarKpiProductos(): Promise<Partial<AdminKpis> | null> {
+  const [total, activos, auto, moto, fecha, stock0, vendedor, pendientes] = await Promise.all([
+    cuentaExactaProductos((q) => q),
+    cuentaExactaProductos((q) => q.eq('activo', true)),
+    cuentaExactaProductos((q) => q.or('vertical.eq.auto,vertical.is.null')),
+    cuentaExactaProductos((q) => q.eq('vertical', 'moto')),
+    cuentaExactaProductos((q) => q.eq('activo', false).eq('pausado_por_stock_vencido', true)),
+    cuentaExactaProductos((q) =>
+      q
+        .eq('activo', false)
+        .or('pausado_por_stock_vencido.eq.false,pausado_por_stock_vencido.is.null')
+        .eq('stock_actual', 0)
+    ),
+    cuentaExactaProductos((q) =>
+      q
+        .eq('activo', false)
+        .or('pausado_por_stock_vencido.eq.false,pausado_por_stock_vencido.is.null')
+        .or('stock_actual.is.null,stock_actual.neq.0')
+    ),
+    cuentaExactaProductos((q) => q.eq('aprobacion_publica', 'pendiente')),
+  ]);
+  if (total == null) return null;
+  return {
+    productos_total: total,
+    productos_activos: activos ?? undefined,
+    productos_auto: auto ?? undefined,
+    productos_moto: moto ?? undefined,
+    productos_pausados_fecha: fecha ?? undefined,
+    productos_pausados_stock0: stock0 ?? undefined,
+    productos_pausados_vendedor: vendedor ?? undefined,
+    productos_pendientes_web: pendientes ?? undefined,
+  };
+}
+
 async function contarProductosAdmin(
   filtros: FiltrosConsultaAdminProductos,
   conCodigo: boolean
@@ -1115,8 +1163,11 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
   const [gruas, setGruas] = useState<AdminGrua[]>([]);
   const [accionando, setAccionando] = useState<string | null>(null);
   const [kpis, setKpis] = useState<AdminKpis | null>(null);
+  const [conteoProductos, setConteoProductos] = useState<Partial<AdminKpis> | null>(null);
   const [flujoContactos, setFlujoContactos] = useState<AdminFlujoContactos | null>(null);
   const [flujoContactosError, setFlujoContactosError] = useState<string | null>(null);
+  const [fichasHoy, setFichasHoy] = useState<FilaFichaHoy[] | null>(null);
+  const [fichasHoyError, setFichasHoyError] = useState<string | null>(null);
   const [conteoPorEstado, setConteoPorEstado] = useState<AdminConteoEstado[] | null>(null);
   const [conteoPorEstadoError, setConteoPorEstadoError] = useState<string | null>(null);
   const [busquedaUsuarios, setBusquedaUsuarios] = useState('');
@@ -1317,10 +1368,14 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
   };
 
   const cargarKpis = async () => {
-    const { data, error: e } = await supabase.rpc('admin_dashboard_counts');
+    const [{ data, error: e }, contados] = await Promise.all([
+      supabase.rpc('admin_dashboard_counts'),
+      contarKpiProductos(),
+    ]);
     if (!e && data && typeof data === 'object') {
       setKpis(data as AdminKpis);
     }
+    if (contados) setConteoProductos(contados);
   };
 
   const cargarFlujoContactos = async () => {
@@ -2054,6 +2109,26 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
   }, [mostradorListaAbierta]);
 
   useEffect(() => {
+    if (kpiDetalle !== 'flujo_hoy_fichas') return;
+    let cancelled = false;
+    setFichasHoy(null);
+    setFichasHoyError(null);
+    void (async () => {
+      const { data, error: e } = await supabase.rpc('admin_flujo_fichas_hoy');
+      if (cancelled) return;
+      if (e) {
+        setFichasHoyError(e.message);
+        setFichasHoy([]);
+        return;
+      }
+      setFichasHoy((data ?? []) as FilaFichaHoy[]);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [kpiDetalle]);
+
+  useEffect(() => {
     if (!kpiDetalle && !especialidadTallerModal && !userIdPerfilModal) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -2164,19 +2239,42 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
     };
   }, [kpiDetalle]);
 
-  const totalProductos = kpis?.productos_total ?? productos.length;
-  const productosActivos = kpis?.productos_activos ?? productos.filter((p) => p.activo).length;
-  const productosPausadosStock0 =
-    kpis?.productos_pausados_stock0 ??
-    productos.filter((p) => clasificarMotivoPausa(p) === 'stock0').length;
-  const productosPausadosFecha =
-    kpis?.productos_pausados_fecha ??
-    productos.filter((p) => clasificarMotivoPausa(p) === 'fecha').length;
-  const productosPausadosVendedor =
-    kpis?.productos_pausados_vendedor ??
-    productos.filter((p) => clasificarMotivoPausa(p) === 'vendedor').length;
-  const productosCountAuto = kpis?.productos_auto ?? productos.filter((p) => (p.vertical ?? 'auto') === 'auto').length;
-  const productosCountMoto = kpis?.productos_moto ?? productos.filter((p) => p.vertical === 'moto').length;
+  const numeroProducto = (clave: keyof AdminKpis, respaldo: number) => {
+    const contado = conteoProductos?.[clave];
+    if (typeof contado === 'number') return contado;
+    const remoto = kpis?.[clave];
+    if (typeof remoto === 'number') return remoto;
+    return respaldo;
+  };
+  const vendedoresN = kpis?.vendedores_total ?? vendedores.length;
+  const talleresN = kpis?.talleres_total ?? talleres.length;
+  const gruasN = kpis?.gruas_total ?? gruas.length;
+  const usuariosCuentas = vendedoresN + talleresN + gruasN;
+  const totalProductos = numeroProducto('productos_total', productos.length);
+  const productosActivos = numeroProducto(
+    'productos_activos',
+    productos.filter((p) => p.activo).length
+  );
+  const productosPausadosStock0 = numeroProducto(
+    'productos_pausados_stock0',
+    productos.filter((p) => clasificarMotivoPausa(p) === 'stock0').length
+  );
+  const productosPausadosFecha = numeroProducto(
+    'productos_pausados_fecha',
+    productos.filter((p) => clasificarMotivoPausa(p) === 'fecha').length
+  );
+  const productosPausadosVendedor = numeroProducto(
+    'productos_pausados_vendedor',
+    productos.filter((p) => clasificarMotivoPausa(p) === 'vendedor').length
+  );
+  const productosCountAuto = numeroProducto(
+    'productos_auto',
+    productos.filter((p) => (p.vertical ?? 'auto') === 'auto').length
+  );
+  const productosCountMoto = numeroProducto(
+    'productos_moto',
+    productos.filter((p) => p.vertical === 'moto').length
+  );
 
   const emailsPorUserId = useMemo(() => {
     const m = new Map<string, string | null>();
@@ -2376,9 +2474,10 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
     () => gruas.filter((g) => (g.aprobacion_estado ?? 'aprobado') === 'pendiente'),
     [gruas]
   );
-  const productosPendientesWeb = kpis?.productos_pendientes_web ?? productos.filter(
-    (p) => (p.aprobacion_publica ?? 'aprobado') === 'pendiente'
-  ).length;
+  const productosPendientesWeb = numeroProducto(
+    'productos_pendientes_web',
+    productos.filter((p) => (p.aprobacion_publica ?? 'aprobado') === 'pendiente').length
+  );
   /** Conteo operativo post auto-aprobación: registros recientes a revisar. */
   const vendedoresNuevos5Dias = vendedoresNuevos5DiasEnLista;
   const talleresNuevos5Dias = talleresNuevos5DiasEnLista;
@@ -3374,73 +3473,89 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
     const L = listasKpiResumen;
 
     switch (kpiDetalle) {
-      case 'usuarios_total': {
-        const { rows, total, trunc } = capFilasKpiModal(L.u);
+      case 'flujo_hoy_fichas': {
+        const etiquetaClase = (clase: string) =>
+          clase === 'taller' ? 'Taller' : clase === 'vendedor' ? 'Vendedor' : 'Producto';
         return (
           <>
-            {notaCargaVsKpi(kpis?.usuarios_total, usuarios.length, ADMIN_LIST_PAGE, 'usuarios')}
-            {total === 0 ? (
-              <p className="dashboard-texto-placeholder">No hay usuarios en el listado cargado.</p>
-            ) : (
-              <>
-                {truncNotice(trunc)}
-                <div className="dashboard-kpi-modal-table-wrap">
-                  <table className="dashboard-admin-table">
-                    <thead>
-                      <tr>
-                        <th>Correo</th>
-                        <th>Nombre</th>
-                        <th>Teléfono</th>
-                        <th>Tipo</th>
-                        <th>Rol</th>
-                        <th>RIF</th>
-                        <th>User ID</th>
-                        <th>Creado</th>
+            <p className="dashboard-kpi-modal-meta">
+              Cada fila es una ficha que alguien abrió hoy, con la hora de Venezuela. Veces es cuántas veces se abrió, no cuántas personas distintas.
+            </p>
+            {fichasHoy == null && fichasHoyError == null && (
+              <p className="dashboard-texto-placeholder">Cargando fichas de hoy…</p>
+            )}
+            {fichasHoyError != null && (
+              <p className="dashboard-kpi-modal-aviso">
+                No se pudo cargar el listado. Ejecuta en Supabase el archivo{' '}
+                <code>supabase-admin-flujo-contactos.sql</code> y recarga. Detalle: {fichasHoyError}
+              </p>
+            )}
+            {fichasHoy != null && fichasHoy.length === 0 && fichasHoyError == null && (
+              <p className="dashboard-texto-placeholder">Hoy todavía no se abrió ninguna ficha.</p>
+            )}
+            {fichasHoy != null && fichasHoy.length > 0 && (
+              <div className="dashboard-kpi-modal-table-wrap">
+                <table className="dashboard-admin-table">
+                  <thead>
+                    <tr>
+                      <th>Tipo</th>
+                      <th>Nombre</th>
+                      <th>De quién</th>
+                      <th>Veces</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {fichasHoy.map((fila, i) => (
+                      <tr key={`${fila.clase}-${fila.nombre}-${i}`}>
+                        <td>{etiquetaClase(fila.clase)}</td>
+                        <td className="dashboard-admin-texto-td">{fila.nombre?.trim() || '—'}</td>
+                        <td className="dashboard-admin-texto-td">{fila.dueno?.trim() || '—'}</td>
+                        <td>{fila.veces ?? 0}</td>
                       </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((u) => (
-                        <tr key={u.user_id}>
-                          <td className="dashboard-admin-email-td">
-                            {celdaEmailAdmin(u.email)}
-                          </td>
-                          <td className="dashboard-admin-texto-td">
-                            <span className="dashboard-admin-nombre-con-correo">
-                              {celdaTextoUnaLineaAdmin(u.nombre)}
-                              {marcasCorreoRegistroAdmin(u)}
-                            </span>
-                          </td>
-                          <td className="dashboard-admin-texto-td">{celdaTextoUnaLineaAdmin(u.telefono)}</td>
-                          <td className="dashboard-admin-texto-td">{celdaTextoUnaLineaAdmin(u.tipo_cuenta)}</td>
-                          <td className="dashboard-admin-texto-td">{celdaTextoUnaLineaAdmin(u.role)}</td>
-                          <td className="dashboard-admin-rif-td">
-                            {celdaRifAdmin(rifPorUserId.get(u.user_id) ?? null)}
-                          </td>
-                          <td className="dashboard-admin-userid-td">
-                            <AdminCeldaUserId
-                              userId={u.user_id}
-                              onVer={() =>
-                                setUserIdPerfilModal({
-                                  nombre: u.email || 'Usuario',
-                                  userId: u.user_id,
-                                })
-                              }
-                            />
-                          </td>
-                          <td className="dashboard-admin-texto-td dashboard-admin-membresia-td">
-                            {celdaTextoUnaLineaAdmin(fmtFechaCortaAdmin(u.creado_en))}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="dashboard-kpi-modal-meta">Filas mostradas: {rows.length}</p>
-              </>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </>
         );
       }
+      case 'usuarios_total':
+        return (
+          <>
+            <p className="dashboard-kpi-modal-meta">
+              Usuarios es la suma de vendedores, talleres y grúas. Incluye fichas del directorio que no tienen cuenta de acceso.
+            </p>
+            <div className="dashboard-kpi-modal-table-wrap">
+              <table className="dashboard-admin-table">
+                <thead>
+                  <tr>
+                    <th>Grupo</th>
+                    <th>Cantidad</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Vendedores</td>
+                    <td>{vendedoresN}</td>
+                  </tr>
+                  <tr>
+                    <td>Talleres</td>
+                    <td>{talleresN}</td>
+                  </tr>
+                  <tr>
+                    <td>Grúas</td>
+                    <td>{gruasN}</td>
+                  </tr>
+                  <tr>
+                    <td>Total</td>
+                    <td>{usuariosCuentas}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </>
+        );
       case 'vendedores_total':
         return (
           <>
@@ -3906,7 +4021,7 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                           onClick={() => setKpiDetalle('usuarios_total')}
                         >
                           <p className="dashboard-kpi-label">Usuarios (total)</p>
-                          <p className="dashboard-kpi-valor">{kpis?.usuarios_total ?? usuarios.length}</p>
+                          <p className="dashboard-kpi-valor">{usuariosCuentas}</p>
                         </button>
                         <button
                           type="button"
@@ -3931,14 +4046,6 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                         >
                           <p className="dashboard-kpi-label">Grúas (total)</p>
                           <p className="dashboard-kpi-valor">{kpis?.gruas_total ?? gruas.length}</p>
-                        </button>
-                        <button
-                          type="button"
-                          className="dashboard-kpi-card dashboard-kpi-card--clickable"
-                          onClick={() => setKpiDetalle('compradores_total')}
-                        >
-                          <p className="dashboard-kpi-label">Compradores (total)</p>
-                          <p className="dashboard-kpi-valor">{kpis?.compradores_total ?? compradores.length}</p>
                         </button>
                       </div>
                     </div>
@@ -4025,10 +4132,14 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                       ) : (
                         <>
                           <div className="dashboard-kpi-grid">
-                            <div className="dashboard-kpi-card">
+                            <button
+                              type="button"
+                              className="dashboard-kpi-card dashboard-kpi-card--clickable"
+                              onClick={() => setKpiDetalle('flujo_hoy_fichas')}
+                            >
                               <p className="dashboard-kpi-label">Hoy · abrió ficha</p>
                               <p className="dashboard-kpi-valor">{flujoContactos?.hoy?.modal ?? 0}</p>
-                            </div>
+                            </button>
                             <div className="dashboard-kpi-card">
                               <p className="dashboard-kpi-label">Hoy · WhatsApp</p>
                               <p className="dashboard-kpi-valor">{flujoContactos?.hoy?.whatsapp ?? 0}</p>
@@ -4103,7 +4214,6 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                                   <th>Vendedores</th>
                                   <th>Talleres</th>
                                   <th>Grúas</th>
-                                  <th>Compradores</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -4113,7 +4223,6 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                                     <td>{fila.vendedores ?? 0}</td>
                                     <td>{fila.talleres ?? 0}</td>
                                     <td>{fila.gruas ?? 0}</td>
-                                    <td>{fila.compradores ?? 0}</td>
                                   </tr>
                                 ))}
                               </tbody>

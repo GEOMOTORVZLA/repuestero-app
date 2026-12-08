@@ -27,7 +27,11 @@ begin
   );
 
   return json_build_object(
-    'usuarios_total', (select count(*)::int from auth.users),
+    'usuarios_total', (
+      (select count(*) from public.tiendas)
+      + (select count(*) from public.talleres)
+      + (select count(*) from public.gruas)
+    )::int,
     'vendedores_total', (select count(*)::int from public.tiendas),
     'vendedores_suspendidos_impago', (
       select count(*)::int
