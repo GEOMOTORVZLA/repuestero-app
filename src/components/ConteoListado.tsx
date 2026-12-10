@@ -18,10 +18,10 @@ export function ConteoListado({
     <div className="conteo-listado">
       {children}
       {conocido && (
-        <p className="conteo-listado-cifra" aria-live="polite">
+        <p className="conteo-listado-cifra" aria-live="polite" title={`Mostrando ${mostrados} de ${total}`}>
           <span className="conteo-listado-num">{mostrados.toLocaleString('es-VE')}</span>
-          <span className="conteo-listado-de">de</span>
-          <span className="conteo-listado-num">{total.toLocaleString('es-VE')}</span>
+          <span className="conteo-listado-de">/</span>
+          <span className="conteo-listado-num">{total!.toLocaleString('es-VE')}</span>
         </p>
       )}
     </div>

@@ -16,6 +16,10 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+.env*
+
+# Claves Supabase generadas para la maqueta (npm run maqueta:env)
+maqueta/env.local.js
 
 # Nunca versionar OAuth / credenciales (Vite sirve `public/` tal cual)
 public/client_secret*.json
@@ -43,3 +47,4 @@ supabase/.temp/
 
 # Reporte local al copiar fotos externas a Storage
 scripts/out/
+.vercel

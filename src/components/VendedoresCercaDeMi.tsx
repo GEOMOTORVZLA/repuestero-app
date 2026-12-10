@@ -798,7 +798,7 @@ export function VendedoresCercaDeMi({
 
   return (
     <section className="vendedores-cerca" id="vendedores-cerca">
-      <h2 className="vendedores-cerca-titulo">VENTAS DE PRODUCTOS CERCA DE MI ZONA</h2>
+      <h2 className="vendedores-cerca-titulo">Ventas cerca de tu zona</h2>
       <p className="vendedores-cerca-subtitulo">
         Encuentra a nuestros vendedores de repuestos: por ciudad o por cercanía con tu ubicación.
       </p>

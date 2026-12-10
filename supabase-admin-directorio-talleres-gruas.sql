@@ -13,10 +13,10 @@ declare
   insertados int := 0;
   omitidos int := 0;
   duplicados text[] := '{}';
-  nombre text;
+  v_nombre text;
   tel text;
   est text;
-  especialidad text[];
+  v_especialidad text[];
 begin
   if not public.is_admin() then
     raise exception 'No autorizado';
@@ -30,27 +30,27 @@ begin
 
   for fila in select value from jsonb_array_elements(p_filas)
   loop
-    nombre := nullif(btrim(fila->>'nombre'), '');
+    v_nombre := nullif(btrim(fila->>'nombre'), '');
     tel := nullif(regexp_replace(coalesce(fila->>'telefono', ''), '\D', '', 'g'), '');
     est := nullif(btrim(fila->>'estado'), '');
     select coalesce(array_agg(valor), '{}')
-      into especialidad
+      into v_especialidad
       from jsonb_array_elements_text(coalesce(fila->'especialidad', '[]'::jsonb)) as valor
       where btrim(valor) <> '';
-    if nombre is null or tel is null or est is null or coalesce(array_length(especialidad, 1), 0) = 0 then
+    if v_nombre is null or tel is null or est is null or coalesce(array_length(v_especialidad, 1), 0) = 0 then
       omitidos := omitidos + 1;
       continue;
     end if;
     if exists (
       select 1
       from public.talleres t
-      where lower(btrim(coalesce(t.nombre_comercial, t.nombre, ''))) = lower(nombre)
+      where lower(btrim(coalesce(t.nombre_comercial, t.nombre, ''))) = lower(v_nombre)
         and t.estado = est
         and regexp_replace(coalesce(t.telefono, ''), '\D', '', 'g') = tel
     ) then
       omitidos := omitidos + 1;
       if coalesce(array_length(duplicados, 1), 0) < 20 then
-        duplicados := array_append(duplicados, nombre);
+        duplicados := array_append(duplicados, v_nombre);
       end if;
       continue;
     end if;
@@ -73,9 +73,9 @@ begin
       bloqueado,
       membresia_hasta
     ) values (
-      nombre,
-      nombre,
-      especialidad,
+      v_nombre,
+      v_nombre,
+      v_especialidad,
       coalesce(nullif(btrim(fila->>'vertical'), ''), 'auto'),
       est,
       nullif(btrim(fila->>'ciudad'), ''),
@@ -108,10 +108,10 @@ declare
   insertados int := 0;
   omitidos int := 0;
   duplicados text[] := '{}';
-  nombre text;
+  v_nombre text;
   tel text;
   est text;
-  tipos text[];
+  v_tipos text[];
 begin
   if not public.is_admin() then
     raise exception 'No autorizado';
@@ -125,27 +125,27 @@ begin
 
   for fila in select value from jsonb_array_elements(p_filas)
   loop
-    nombre := nullif(btrim(fila->>'nombre'), '');
+    v_nombre := nullif(btrim(fila->>'nombre'), '');
     tel := nullif(regexp_replace(coalesce(fila->>'telefono', ''), '\D', '', 'g'), '');
     est := nullif(btrim(fila->>'estado'), '');
     select coalesce(array_agg(valor), '{}')
-      into tipos
+      into v_tipos
       from jsonb_array_elements_text(coalesce(fila->'tipos', '[]'::jsonb)) as valor
       where btrim(valor) <> '';
-    if nombre is null or tel is null or est is null or coalesce(array_length(tipos, 1), 0) = 0 then
+    if v_nombre is null or tel is null or est is null or coalesce(array_length(v_tipos, 1), 0) = 0 then
       omitidos := omitidos + 1;
       continue;
     end if;
     if exists (
       select 1
       from public.gruas g
-      where lower(btrim(coalesce(g.nombre_comercial, g.nombre, ''))) = lower(nombre)
+      where lower(btrim(coalesce(g.nombre_comercial, g.nombre, ''))) = lower(v_nombre)
         and g.estado = est
         and regexp_replace(coalesce(g.telefono, ''), '\D', '', 'g') = tel
     ) then
       omitidos := omitidos + 1;
       if coalesce(array_length(duplicados, 1), 0) < 20 then
-        duplicados := array_append(duplicados, nombre);
+        duplicados := array_append(duplicados, v_nombre);
       end if;
       continue;
     end if;
@@ -169,9 +169,9 @@ begin
       bloqueado,
       membresia_hasta
     ) values (
-      nombre,
-      nombre,
-      tipos,
+      v_nombre,
+      v_nombre,
+      v_tipos,
       coalesce((fila->>'servicio_24h')::boolean, false),
       coalesce((fila->>'auxilio_vial')::boolean, false),
       est,

@@ -6,6 +6,7 @@ import { bannerEstadoCuentaNegocio } from '../utils/estadoCuentaVendedorTaller';
 import type { BannerEstadoCuenta } from '../utils/estadoCuentaVendedorTaller';
 import { EstadoCuentaNegocioBanner } from './EstadoCuentaNegocioBanner';
 import { CambiarCorreoAcceso } from './CambiarCorreoAcceso';
+import './PerfilUsuario.css';
 import './Dashboard.css';
 
 type TabGrua = 'datos' | 'seguridad';
@@ -134,6 +135,7 @@ export function DashboardGrua({ onVolverInicio }: DashboardGruaProps) {
       <div className="dashboard-main">
         <header className="dashboard-header">
           <div className="dashboard-header-titulos">
+            <p className="dashboard-kicker">Cuenta de negocio</p>
             <h1 className="dashboard-titulo">Panel de grúa</h1>
             <p className="dashboard-subtitulo">
               Consulta y actualiza los datos de tu servicio de emergencia en Geomotor.
@@ -160,7 +162,13 @@ export function DashboardGrua({ onVolverInicio }: DashboardGruaProps) {
 
           {tab === 'datos' && (
             <section className="dashboard-seccion">
-              <h2 className="dashboard-seccion-titulo">Datos de la grúa</h2>
+              <header className="dashboard-resumen-cabeza">
+                <p className="dashboard-kicker">Cuenta</p>
+                <h2 className="dashboard-seccion-titulo">Datos de la grúa</h2>
+                <p className="dashboard-kpi-grid-hint">
+                  Datos de tu servicio de emergencia y lo que verán quienes busquen auxilio en tu zona.
+                </p>
+              </header>
               <div className="dashboard-card">
                 <PerfilGrua />
               </div>
@@ -169,7 +177,11 @@ export function DashboardGrua({ onVolverInicio }: DashboardGruaProps) {
 
           {tab === 'seguridad' && (
             <section className="dashboard-seccion">
-              <h2 className="dashboard-seccion-titulo">Seguridad de la cuenta</h2>
+              <header className="dashboard-resumen-cabeza">
+                <p className="dashboard-kicker">Cuenta</p>
+                <h2 className="dashboard-seccion-titulo">Seguridad de la cuenta</h2>
+                <p className="dashboard-kpi-grid-hint">Correo de acceso y contraseña de esta cuenta.</p>
+              </header>
               <div className="dashboard-card">
                 <CambiarCorreoAcceso />
                 <form onSubmit={guardarPassword} className="perfil-usuario-form">

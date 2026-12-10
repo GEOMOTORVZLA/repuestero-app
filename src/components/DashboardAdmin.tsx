@@ -3872,6 +3872,7 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
       <div className="dashboard-main">
         <header className="dashboard-header">
           <div className="dashboard-header-titulos">
+            <p className="dashboard-kicker">Control Geomotor</p>
             <h1 className="dashboard-titulo">Panel administrador</h1>
             <p className="dashboard-subtitulo">
               Usuarios, perfiles, productos y <strong>autorización</strong> para la web (vendedores, talleres, grúas y cada
@@ -3892,8 +3893,14 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
           ) : (
             <>
               {tab === 'resumen' && (
-                <section className="dashboard-seccion">
-                  <h2 className="dashboard-seccion-titulo">Resumen global</h2>
+                <section className="dashboard-seccion dashboard-seccion--resumen">
+                  <header className="dashboard-resumen-cabeza">
+                    <p className="dashboard-kicker">Administración</p>
+                    <h2 className="dashboard-seccion-titulo">Resumen global</h2>
+                    <p className="dashboard-kpi-grid-hint">
+                      Controles de cobro y pausa, y KPIs del sistema. Pulsa una tarjeta para ver el listado.
+                    </p>
+                  </header>
                   <div className="dashboard-ajuste-cobro">
                     <p className="dashboard-ajuste-cobro-titulo">Cobro de membresía</p>
                     <p className="dashboard-ajuste-cobro-texto">
@@ -3956,7 +3963,9 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                       <p className="dashboard-ajuste-cobro-aviso">{ajustePausaArticulosAviso}</p>
                     ) : null}
                   </div>
-                  <p className="dashboard-kpi-grid-hint">Pulsa una tarjeta para ver el listado detallado (datos ya cargados en esta sesión).</p>
+                  <p className="dashboard-kpi-grid-hint dashboard-kpi-grid-hint--kpi">
+                    Pulsa una tarjeta para ver el listado detallado (datos ya cargados en esta sesión).
+                  </p>
                   <div className="dashboard-kpi-grupos">
                     <div className="dashboard-kpi-grupo">
                       <h3 className="dashboard-kpi-grupo-titulo">Atención / pendientes</h3>
@@ -4197,85 +4206,41 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
                     <div className="dashboard-kpi-grupo">
                       <h3 className="dashboard-kpi-grupo-titulo">Cuentas por estado</h3>
                       <p className="dashboard-kpi-grid-hint">
-                        Según el estado indicado en el registro. Solo visible para administrador. Ejecuta{' '}
-                        <code>supabase-admin-gruas-metricas.sql</code> si falta la columna de grúas.
+                        Vendedores, talleres y grúas según el estado del registro. Una sola tabla para leer bien en el
+                        teléfono. Ejecuta <code>supabase-admin-gruas-metricas.sql</code> si falta la columna de grúas.
                       </p>
                       {conteoPorEstadoError ? (
                         <p className="dashboard-admin-productos-hint">
                           No se pudo cargar el conteo por estado. Detalle: {conteoPorEstadoError}
                         </p>
                       ) : (
-                        <>
-                          <div className="dashboard-admin-table-wrap dashboard-admin-conteo-estado-wrap">
-                            <table className="dashboard-admin-table">
-                              <thead>
-                                <tr>
-                                  <th>Estado</th>
-                                  <th>Vendedores</th>
-                                  <th>Talleres</th>
-                                  <th>Grúas</th>
+                        <div className="dashboard-admin-table-wrap dashboard-admin-conteo-estado-wrap">
+                          <table className="dashboard-admin-table dashboard-admin-conteo-estado">
+                            <thead>
+                              <tr>
+                                <th>Estado</th>
+                                <th>Vend.</th>
+                                <th>Tall.</th>
+                                <th>Grúas</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {(conteoPorEstado ?? []).map((fila) => (
+                                <tr key={fila.estado}>
+                                  <td className="dashboard-admin-texto-td" data-label="Estado">
+                                    {fila.estado}
+                                  </td>
+                                  <td data-label="Vend.">{fila.vendedores ?? 0}</td>
+                                  <td data-label="Tall.">{fila.talleres ?? 0}</td>
+                                  <td data-label="Grúas">{fila.gruas ?? 0}</td>
                                 </tr>
-                              </thead>
-                              <tbody>
-                                {(conteoPorEstado ?? []).map((fila) => (
-                                  <tr key={fila.estado}>
-                                    <td className="dashboard-admin-texto-td">{fila.estado}</td>
-                                    <td>{fila.vendedores ?? 0}</td>
-                                    <td>{fila.talleres ?? 0}</td>
-                                    <td>{fila.gruas ?? 0}</td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                            {(conteoPorEstado == null || conteoPorEstado.length === 0) && (
-                              <p className="dashboard-texto-placeholder">Sin datos de estados todavía.</p>
-                            )}
-                          </div>
-                          <div className="dashboard-flujo-tablas">
-                            <div>
-                              <h4 className="dashboard-kpi-grupo-titulo">Talleres por estado</h4>
-                              <div className="dashboard-admin-table-wrap">
-                                <table className="dashboard-admin-table">
-                                  <thead>
-                                    <tr>
-                                      <th>Estado</th>
-                                      <th>Talleres</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {(conteoPorEstado ?? []).map((fila) => (
-                                      <tr key={`tall-${fila.estado}`}>
-                                        <td className="dashboard-admin-texto-td">{fila.estado}</td>
-                                        <td>{fila.talleres ?? 0}</td>
-                                      </tr>
-                                    ))}
-                                  </tbody>
-                                </table>
-                              </div>
-                            </div>
-                            <div>
-                              <h4 className="dashboard-kpi-grupo-titulo">Grúas por estado</h4>
-                              <div className="dashboard-admin-table-wrap">
-                                <table className="dashboard-admin-table">
-                                  <thead>
-                                    <tr>
-                                      <th>Estado</th>
-                                      <th>Grúas</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {(conteoPorEstado ?? []).map((fila) => (
-                                      <tr key={`grua-${fila.estado}`}>
-                                        <td className="dashboard-admin-texto-td">{fila.estado}</td>
-                                        <td>{fila.gruas ?? 0}</td>
-                                      </tr>
-                                    ))}
-                                  </tbody>
-                                </table>
-                              </div>
-                            </div>
-                          </div>
-                        </>
+                              ))}
+                            </tbody>
+                          </table>
+                          {(conteoPorEstado == null || conteoPorEstado.length === 0) && (
+                            <p className="dashboard-texto-placeholder">Sin datos de estados todavía.</p>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -4886,9 +4851,15 @@ export function DashboardAdmin({ onVolverInicio, vertical: verticalEntrada }: Da
 
               {tab === 'mostrador' && (
                 <section className="dashboard-seccion">
-                  <h2 className="dashboard-seccion-titulo dashboard-seccion-titulo--mostrador-busqueda">
-                    BÚSQUEDA EN PRODUCTOS PUBLICADOS
-                  </h2>
+                  <header className="dashboard-resumen-cabeza">
+                    <p className="dashboard-kicker">Mostrador</p>
+                    <h2 className="dashboard-seccion-titulo dashboard-seccion-titulo--mostrador-busqueda">
+                      Búsqueda en productos publicados
+                    </h2>
+                    <p className="dashboard-kpi-grid-hint">
+                      Abre el catálogo publicado de un vendedor, como el visor de mostrador.
+                    </p>
+                  </header>
                   <p className="dashboard-admin-productos-hint">
                     Escribe parte del nombre comercial, del nombre o del RIF. No hace falta el nombre exacto: con
                     algunas palabras basta para filtrar.

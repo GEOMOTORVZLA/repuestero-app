@@ -251,11 +251,14 @@ export function ResumenVendedor({ vertical, refreshTrigger = 0 }: ResumenVendedo
   if (!user) return null;
 
   return (
-    <section className="dashboard-seccion">
-      <h2 className="dashboard-seccion-titulo">Resumen</h2>
-      <p className="dashboard-kpi-grid-hint">
-        Solo tus productos de {etiquetaVertical}. Pulsa una tarjeta para ver el listado.
-      </p>
+    <section className="dashboard-seccion dashboard-seccion--resumen">
+      <header className="dashboard-resumen-cabeza">
+        <p className="dashboard-kicker">Panel</p>
+        <h2 className="dashboard-seccion-titulo">Resumen</h2>
+        <p className="dashboard-kpi-grid-hint">
+          Solo tus productos de {etiquetaVertical}. Pulsa una tarjeta para ver el listado.
+        </p>
+      </header>
 
       {error && <p className="dashboard-admin-error">{error}</p>}
 
@@ -367,7 +370,7 @@ export function ResumenVendedor({ vertical, refreshTrigger = 0 }: ResumenVendedo
             <div className="dashboard-kpi-modal-body">
               {detalle === 'membresia' ? (
                 <>
-                  <p className="dashboard-kpi-modal-meta" style={{ marginTop: 0 }}>
+                  <p className="dashboard-kpi-modal-meta dashboard-kpi-modal-meta--primero">
                     Vence el: <strong>{formatearFechaMembresia(membresiaHasta)}</strong>
                   </p>
                   <p className="dashboard-kpi-modal-aviso">
@@ -426,20 +429,20 @@ export function ResumenVendedor({ vertical, refreshTrigger = 0 }: ResumenVendedo
                     </table>
                   </div>
                   {(hayMasDetalle || totalDetalle != null) && (
-                    <div style={{ display: 'flex', justifyContent: 'center', marginTop: '0.75rem' }}>
+                    <div className="dashboard-kpi-modal-cargar-mas">
                       <ConteoListado mostrados={listaDetalle.length} total={totalDetalle}>
-                      {hayMasDetalle && (
-                      <button
-                        type="button"
-                        className="dashboard-admin-btn ok"
-                        disabled={cargandoDetalle}
-                        onClick={() => void cargarMasDetalle()}
-                      >
-                        {cargandoDetalle
-                          ? 'Cargando…'
-                          : `Cargar más (${PRODUCTOS_VENDEDOR_LISTA_PAGE})`}
-                      </button>
-                      )}
+                        {hayMasDetalle && (
+                          <button
+                            type="button"
+                            className="dashboard-admin-btn ok"
+                            disabled={cargandoDetalle}
+                            onClick={() => void cargarMasDetalle()}
+                          >
+                            {cargandoDetalle
+                              ? 'Cargando…'
+                              : `Cargar más (${PRODUCTOS_VENDEDOR_LISTA_PAGE})`}
+                          </button>
+                        )}
                       </ConteoListado>
                     </div>
                   )}

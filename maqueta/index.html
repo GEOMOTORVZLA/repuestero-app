@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="Geomotor — repuestos y talleres en Venezuela. Busca por zona, contacta vendedores y comparte publicaciones."
+  />
+  <title>Geomotor — Repuestos en Venezuela</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Geomotor" />
+  <meta property="og:title" content="Geomotor" />
+  <meta
+    property="og:description"
+    content="Geomotor — repuestos y talleres en Venezuela. Busca por zona, contacta"
+  />
+  <meta property="og:url" content="https://geomotorvzla.com/" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:image" content="https://geomotorvzla.com/logo-geomotor.png?v=og1" />
+  <meta property="og:image:secure_url" content="https://geomotorvzla.com/logo-geomotor.png?v=og1" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Geomotor" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Geomotor" />
+  <meta
+    name="twitter:description"
+    content="Geomotor — repuestos y talleres en Venezuela. Busca por zona, contacta"
+  />
+  <meta name="twitter:image" content="https://geomotorvzla.com/logo-geomotor.png?v=og1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css?v=115" />
+  <style>
+    /* Cinturón de seguridad APK/WebView: evita scroll horizontal desde el primer paint */
+    html, body { overflow-x: hidden !important; max-width: 100% !important; }
+  </style>
+</head>
+<body data-vista="inicio" class="con-pie-categorias">
+  <header class="cabecera">
+    <a class="marca" href="#inicio" data-ir="inicio">
+      <img src="logo-geomotor.png" alt="" width="46" height="46" />
+      <span>
+        <strong>GEOMOTOR</strong>
+        <small>Repuestos en Venezuela</small>
+      </span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" class="menu" aria-label="Secciones">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#carros" data-nav="carros">Carros</a>
+      <a href="#motos" data-nav="motos">Motos</a>
+      <a href="#talleres" data-nav="talleres">Talleres</a>
+      <a href="#gruas" data-nav="gruas">Grúas</a>
+      <a href="#contacto" data-nav="contacto">Contacto</a>
+      <a class="menu-cuenta" href="#sesion" data-nav="sesion">Iniciar sesión</a>
+      <a class="menu-cuenta" href="#registro" data-nav="registro">Crear cuenta</a>
+    </nav>
+    <div class="cabecera-auth">
+      <a class="btn btn-fantasma" href="#sesion" data-nav="sesion">Iniciar sesión</a>
+      <a class="btn btn-solido" href="#registro" data-nav="registro">Crear cuenta</a>
+    </div>
+  </header>
+
+  <main>
+    <div data-vista="inicio">
+      <section class="hero">
+        <div class="hero-contenido">
+          <p class="kicker">Geolocalización de repuestos</p>
+          <h1>El repuesto que buscas, <em>cerca de ti</em></h1>
+          <p class="hero-texto">
+            Carros, motos, talleres y grúas en un solo mapa. Ves quién está más cerca
+            y le escribes por WhatsApp, directo al negocio.
+          </p>
+          <div class="hero-acciones">
+            <a class="btn btn-linea" href="#ventajas">Ver cómo funciona</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="franja-servicios" aria-label="Servicios">
+        <div class="rejilla-servicios">
+          <p class="elige-categoria">Elige la categoría en la que quieres buscar</p>
+          <a class="tarjeta-servicio" href="#carros" data-ir="carros">
+            <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#163a66" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.35" fill="#163a66"/><circle cx="17" cy="17" r="2.35" fill="#163a66"/><circle cx="7" cy="17" r="0.95" fill="#eef3f9" stroke="none"/><circle cx="17" cy="17" r="0.95" fill="#eef3f9" stroke="none"/><path d="M3 17h1.6"/><path d="M19.4 17H21"/><path d="M9.4 17h5.2"/><path d="M4.6 17V13.2l1.55-4A1.55 1.55 0 0 1 7.6 8.1h1.75c.32 0 .63-.11.88-.32l.95-.82A1.55 1.55 0 0 1 12.25 6.5h2.15c.62 0 1.18.36 1.44.93L18.5 12.8H19.4V17"/><path d="M9.85 8.85h5.05l1.2 3.35H8.75l1.1-3.35z"/></svg></span>
+            <h2>Carros</h2>
+            <p>Repuestos por marca, modelo y año. El vendedor aparece en el mapa.</p>
+          </a>
+          <a class="tarjeta-servicio" href="#motos" data-ir="motos">
+            <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#163a66" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="16.8" r="2.55" fill="#163a66"/><circle cx="18.4" cy="16.8" r="2.55" fill="#163a66"/><circle cx="5.6" cy="16.8" r="1" fill="#eef3f9" stroke="none"/><circle cx="18.4" cy="16.8" r="1" fill="#eef3f9" stroke="none"/><path d="M8.2 16.8h3.6"/><path d="M8.3 16.8 11.4 11.2h3.4"/><path d="M11.4 11.2 13.8 16.8"/><path d="M14.8 11.2H18l1.7 3.4h-2.6"/><path d="M18 11.2 19.6 8.4"/><path d="M18.6 8.4h2.3"/><path d="M10.6 13.5h2.4"/><path d="M12.2 9.2V7.6"/></svg></span>
+            <h2>Motos</h2>
+            <p>Piezas, cascos y accesorios. La misma búsqueda, pensada para moto.</p>
+          </a>
+          <a class="tarjeta-servicio" href="#talleres" data-ir="talleres">
+            <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#163a66"><path d="M14.9 4.4a3.6 3.6 0 0 0-4.7 4.6L4.2 15.1a1.6 1.6 0 0 0 0 2.3l2.4 2.4a1.6 1.6 0 0 0 2.3 0l6.1-6.1a3.6 3.6 0 0 0 4.6-4.7l-2.6 2.6-2.6-2.6 2.5-2.6z"/></svg></span>
+            <h2>Talleres</h2>
+            <p>Mecánica, frenos, diesel y más, según la especialidad y tu zona.</p>
+          </a>
+          <a class="tarjeta-servicio" href="#gruas" data-ir="gruas">
+            <span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#163a66" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.2" cy="17.2" r="2.25" fill="#163a66"/><circle cx="16.6" cy="17.2" r="2.25" fill="#163a66"/><circle cx="6.2" cy="17.2" r="0.9" fill="#eef3f9" stroke="none"/><circle cx="16.6" cy="17.2" r="0.9" fill="#eef3f9" stroke="none"/><path d="M2.2 17.2h1.8"/><path d="M8.5 17.2h5.8"/><path d="M19 17.2h2.2"/><path d="M2.2 17.2V12.2h3.9l1.4 2.5H11v2.5"/><path d="M3.6 12.2V9.8h2.3l1 2.4"/><path d="M11 14.6h9.2"/><path d="M13.2 14.6V6.8h7"/><path d="M20.2 6.8v3.2"/><path d="M19.2 10h2"/></svg></span>
+            <h2>Grúas</h2>
+            <p>Si te quedaste varado, auxilio vial en tu estado, a cualquier hora.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="ventajas" id="ventajas">
+        <div class="bloque">
+          <div class="ventajas-copia">
+            <p class="kicker kicker-claro">Por qué Geomotor</p>
+            <h2>El mapa te acerca. WhatsApp cierra la conversación.</h2>
+            <ul class="lista-ventajas">
+              <li>
+                <span class="vineta">01</span>
+                <div>
+                  <h3>Geolocalización</h3>
+                  <p>Cada tienda, taller y grúa tiene su punto. Buscas la pieza y ves quién está más cerca, antes de escribir.</p>
+                </div>
+              </li>
+              <li>
+                <span class="vineta">02</span>
+                <div>
+                  <h3>WhatsApp directo</h3>
+                  <p>El mensaje ya nombra el repuesto. El precio, el pago y la entrega quedan entre tú y el negocio. Sin intermediario.</p>
+                </div>
+              </li>
+              <li>
+                <span class="vineta">03</span>
+                <div>
+                  <h3>Bs o USD, sin comisión por venta</h3>
+                  <p>El vendedor publica en la moneda que le conviene. Geomotor no recarga la pieza: la tarifa del negocio es mensual y pequeña.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="escena" aria-hidden="true">
+            <img
+              class="foto-wa"
+              src="https://images.pexels.com/photos/6415562/pexels-photo-6415562.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt=""
+            />
+            <div class="escena-sombra"></div>
+            <article class="flotante flotante-mapa">
+              <p class="flotante-titulo">Cerca de ti</p>
+              <ul>
+                <li><i></i><span>Tienda cercana</span><b>1,2 km</b></li>
+                <li><i></i><span>Otra tienda</span><b>2,8 km</b></li>
+                <li><i></i><span>Más opciones</span><b>4,1 km</b></li>
+              </ul>
+            </article>
+            <article class="flotante flotante-wa">
+              <header>
+                <span class="punto-wa"></span>
+                WhatsApp · Tienda cercana
+              </header>
+              <p>Hola, busco disco de freno delantero para Corolla 2014. ¿Lo tienes disponible?</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="galeria" aria-labelledby="titulo-galeria">
+        <div class="bloque">
+          <div class="galeria-cabeza">
+            <div>
+              <p class="kicker">En carros</p>
+              <h2 id="titulo-galeria">Lo más buscado</h2>
+            </div>
+            <p>Seis categorías de repuesto. Entra a una y mira quién la tiene cerca.</p>
+          </div>
+          <div class="galeria-rejilla">
+            <!-- Mismos 6 nombres que MAS_BUSCADOS_AUTO en Landing.tsx → abre piezas con catálogo real -->
+            <a class="cat-buscada" href="#piezas?cat=Aceites%20y%20lubricantes" data-cat-mas="Aceites y lubricantes">
+              <img class="recorte-alto" src="https://images.pexels.com/photos/37509621/pexels-photo-37509621.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" />
+              <strong>Aceites y lubricantes</strong>
+              <span>Aceites de motor y fluidos</span>
+            </a>
+            <a class="cat-buscada" href="#piezas?cat=Frenos" data-cat-mas="Frenos">
+              <img src="https://images.pexels.com/photos/3642618/pexels-photo-3642618.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" />
+              <strong>Frenos</strong>
+              <span>Discos, pastillas y mordazas</span>
+            </a>
+            <a class="cat-buscada" href="#piezas?cat=Correas%20y%20bandas" data-cat-mas="Correas y bandas">
+              <img src="https://images.pexels.com/photos/5121549/pexels-photo-5121549.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" />
+              <strong>Correas y bandas</strong>
+              <span>Correa, tensor y bomba</span>
+            </a>
+            <a class="cat-buscada" href="#piezas?cat=Tren%20Delantero" data-cat-mas="Tren Delantero">
+              <img src="https://images.pexels.com/photos/34357291/pexels-photo-34357291.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" />
+              <strong>Tren Delantero</strong>
+              <span>Amortiguadores, terminales y bujes</span>
+            </a>
+            <a class="cat-buscada" href="#piezas?cat=Luces%20y%20faros" data-cat-mas="Luces y faros">
+              <img class="recorte-alto" src="https://images.pexels.com/photos/12402123/pexels-photo-12402123.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="" />
+              <strong>Luces y faros</strong>
+              <span>Faros, stops y bombillos</span>
+            </a>
+            <a class="cat-buscada" href="#piezas?cat=Motores%20y%20componentes" data-cat-mas="Motores y componentes">
+              <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=80" alt="" />
+              <strong>Motores y componentes</strong>
+              <span>Bloque, empacaduras y piezas</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="contacto" id="contacto">
+        <div class="contacto-foto">
+          <img class="foto-contacto" src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" />
+          <div>
+            <p class="kicker kicker-claro">Contacto</p>
+            <h2>Escríbenos. Te respondemos por WhatsApp.</h2>
+            <p>Soporte de Geomotor para tiendas, talleres y grúas que quieren entrar a la red.</p>
+          </div>
+        </div>
+        <form class="formulario" id="form-contacto">
+          <label>Nombre<input name="nombre" type="text" required placeholder="Tu nombre" autocomplete="name" /></label>
+          <label>Correo electrónico<input name="correo" type="email" required placeholder="correo@tudominio.com" autocomplete="email" /></label>
+          <label>Mensaje<textarea name="mensaje" rows="4" required placeholder="Quiero registrar mi tienda en Caracas"></textarea></label>
+          <button class="btn btn-solido" type="submit">Enviar por WhatsApp</button>
+          <p class="form-nota" id="form-nota" hidden>Se abre WhatsApp con tu mensaje. No se guarda nada en el servidor.</p>
+        </form>
+      </section>
+    </div>
+
+    <div data-vista="carros" hidden>
+      <section class="tema tema-carros">
+        <div class="bloque tema-cabeza">
+          <p class="miga"><a href="#inicio" data-ir="inicio">Inicio</a> / Carros</p>
+          <h1>Repuestos de carros</h1>
+          <p>Elige la categoría o escribe el repuesto. Los resultados salen del catálogo publicado y se ordenan por cercanía.</p>
+          <div class="buscador buscador-centrado" id="buscar-carros" data-busca-compact="auto" role="search">
+            <div class="busqueda-repuestos-texto-inner" data-busca-wrap="auto">
+              <label class="sr" for="q-carros">¿Qué repuesto necesitas?</label>
+              <input
+                id="q-carros"
+                type="search"
+                placeholder="Ej: bomba de gasolina, sensor de oxígeno, pastillas de freno..."
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="busqueda-sugerencias-auto"
+                data-busca-input="auto"
+              />
+              <div class="busqueda-repuestos-sugerencias-bloque busqueda-repuestos-sugerencias-bloque--compact" data-busca-sugerencias="auto" hidden>
+                <ul id="busqueda-sugerencias-auto" class="busqueda-repuestos-sugerencias busqueda-repuestos-sugerencias--compact" role="listbox"></ul>
+                <div class="busqueda-repuestos-sugerencias-mas" data-busca-sugerencias-mas="auto" hidden></div>
+              </div>
+            </div>
+            <p class="busqueda-repuestos-mensaje aviso buscador-msg" data-busca-msg="auto" hidden></p>
+          </div>
+        </div>
+        <div class="bloque">
+          <p class="conteo" data-conteo="carros"></p>
+          <div class="fichas" data-lista="carros"></div>
+          <p class="vacio" data-vacio="carros" hidden>No hay categorías en este listado.</p>
+        </div>
+        <div class="bloque banda-guia">
+          <div>
+            <h2>Búsqueda personalizada inteligente</h2>
+            <p>Si ya sabes el carro y la pieza, indícalos aquí. Ves primero a los vendedores más cercanos y, debajo, los 15 repuestos más reemplazados para ese vehículo.</p>
+          </div>
+          <button type="button" class="btn btn-solido" data-abrir-guia="carros">Abrir búsqueda</button>
+        </div>
+        <div class="bloque panel-cerca zona-vendedores">
+          <h2>Ventas cerca de tu zona</h2>
+          <p>Encuentra vendedores de repuestos por estado y municipio. El estado es obligatorio. Después puedes ordenarlos del más cercano al más lejano.</p>
+          <form class="zona-form" data-form-zona="carros">
+            <label>Estado
+              <select data-zona-estado>
+                <option value="">Selecciona el estado</option>
+              </select>
+            </label>
+            <label>Ciudad / Municipio
+              <select data-zona-ciudad disabled>
+                <option value="">Selecciona municipio</option>
+              </select>
+            </label>
+            <button class="btn btn-solido" type="submit">Buscar</button>
+          </form>
+          <p class="zona-aviso" data-zona-aviso hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <div data-vista="piezas" hidden>
+      <section class="pantalla pantalla-catalogo">
+        <div class="bloque">
+          <p class="piezas-nav">
+            <a class="btn btn-linea btn-volver-piezas" data-piezas-volver href="#carros">← Volver</a>
+          </p>
+          <h1 data-piezas-titulo>Frenos</h1>
+          <div class="lista-repuestos-categoria-busqueda" data-piezas-refine>
+            <label class="busqueda-repuestos-texto-label" for="lista-categoria-texto">Refina tu búsqueda en esta categoría</label>
+            <div class="busqueda-repuestos-texto-fila busqueda-repuestos-texto-fila--compact">
+              <div class="busqueda-repuestos-texto-inner busqueda-repuestos-texto-inner--compact">
+                <input
+                  id="lista-categoria-texto"
+                  type="text"
+                  data-piezas-texto
+                  placeholder="Ej: amortiguador delantero corolla…"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <button type="button" class="busqueda-repuestos-btn busqueda-repuestos-btn--compact" data-piezas-buscar>Buscar</button>
+            </div>
+            <button type="button" class="lista-repuestos-categoria-limpiar" data-piezas-limpiar hidden>Ver todos</button>
+            <p class="busqueda-repuestos-mensaje aviso" data-piezas-msg hidden></p>
+          </div>
+          <div class="lista-productos" data-lista-productos></div>
+        </div>
+      </section>
+    </div>
+
+    <div data-vista="motos" hidden>
+      <section class="tema tema-motos">
+        <div class="bloque tema-cabeza">
+          <p class="miga"><a href="#inicio" data-ir="inicio">Inicio</a> / Motos</p>
+          <h1>Repuestos de motos</h1>
+          <p>Elige la categoría o escribe el repuesto. Los resultados salen del catálogo publicado y se ordenan por cercanía.</p>
+          <div class="buscador buscador-centrado" id="buscar-motos" data-busca-compact="moto" role="search">
+            <div class="busqueda-repuestos-texto-inner" data-busca-wrap="moto">
+              <label class="sr" for="q-motos">¿Qué repuesto necesitas?</label>
+              <input
+                id="q-motos"
+                type="search"
+                placeholder="Ej: kit de frenos, cadena, batería, espejo, casco…"
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="busqueda-sugerencias-moto"
+                data-busca-input="moto"
+              />
+              <div class="busqueda-repuestos-sugerencias-bloque busqueda-repuestos-sugerencias-bloque--compact" data-busca-sugerencias="moto" hidden>
+                <ul id="busqueda-sugerencias-moto" class="busqueda-repuestos-sugerencias busqueda-repuestos-sugerencias--compact" role="listbox"></ul>
+                <div class="busqueda-repuestos-sugerencias-mas" data-busca-sugerencias-mas="moto" hidden></div>
+              </div>
+            </div>
+            <p class="busqueda-repuestos-mensaje aviso buscador-msg" data-busca-msg="moto" hidden></p>
+          </div>
+        </div>
+        <div class="bloque">
+          <p class="conteo" data-conteo="motos"></p>
+          <div class="fichas" data-lista="motos"></div>
+          <p class="vacio" data-vacio="motos" hidden>No hay categorías en este listado.</p>
+        </div>
+        <div class="bloque banda-guia">
+          <div>
+            <h2>Búsqueda personalizada inteligente</h2>
+            <p>Si ya sabes la moto y la pieza, indícalos aquí. Ves primero a los vendedores más cercanos y, debajo, los 15 repuestos más reemplazados para esa moto.</p>
+          </div>
+          <button type="button" class="btn btn-solido" data-abrir-guia="motos">Abrir búsqueda</button>
+        </div>
+        <div class="bloque panel-cerca zona-vendedores">
+          <h2>Ventas cerca de tu zona</h2>
+          <p>Encuentra vendedores de repuestos por estado y municipio. El estado es obligatorio. Después puedes ordenarlos del más cercano al más lejano.</p>
+          <form class="zona-form" data-form-zona="motos">
+            <label>Estado
+              <select data-zona-estado>
+                <option value="">Selecciona el estado</option>
+              </select>
+            </label>
+            <label>Ciudad / Municipio
+              <select data-zona-ciudad disabled>
+                <option value="">Selecciona municipio</option>
+              </select>
+            </label>
+            <button class="btn btn-solido" type="submit">Buscar</button>
+          </form>
+          <p class="zona-aviso" data-zona-aviso hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <div data-vista="talleres" hidden>
+      <section class="tema tema-talleres">
+        <div class="bloque tema-cabeza">
+          <p class="miga"><a href="#inicio" data-ir="inicio">Inicio</a> / Talleres</p>
+          <h1>Talleres en tu zona</h1>
+          <p>Los cinco más cercanos a tu ubicación, y debajo las especialidades de Geomotor.</p>
+        </div>
+        <div class="bloque panel-cerca">
+          <h2>Los 5 más cercanos</h2>
+          <p>Activa tu ubicación para ver los más cercanos en el mapa.</p>
+          <div class="mapa-talleres">
+            <iframe data-mapa-talleres title="Mapa de Google con talleres cercanos en Caracas"></iframe>
+            <span class="pin pin-tu" style="left:70%;top:40%">Tú</span>
+            <span class="pin pin-taller" style="left:66%;top:30%">1</span>
+            <span class="pin pin-taller" style="left:48%;top:50%">2</span>
+            <span class="pin pin-taller" style="left:52%;top:34%">3</span>
+            <span class="pin pin-taller" style="left:86%;top:38%">4</span>
+            <span class="pin pin-taller" style="left:58%;top:22%">5</span>
+          </div>
+          <p class="mapa-leyenda-demo" aria-hidden="true">
+            <span><i class="dot-taller"></i> Taller</span>
+            <span><i class="dot-tu"></i> Tú</span>
+          </p>
+          <ol class="cerca-lista" data-cerca="talleres">
+            <li class="cerca-vacio"><span>Activa tu ubicación para ver los talleres más cercanos.</span></li>
+          </ol>
+        </div>
+        <div class="bloque">
+          <h2 class="titulo-bloque">Especialidades</h2>
+          <form class="buscador" role="search">
+            <label class="sr" for="q-talleres">Buscar especialidad</label>
+            <input id="q-talleres" type="search" placeholder="Ej. frenos, pintura, alineación" data-filtro="talleres" />
+          </form>
+          <p class="conteo" data-conteo="talleres"></p>
+          <div class="fichas fichas-chicas" data-lista="talleres"></div>
+          <p class="vacio" data-vacio="talleres" hidden>No hay una especialidad con ese nombre.</p>
+        </div>
+      </section>
+    </div>
+
+    <div data-vista="gruas" hidden>
+      <section class="tema tema-gruas">
+        <div class="bloque tema-cabeza">
+          <p class="miga"><a href="#inicio" data-ir="inicio">Inicio</a> / Grúas</p>
+          <h1>Grúas en tu zona</h1>
+          <p>Las cinco más cercanas a tu ubicación, y debajo los tipos de grúa de Geomotor.</p>
+        </div>
+        <div class="bloque panel-cerca">
+          <h2>Las 5 más cercanas</h2>
+          <p>Activa tu ubicación para ver los más cercanos en el mapa.</p>
+          <div class="mapa-talleres">
+            <iframe data-mapa-gruas title="Mapa de Google con grúas cercanas en Caracas"></iframe>
+            <span class="pin pin-tu" style="left:70%;top:40%">Tú</span>
+            <span class="pin pin-grua" style="left:66%;top:30%">1</span>
+            <span class="pin pin-grua" style="left:48%;top:50%">2</span>
+            <span class="pin pin-grua" style="left:52%;top:34%">3</span>
+            <span class="pin pin-grua" style="left:86%;top:38%">4</span>
+            <span class="pin pin-grua" style="left:58%;top:22%">5</span>
+          </div>
+          <p class="mapa-leyenda-demo" aria-hidden="true">
+            <span><i class="dot-grua"></i> Grúa</span>
+            <span><i class="dot-tu"></i> Tú</span>
+          </p>
+          <ol class="cerca-lista" data-cerca="gruas">
+            <li class="cerca-vacio"><span>Activa tu ubicación para ver las grúas más cercanas.</span></li>
+          </ol>
+        </div>
+        <div class="bloque">
+          <h2 class="titulo-bloque">Tipos de grúa</h2>
+          <form class="buscador" role="search">
+            <label class="sr" for="q-gruas">Buscar tipo de grúa</label>
+            <input id="q-gruas" type="search" placeholder="Ej. plataforma, gancho, motos" data-filtro="gruas" />
+          </form>
+          <p class="conteo" data-conteo="gruas"></p>
+          <div class="fichas fichas-chicas" data-lista="gruas"></div>
+          <p class="vacio" data-vacio="gruas" hidden>No hay un tipo de grúa con ese nombre.</p>
+        </div>
+      </section>
+    </div>
+
+    <div data-vista="sesion" hidden>
+      <section class="acceso">
+        <div class="tarjeta-acceso">
+          <a class="volver" href="#inicio">← Volver al inicio</a>
+          <div data-paso="entrar">
+            <h1>Iniciar sesión</h1>
+            <p class="acceso-aviso">Solo para vendedores, talleres y grúas.</p>
+            <button class="btn-google" type="button" data-aviso="sesion">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              Iniciar sesión con Google
+            </button>
+            <p class="acceso-o">o con correo y contraseña</p>
+            <form id="form-sesion">
+              <label>Correo electrónico<input type="email" name="email" required placeholder="correo@tudominio.com" autocomplete="username" /></label>
+              <label>Contraseña
+                <span class="clave">
+                  <input type="password" name="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="current-password" />
+                  <button type="button" data-ver-clave>Mostrar</button>
+                </span>
+              </label>
+              <button class="enlace-plano" type="button" data-ir-paso="recuperar">¿Olvidaste tu contraseña?</button>
+              <button class="btn btn-solido btn-ancho" type="submit" data-entrar-real>Entrar</button>
+            </form>
+            <p class="acceso-cambio">¿No tienes cuenta? <a href="#registro">Regístrate</a></p>
+            <p class="form-nota acceso-nota" data-nota="sesion" hidden></p>
+          </div>
+          <div data-paso="recuperar" hidden>
+            <h1>Recuperar contraseña</h1>
+            <p class="acceso-aviso">Te escribimos un enlace al correo con el que te registraste.</p>
+            <form id="form-recuperar">
+              <label>Correo electrónico<input type="email" name="email" required placeholder="correo@tudominio.com" autocomplete="username" /></label>
+              <button class="btn btn-solido btn-ancho" type="submit">Enviar enlace</button>
+            </form>
+            <p class="acceso-cambio"><button class="enlace-plano" type="button" data-ir-paso="entrar">Volver a iniciar sesión</button></p>
+            <p class="form-nota acceso-nota" data-nota="recuperar" hidden></p>
+          </div>
+          <div data-paso="restablecer" hidden>
+            <h1>Nueva contraseña</h1>
+            <p class="acceso-aviso">Elige una contraseña nueva para tu cuenta. Llegaste aquí desde el enlace del correo.</p>
+            <form id="form-restablecer">
+              <label>Nueva contraseña
+                <span class="clave">
+                  <input type="password" name="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+                  <button type="button" data-ver-clave>Mostrar</button>
+                </span>
+              </label>
+              <label>Confirmar contraseña<input type="password" name="password2" required minlength="6" placeholder="Repite la contraseña" autocomplete="new-password" /></label>
+              <button class="btn btn-solido btn-ancho" type="submit">Guardar contraseña</button>
+            </form>
+            <p class="acceso-cambio"><button class="enlace-plano" type="button" data-ir-paso="entrar">Volver a iniciar sesión</button></p>
+            <p class="form-nota acceso-nota" data-nota="restablecer" hidden></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div data-vista="registro" hidden>
+      <section class="acceso">
+        <div class="tarjeta-acceso tarjeta-acceso-ancha">
+          <a class="volver" href="#inicio">← Volver al inicio</a>
+          <div data-paso="tipo">
+            <h1>Crear cuenta</h1>
+            <p class="acceso-aviso">Elige el tipo de cuenta. Quien busca un repuesto no necesita registrarse.</p>
+            <div class="tipos-cuenta">
+              <button type="button" data-tipo="Vendedor">
+                <strong>Vendedor</strong>
+                <span>Venta de repuestos</span>
+              </button>
+              <button type="button" data-tipo="Taller">
+                <strong>Taller</strong>
+                <span>Servicios automotrices</span>
+              </button>
+              <button type="button" data-tipo="Grúa">
+                <strong>Grúa</strong>
+                <span>Emergencias y auxilio vial</span>
+              </button>
+            </div>
+            <p class="acceso-cambio">¿Ya tienes cuenta? <a href="#sesion">Iniciar sesión</a></p>
+          </div>
+          <div data-paso="datos" hidden>
+            <button class="volver volver-btn" type="button" data-ir-paso="tipo">← Elegir otro tipo</button>
+            <h1>Cuenta de <span data-tipo-elegido>vendedor</span></h1>
+            <p class="acceso-aviso">Los mismos datos que pide Geomotor antes de confirmar el correo. Al crear la cuenta te enviamos el correo de confirmación real.</p>
+            <form id="form-registro" class="form-registro" autocomplete="off" data-tipo-cuenta="vendedor">
+              <div class="campo-ancho">
+                <span class="etiqueta">Tipo de persona</span>
+                <div class="segmento" data-segmento>
+                  <button type="button" class="activo" data-persona="natural">Natural</button>
+                  <button type="button" data-persona="juridico">Jurídico</button>
+                </div>
+              </div>
+              <label class="campo-ancho" data-reg-vertical-wrap>Vertical del negocio
+                <select name="vertical" data-reg-vertical>
+                  <option value="auto">Automóvil</option>
+                  <option value="moto">Motocicleta</option>
+                </select>
+              </label>
+              <label>Nombre jurídico<input name="nombre_juridico" type="text" required placeholder="Razón social o nombre completo" /></label>
+              <label>Nombre comercial<input name="nombre_comercial" type="text" required placeholder="Nombre de tu tienda" /></label>
+
+              <div class="campo-ancho tel-bloque" data-tel-bloque data-tel-requerido="1">
+                <span class="etiqueta">Teléfono de la empresa *</span>
+                <div class="tel-tipo" role="group" aria-label="Tipo de teléfono">
+                  <button type="button" class="activo" data-tel-tipo="movil">Móvil</button>
+                  <button type="button" data-tel-tipo="fijo">Fijo</button>
+                </div>
+                <div class="tel-fila">
+                  <div class="tel-codigo">
+                    <span class="tel-sub">Código de área</span>
+                    <select data-tel-codigo aria-label="Código de área"></select>
+                    <p class="tel-hint" data-tel-hint></p>
+                  </div>
+                  <div class="tel-numero">
+                    <span class="tel-sub">Número (7 dígitos)</span>
+                    <input type="tel" data-tel-resto required inputmode="numeric" maxlength="7" placeholder="1234567" autocomplete="tel-national" />
+                  </div>
+                </div>
+                <p class="tel-preview tel-preview--vacio" data-tel-preview>Se verá como: —</p>
+              </div>
+              <div class="campo-ancho tel-bloque" data-tel-bloque>
+                <span class="etiqueta">Teléfono 2</span>
+                <div class="tel-tipo" role="group" aria-label="Tipo de teléfono 2">
+                  <button type="button" class="activo" data-tel-tipo="movil">Móvil</button>
+                  <button type="button" data-tel-tipo="fijo">Fijo</button>
+                </div>
+                <div class="tel-fila">
+                  <div class="tel-codigo">
+                    <span class="tel-sub">Código de área</span>
+                    <select data-tel-codigo aria-label="Código de área 2"></select>
+                    <p class="tel-hint" data-tel-hint></p>
+                  </div>
+                  <div class="tel-numero">
+                    <span class="tel-sub">Número (7 dígitos)</span>
+                    <input type="tel" data-tel-resto inputmode="numeric" maxlength="7" placeholder="Opcional" autocomplete="tel-national" />
+                  </div>
+                </div>
+                <p class="tel-preview tel-preview--vacio" data-tel-preview>Opcional</p>
+              </div>
+              <div class="campo-ancho tel-bloque" data-tel-bloque>
+                <span class="etiqueta">Teléfono 3</span>
+                <div class="tel-tipo" role="group" aria-label="Tipo de teléfono 3">
+                  <button type="button" class="activo" data-tel-tipo="movil">Móvil</button>
+                  <button type="button" data-tel-tipo="fijo">Fijo</button>
+                </div>
+                <div class="tel-fila">
+                  <div class="tel-codigo">
+                    <span class="tel-sub">Código de área</span>
+                    <select data-tel-codigo aria-label="Código de área 3"></select>
+                    <p class="tel-hint" data-tel-hint></p>
+                  </div>
+                  <div class="tel-numero">
+                    <span class="tel-sub">Número (7 dígitos)</span>
+                    <input type="tel" data-tel-resto inputmode="numeric" maxlength="7" placeholder="Opcional" autocomplete="tel-national" />
+                  </div>
+                </div>
+                <p class="tel-preview tel-preview--vacio" data-tel-preview>Opcional</p>
+              </div>
+              <div class="campo-ancho tel-bloque" data-tel-bloque>
+                <span class="etiqueta">Teléfono 4</span>
+                <div class="tel-tipo" role="group" aria-label="Tipo de teléfono 4">
+                  <button type="button" class="activo" data-tel-tipo="movil">Móvil</button>
+                  <button type="button" data-tel-tipo="fijo">Fijo</button>
+                </div>
+                <div class="tel-fila">
+                  <div class="tel-codigo">
+                    <span class="tel-sub">Código de área</span>
+                    <select data-tel-codigo aria-label="Código de área 4"></select>
+                    <p class="tel-hint" data-tel-hint></p>
+                  </div>
+                  <div class="tel-numero">
+                    <span class="tel-sub">Número (7 dígitos)</span>
+                    <input type="tel" data-tel-resto inputmode="numeric" maxlength="7" placeholder="Opcional" autocomplete="tel-national" />
+                  </div>
+                </div>
+                <p class="tel-preview tel-preview--vacio" data-tel-preview>Opcional</p>
+              </div>
+
+              <label>RIF
+                <span class="fila-corta fila-corta-rif">
+                  <select name="tipo_rif" aria-label="Tipo de RIF">
+                    <option>J</option>
+                    <option>V</option>
+                    <option>E</option>
+                    <option>G</option>
+                    <option>P</option>
+                  </select>
+                  <input name="numero_rif" type="text" required placeholder="123456789" />
+                </span>
+              </label>
+              <label>Correo electrónico<input name="email" type="email" required placeholder="correo@tudominio.com" autocomplete="off" /></label>
+              <label>Contraseña
+                <span class="clave">
+                  <input name="password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+                  <button type="button" data-ver-clave>Mostrar</button>
+                </span>
+              </label>
+              <label>Confirmar contraseña<input name="password2" type="password" required minlength="6" placeholder="Repite la contraseña" autocomplete="new-password" /></label>
+              <fieldset class="campo-ancho" data-extra-taller hidden>
+                <legend>Especialidad del taller</legend>
+                <div class="chips" data-reg-chips-especialidad>
+                  <!-- Se rellenan desde producción: ESPECIALIDADES_TALLER / _MOTO -->
+                </div>
+              </fieldset>
+              <fieldset class="campo-ancho" data-extra-grua hidden>
+                <legend>Tipos de grúa</legend>
+                <div class="chips">
+                  <label><input type="checkbox" name="tipo_grua" value="plataforma" checked /> Plataforma</label>
+                  <label><input type="checkbox" name="tipo_grua" value="tiro_gancho" checked /> Gancho</label>
+                  <label><input type="checkbox" name="tipo_grua" value="motos" /> Moto</label>
+                  <label><input type="checkbox" name="servicio_24h" value="1" /> Servicio 24 horas</label>
+                  <label><input type="checkbox" name="auxilio_vial" value="1" /> Auxilio vial</label>
+                </div>
+              </fieldset>
+              <fieldset class="campo-ancho">
+                <legend>Formas de pago</legend>
+                <div class="chips">
+                  <label><input type="checkbox" name="metodo_pago" value="Efectivo Bs" checked /> Efectivo Bs</label>
+                  <label><input type="checkbox" name="metodo_pago" value="Efectivo USD" checked /> Efectivo USD</label>
+                  <label><input type="checkbox" name="metodo_pago" value="Pago móvil" checked /> Pago móvil</label>
+                  <label><input type="checkbox" name="metodo_pago" value="Zelle" /> Zelle</label>
+                  <label><input type="checkbox" name="metodo_pago" value="Transferencia" /> Transferencia</label>
+                </div>
+              </fieldset>
+              <div class="campo-ancho mapa-registro" data-reg-ubicacion>
+                <span class="etiqueta">Ubicación por coordenadas (GPS) *</span>
+                <p>
+                  Pulsa <strong>Obtener ubicación actual</strong> para tomar el GPS del teléfono. Verifica que el punto
+                  coincida con tu local: es <strong>importante</strong> para que los usuarios te encuentren. También puedes
+                  escribir latitud y longitud a mano y elegir estado y ciudad.
+                </p>
+                <div class="reg-gps-acciones">
+                  <button type="button" class="btn btn-fantasma btn-azul" data-reg-gps>Obtener ubicación actual</button>
+                </div>
+                <p class="reg-gps-msg" data-reg-gps-msg hidden></p>
+                <div class="reg-gps-coords">
+                  <label>Latitud
+                    <input name="latitud" data-reg-lat type="text" inputmode="decimal" required placeholder="ej: 10.500000" autocomplete="off" />
+                  </label>
+                  <label>Longitud
+                    <input name="longitud" data-reg-lng type="text" inputmode="decimal" required placeholder="ej: -66.900000" autocomplete="off" />
+                  </label>
+                </div>
+                <div class="reg-gps-coords">
+                  <label>Estado
+                    <select name="estado" data-reg-estado required>
+                      <option value="">Selecciona el estado</option>
+                    </select>
+                  </label>
+                  <label>Ciudad / Municipio
+                    <select name="ciudad" data-reg-ciudad required disabled>
+                      <option value="">Selecciona municipio</option>
+                    </select>
+                  </label>
+                </div>
+                <iframe
+                  class="reg-mapa-frame"
+                  data-reg-mapa
+                  title="Mapa del punto del negocio"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=8.0,-66.0&amp;z=6&amp;hl=es&amp;output=embed"
+                ></iframe>
+                <p class="mapa-coords" data-reg-coords-txt>Coloca el punto de tu negocio en Venezuela</p>
+              </div>
+              <div class="campo-ancho" data-legal="aceptar"></div>
+              <button class="btn btn-solido btn-ancho campo-ancho" type="submit" data-reg-submit>Crear cuenta</button>
+            </form>
+            <p class="form-nota acceso-nota" data-nota="registro" hidden></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-vista="panel" hidden>
+      <div class="roles-panel" aria-label="Tipo de panel">
+        <a href="#panel?rol=vendedor" data-rol-link="vendedor">Vendedor</a>
+        <a href="#panel?rol=taller" data-rol-link="taller">Taller</a>
+        <a href="#panel?rol=grua" data-rol-link="grua">Grúa</a>
+        <a href="#panel?rol=admin" data-rol-link="admin">Admin</a>
+      </div>
+      <section class="panel" data-rol="vendedor">
+        <aside class="panel-lado">
+          <p class="panel-correo">—</p>
+          <nav class="panel-menu" aria-label="Secciones del vendedor">
+            <button type="button" data-tab="mostrador" class="panel-menu-mostrador">Visor de mostrador</button>
+            <button type="button" data-tab="inicio" class="activo">Inicio</button>
+            <button type="button" data-tab="publicar" class="panel-menu-publicar">Publicar</button>
+            <button type="button" data-tab="productos">Editar productos</button>
+            <button type="button" data-tab="descarga">Descarga de publicaciones activas</button>
+            <button type="button" data-tab="fotos">Gestión de fotos</button>
+            <button type="button" data-tab="perfil">Mi perfil</button>
+          </nav>
+        </aside>
+        <div class="panel-cuerpo">
+          <header class="panel-cabeza">
+            <div>
+              <p class="kicker">Tu cuenta</p>
+              <h1>Panel de vendedor</h1>
+              <p></p>
+            </div>
+            <a class="btn btn-fantasma" href="#inicio">Volver al inicio</a>
+          </header>
+
+          <div data-panel="mostrador" hidden data-vendedor-mostrador>
+            <h2>Búsqueda en tus productos publicados</h2>
+            <div class="form-registro apify-form" data-vend-mostrador-vertical-caja>
+              <label>Vertical del catálogo
+                <select data-vend-mostrador-vertical>
+                  <option value="auto">Automóvil</option>
+                  <option value="moto">Motocicleta</option>
+                </select>
+              </label>
+            </div>
+            <p class="form-nota" data-vend-mostrador-estado hidden></p>
+            <div data-vend-mostrador-visor>
+              <p class="pantalla-texto" data-vend-mostrador-titulo hidden></p>
+              <p class="pantalla-texto" data-vend-mostrador-resumen hidden></p>
+              <form class="guia-busca" data-vend-mostrador-form>
+                <label>Buscar en el catálogo<input type="search" data-vend-mostrador-texto placeholder="Nombre o código (ej: camara, amortiguadores…)" autocomplete="off" spellcheck="false" /></label>
+                <button class="btn btn-solido" type="submit">Buscar</button>
+              </form>
+              <p class="pantalla-texto"><label><input type="checkbox" checked data-vend-mostrador-solo-activos /> Solo activos</label></p>
+              <div class="fila-acciones fila-acciones-compartir">
+                <button type="button" class="btn-compartir btn-compartir--con-texto" data-vend-mostrador-compartir title="Compartir catálogo completo por WhatsApp" aria-label="Compartir catálogo completo por WhatsApp">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                  </svg>
+                  <span>Compartir catálogo completo por WhatsApp</span>
+                </button>
+              </div>
+              <ul class="visor-mostrador-lista" data-vend-mostrador-lista></ul>
+              <div class="visor-mostrador-pie-carga">
+                <button type="button" class="btn btn-fantasma" data-vend-mostrador-mas hidden>Cargar más (40)</button>
+                <strong class="visor-mostrador-pagina-conteo" data-vend-mostrador-contador role="status">—/—</strong>
+              </div>
+              <p class="form-nota" data-vend-mostrador-nota hidden></p>
+            </div>
+          </div>
+
+          <div data-panel="inicio">
+            <p class="aviso-cuenta">Cargando datos de tu tienda…</p>
+            <div class="kpis">
+              <article class="kpi">
+                <p>Contactos</p>
+                <strong>…</strong>
+                <span>Veces que pidieron tus datos.</span>
+              </article>
+              <article class="kpi">
+                <p>Publicados</p>
+                <strong>…</strong>
+                <span>Todo el catálogo de carros.</span>
+              </article>
+              <article class="kpi">
+                <p>Activos</p>
+                <strong>…</strong>
+                <span>Visibles en el buscador.</span>
+              </article>
+              <article class="kpi">
+                <p>Pausados</p>
+                <strong>…</strong>
+                <span>No salen en la búsqueda.</span>
+              </article>
+              <article class="kpi kpi-alerta">
+                <p>Próximos a pausarse</p>
+                <strong>…</strong>
+                <span>Stock en amarillo o rojo.</span>
+              </article>
+              <article class="kpi">
+                <p>Membresía</p>
+                <strong>…</strong>
+                <span>Fecha de vencimiento de tu plan.</span>
+              </article>
+            </div>
+            <div class="tabla-wrap">
+              <table class="tabla">
+                <caption>Últimos productos</caption>
+                <thead>
+                  <tr><th>Nombre</th><th>Vehículo</th><th>Precio</th><th>Estado</th><th>Stock</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td colspan="5">Cargando…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div data-panel="publicar" hidden>
+            <h2>Publicar</h2>
+            <p class="pantalla-texto">Publica un producto en tu catálogo real (Supabase). La foto la puedes agregar después en la app o en Gestión de fotos.</p>
+            <form class="form-registro" id="form-publicar">
+              <label>Nombre del repuesto<input name="nombre" type="text" required placeholder="Disco de freno delantero" /></label>
+              <label>Código<input name="codigo" type="text" placeholder="FR-204" /></label>
+              <label>Categoría
+                <select name="categoria" required>
+                  <option value="Filtros">Filtros</option>
+                  <option value="Frenos" selected>Frenos</option>
+                  <option value="Baterías">Baterías</option>
+                  <option value="Cauchos y rines">Cauchos y rines</option>
+                  <option value="Amortiguadores y suspensiones">Amortiguadores y suspensiones</option>
+                  <option value="Correas y bandas">Correas y bandas</option>
+                  <option value="Bujías y encendido">Bujías y encendido</option>
+                  <option value="Aceites y lubricantes">Aceites y lubricantes</option>
+                  <option value="Luces y faros">Luces y faros</option>
+                  <option value="Embrague">Embrague</option>
+                  <option value="Aire acondicionado Automotriz">Aire acondicionado Automotriz</option>
+                  <option value="Tren Delantero">Tren Delantero</option>
+                  <option value="Transmisiones">Transmisiones</option>
+                  <option value="Autosonido">Autosonido</option>
+                  <option value="Accesorios">Accesorios</option>
+                  <option value="Carrocería">Carrocería</option>
+                  <option value="Motores y componentes">Motores y componentes</option>
+                  <option value="Motores a diesel y componentes">Motores a diesel y componentes</option>
+                  <option value="Otros">Otros</option>
+                </select>
+              </label>
+              <label>Precio
+                <span class="fila-corta">
+                  <select name="moneda" aria-label="Moneda"><option value="USD">USD</option><option value="Bs">Bs</option></select>
+                  <input name="precio" type="text" required placeholder="42" inputmode="decimal" />
+                </span>
+              </label>
+              <label>Cantidad disponible<input name="stock" type="text" inputmode="numeric" placeholder="Vacío = sin control · 0 = agotar · 1 o más = unidades" /></label>
+              <label>Disponibilidad en la publicación
+                <select name="disponibilidad">
+                  <option value="unica">ÚNICA DISPONIBLE</option>
+                  <option value="pocas">POCAS PIEZAS DISPONIBLES</option>
+                  <option value="muchas" selected>MUCHAS DISPONIBLES</option>
+                </select>
+              </label>
+              <label class="campo-ancho check-linea"><input name="oferta" type="checkbox" /> Marcar como OFERTA (se verá titilando en la búsqueda)</label>
+              <label class="campo-ancho">Descripción<textarea name="descripcion" rows="3" placeholder="Lo que el comprador debe confirmar"></textarea></label>
+              <p class="pista campo-ancho">Al publicar se confirma el stock. Si pasan 60 días sin volver a confirmarlo, la publicación se pausa sola.</p>
+              <button class="btn btn-solido campo-ancho" type="submit">Publicar producto</button>
+            </form>
+            <p class="form-nota" data-nota="publicar" hidden></p>
+            <div class="control-admin importar-productos" data-vendedor-importar>
+              <strong class="importar-productos-titulo">Carga de inventario</strong>
+              <p class="pantalla-texto">Elige el tipo de archivo, descarga la plantilla, llénala y súbela. Para editar o eliminar uno a uno, usa Editar productos.</p>
+              <div class="importar-productos-modo" role="group" aria-label="Tipo de carga">
+                <div class="importar-productos-modo-fila">
+                  <button type="button" class="importar-productos-modo-btn activo" data-import-modo="alta">Artículos sin código</button>
+                  <p class="importar-productos-modo-nota">Crea artículos nuevos, sin código. La categoría la asigna la app.</p>
+                </div>
+                <div class="importar-productos-modo-fila">
+                  <button type="button" class="importar-productos-modo-btn" data-import-modo="sincronizar">Artículos con código SKU</button>
+                  <p class="importar-productos-modo-nota">Actualiza precio, nombre y cantidad con el código. Las fotos no cambian.</p>
+                </div>
+                <div class="importar-productos-modo-fila">
+                  <button type="button" class="importar-productos-modo-btn" data-import-modo="freemarket_fotos">Artículos con código y foto con URL</button>
+                  <p class="importar-productos-modo-nota">Actualiza por código y guarda las fotos desde los enlaces del Excel.</p>
+                </div>
+              </div>
+              <input type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-import-archivo />
+              <div class="importar-productos-botones-row">
+                <button type="button" class="importar-productos-link" data-import-plantilla>Descargar plantilla (.xlsx)</button>
+                <button type="button" class="importar-productos-boton" data-import-subir disabled>Subir inventario a la app</button>
+              </div>
+              <p class="form-nota" data-import-nota hidden></p>
+            </div>
+          </div>
+
+          <div data-panel="productos" hidden>
+            <h2>Editar productos</h2>
+            <p class="pantalla-texto">Nombre o código + <strong>Aplicar filtros</strong>. Se cargan 20 por vez (igual que MisProductos en producción). Cada ficha abre el detalle. Si pasan 60 días sin confirmar stock, se pausa sola.</p>
+            <div class="aviso-normas" role="alert" data-aviso-normas hidden>
+              <p>Aviso de normas (solo si aplica).</p>
+              <button type="button" data-cerrar-aviso>Entendido</button>
+            </div>
+            <form class="guia-busca" data-filtro-publicaciones>
+              <label>Buscar por nombre o código<input type="search" data-q-pub placeholder="Ej. cables, pastillas, FR-118" autocomplete="off" spellcheck="false" /></label>
+              <label>Estado
+                <select data-estado-pub>
+                  <option value="todos">Todos los productos</option>
+                  <option value="activos">Activos</option>
+                  <option value="pausados">Pausados</option>
+                  <option value="proximos">Próximos a pausarse por fecha</option>
+                  <option value="vencido">Stock vencido</option>
+                  <option value="sin-fecha">Sin fecha de stock</option>
+                </select>
+              </label>
+              <button class="btn btn-solido" type="submit">Aplicar filtros</button>
+            </form>
+            <p class="pantalla-texto" data-conteo-pub>0 publicaciones</p>
+            <div class="lista-pub" data-lista-pub></div>
+            <div class="admin-mas">
+              <button type="button" class="btn btn-fantasma" data-pub-mas hidden>Cargar más (20)</button>
+            </div>
+            <p class="form-nota" data-nota="productos" hidden></p>
+          </div>
+
+          <div data-panel="descarga" hidden>
+            <h2>Descarga de publicaciones activas</h2>
+            <p class="pantalla-texto">Baja un Excel con todo lo que tienes <strong>publicado</strong> en la vertical de tu panel. Columnas: <code>codigo</code>, <code>nombre</code>, <code>categoria</code>, <code>comentarios</code>, <code>precio</code>, <code>moneda</code> y <code>cantidad</code> (misma base que Sincronizar inventario / carga masiva, <strong>sin</strong> columna de fotos). No incluye pausados, rechazados ni cantidad 0. Modifícalo y súbelo en <strong>Sincronizar inventario</strong>; las fotos se quedan como están.</p>
+            <button type="button" class="btn btn-solido" data-vendedor-descarga>Descargar publicaciones activas (.xlsx)</button>
+            <p class="form-nota" data-vendedor-descarga-mensaje hidden></p>
+          </div>
+
+          <div data-panel="fotos" hidden data-vendedor-fotos>
+            <h2>Gestión de fotos</h2>
+            <p class="pantalla-texto">Sección solo para fotos. Busca por nombre o código, define el alcance y aplica hasta 4 fotos.</p>
+
+            <section class="vend-fotos" aria-label="Gestión de fotos">
+              <div class="vend-fotos-cabecera">
+                <div>
+                  <p class="vend-fotos-titulo">Asignación masiva</p>
+                  <p class="vend-fotos-desc">Busca por nombre o código (igual que en producción: plural/singular y typos leves). El masivo aplica a todos los productos objetivo.</p>
+                </div>
+                <span class="vend-fotos-contador" data-vf-objetivo>Productos objetivo: 0</span>
+              </div>
+
+              <div class="vend-fotos-config vend-fotos-config--sin-btn">
+                <label>Buscar producto (nombre o código)
+                  <input type="search" data-vf-busqueda placeholder="Ej: empacadura, amortiguadores…" autocomplete="off" spellcheck="false" />
+                </label>
+                <label>Alcance
+                  <select data-vf-alcance>
+                    <option value="todos">Todos los de la búsqueda</option>
+                    <option value="sin_foto">Solo sin foto principal</option>
+                    <option value="seleccionados">Solo seleccionados manualmente</option>
+                  </select>
+                </label>
+              </div>
+
+              <p class="vend-fotos-resumen" data-vf-resumen role="status">Carga tu catálogo para empezar.</p>
+
+              <div class="vend-fotos-seleccion" data-vf-seleccion hidden>
+                <p data-vf-sel-texto>Seleccionados: 0. Márcalos en la lista.</p>
+                <div class="vend-fotos-acciones">
+                  <button type="button" class="btn btn-fantasma" data-vf-sel-visibles>Seleccionar visibles</button>
+                  <button type="button" class="btn btn-fantasma" data-vf-sel-limpiar>Limpiar selección</button>
+                </div>
+              </div>
+
+              <div class="vend-fotos-slots" data-vf-slots>
+                <label class="vend-fotos-slot" data-vf-slot="0">
+                  <span>Foto 1 · principal</span>
+                  <div class="vend-fotos-slot-preview"><span class="vend-fotos-slot-vacio">+ foto</span></div>
+                  <input type="file" accept="image/*" data-vf-archivo="0" />
+                </label>
+                <label class="vend-fotos-slot" data-vf-slot="1">
+                  <span>Foto 2</span>
+                  <div class="vend-fotos-slot-preview"><span class="vend-fotos-slot-vacio">+ foto</span></div>
+                  <input type="file" accept="image/*" data-vf-archivo="1" />
+                </label>
+                <label class="vend-fotos-slot" data-vf-slot="2">
+                  <span>Foto 3</span>
+                  <div class="vend-fotos-slot-preview"><span class="vend-fotos-slot-vacio">+ foto</span></div>
+                  <input type="file" accept="image/*" data-vf-archivo="2" />
+                </label>
+                <label class="vend-fotos-slot" data-vf-slot="3">
+                  <span>Foto 4</span>
+                  <div class="vend-fotos-slot-preview"><span class="vend-fotos-slot-vacio">+ foto</span></div>
+                  <input type="file" accept="image/*" data-vf-archivo="3" />
+                </label>
+              </div>
+
+              <div class="vend-fotos-acciones">
+                <button type="button" class="btn btn-fantasma" data-vf-reset>Resetear fotos</button>
+                <button type="button" class="btn btn-solido" data-vf-aplicar disabled>Aplicar fotos a 0 producto(s)</button>
+              </div>
+              <p class="form-nota" data-vf-nota hidden></p>
+
+              <div class="vend-fotos-lista" data-vf-lista aria-label="Productos para fotos"></div>
+              <div class="vend-fotos-mas" data-vf-mas hidden>
+                <p class="vend-fotos-conteo" data-vf-conteo></p>
+                <button type="button" class="btn btn-solido" data-vf-cargar-mas>Mostrar más (60)</button>
+              </div>
+            </section>
+
+            <div class="vend-fotos-modal-fondo" data-vf-modal hidden>
+              <div class="vend-fotos-modal" role="dialog" aria-modal="true" aria-labelledby="vf-modal-titulo">
+                <header class="vend-fotos-modal-cabeza">
+                  <div>
+                    <p class="vend-fotos-modal-kicker">Editar fotos</p>
+                    <h3 id="vf-modal-titulo" data-vf-modal-titulo>Producto</h3>
+                    <p class="vend-fotos-modal-codigo" data-vf-modal-codigo hidden></p>
+                  </div>
+                  <button type="button" class="btn btn-fantasma" data-vf-modal-cerrar>Cerrar</button>
+                </header>
+                <div class="vend-fotos-modal-cuerpo">
+                  <div class="vend-fotos-modal-preview">
+                    <img data-vf-modal-grande src="" alt="" hidden />
+                    <div class="vend-fotos-modal-sin" data-vf-modal-sin>Sin foto</div>
+                  </div>
+                  <div class="vend-fotos-modal-ranuras" data-vf-modal-ranuras></div>
+                </div>
+                <p class="form-nota" data-vf-modal-nota hidden></p>
+                <footer class="vend-fotos-modal-pie">
+                  <button type="button" class="btn btn-fantasma" data-vf-modal-cerrar>Cancelar</button>
+                  <button type="button" class="btn btn-solido" data-vf-modal-guardar>Guardar fotos</button>
+                </footer>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="perfil" hidden>
+            <h2>Mi perfil</h2>
+            <p class="pantalla-texto">Nombre comercial, teléfonos, RIF y dirección. Se guarda en tu tienda real de Supabase.</p>
+            <form class="form-registro" id="form-perfil-vendedor">
+              <label>Nombre jurídico<input name="nombre" type="text" /></label>
+              <label>Nombre comercial<input name="nombre_comercial" type="text" /></label>
+              <label>RIF<input name="rif" type="text" /></label>
+              <label>Teléfono 1<input name="telefono" type="text" /></label>
+              <label>Teléfono 2<input name="telefono_2" type="text" placeholder="Opcional" /></label>
+              <label>Estado<input name="estado" type="text" /></label>
+              <label>Ciudad / municipio<input name="ciudad" type="text" /></label>
+              <label class="campo-ancho">Dirección<input name="direccion" type="text" /></label>
+              <fieldset class="campo-ancho">
+                <legend>Formas de pago</legend>
+                <div class="chips">
+                  <label><input type="checkbox" name="metodo_pago" value="Efectivo Bs" /> Efectivo Bs</label>
+                  <label><input type="checkbox" name="metodo_pago" value="Efectivo USD" /> Efectivo USD</label>
+                  <label><input type="checkbox" name="metodo_pago" value="Pago móvil" /> Pago móvil</label>
+                  <label><input type="checkbox" name="metodo_pago" value="Zelle" /> Zelle</label>
+                </div>
+              </fieldset>
+              <div class="campo-ancho" data-legal="cuenta"></div>
+              <button class="btn btn-solido campo-ancho" type="submit">Guardar perfil</button>
+            </form>
+            <p class="form-nota" data-nota="perfil-vendedor" hidden></p>
+          </div>
+        </div>
+        <nav class="panel-nav-movil" aria-label="Navegación del panel">
+          <button type="button" data-tab="mostrador" class="panel-nav-movil-item panel-nav-movil-mostrador" title="Visor de mostrador" aria-label="Visor de mostrador">Visor</button>
+          <button type="button" data-tab="inicio" class="panel-nav-movil-item activo">Inicio</button>
+          <span class="panel-nav-movil-publicar-wrap">
+            <button type="button" data-tab="publicar" class="panel-nav-movil-item panel-nav-movil-publicar" title="Publicar producto" aria-label="Publicar producto">P</button>
+          </span>
+          <button type="button" data-tab="productos" class="panel-nav-movil-item">Editar</button>
+          <button type="button" data-tab="descarga" class="panel-nav-movil-item" title="Descarga de publicaciones activas" aria-label="Descarga de publicaciones activas">Excel</button>
+          <button type="button" data-tab="fotos" class="panel-nav-movil-item">Fotos</button>
+          <button type="button" data-tab="perfil" class="panel-nav-movil-item">Perfil</button>
+        </nav>
+      </section>
+
+      <section class="panel" data-rol="taller" hidden>
+        <aside class="panel-lado">
+          <p class="panel-correo">—</p>
+          <nav class="panel-menu" aria-label="Secciones del taller">
+            <button type="button" data-tab="datos" class="activo">Datos del taller</button>
+            <button type="button" data-tab="seguridad">Seguridad</button>
+          </nav>
+        </aside>
+        <div class="panel-cuerpo">
+          <header class="panel-cabeza">
+            <div>
+              <p class="kicker">Tu cuenta</p>
+              <h1>Panel de taller</h1>
+              <p>Consulta y actualiza la información de tu taller registrada en Geomotor.</p>
+            </div>
+            <a class="btn btn-fantasma" href="#inicio">Volver al inicio</a>
+          </header>
+          <div data-panel="datos">
+            <p class="aviso-cuenta">Cargando datos de tu taller…</p>
+            <h2>Datos del taller</h2>
+            <form class="form-registro" data-demo-form>
+              <label>Tipo de persona<select><option>Jurídico</option><option>Natural</option></select></label>
+              <label>Nombre comercial<input placeholder="Nombre comercial" /></label>
+              <label>Nombre jurídico / razón social<input placeholder="Razón social" /></label>
+              <label>RIF<input placeholder="J-00000000-0" /></label>
+              <label>Teléfono 1<input placeholder="0414-0000000" /></label>
+              <label>Teléfono 2<input placeholder="Opcional" /></label>
+              <label>Estado<select><option>Miranda</option></select></label>
+              <label>Ciudad / municipio<select><option>Sucre</option><option>Chacao</option></select></label>
+              <label>Latitud (GPS)<input placeholder="10.480000" /></label>
+              <label>Longitud (GPS)<input placeholder="-66.900000" /></label>
+              <label class="campo-ancho">Dirección<input placeholder="Calle, urbanización, referencia" /></label>
+              <label>Marca de vehículos<select><option>Aplica varias marcas</option><option>Toyota</option><option>Chevrolet</option></select></label>
+              <label class="campo-ancho">Acerca de nosotros<textarea rows="3" placeholder="Especialidades, horarios, zona de atención…"></textarea></label>
+              <fieldset class="campo-ancho">
+                <legend>Especialidades</legend>
+                <div class="chips">
+                  <label><input type="checkbox" checked /> Mecánica Ligera</label>
+                  <label><input type="checkbox" checked /> Frenos</label>
+                  <label><input type="checkbox" checked /> Suspensiones</label>
+                  <label><input type="checkbox" /> Electroauto</label>
+                </div>
+              </fieldset>
+              <fieldset class="campo-ancho">
+                <legend>Formas de pago</legend>
+                <div class="chips">
+                  <label><input type="checkbox" checked /> Efectivo Bs</label>
+                  <label><input type="checkbox" checked /> Pago móvil</label>
+                  <label><input type="checkbox" /> Zelle</label>
+                </div>
+              </fieldset>
+              <div class="campo-ancho" data-legal="cuenta"></div>
+              <button class="btn btn-solido campo-ancho" type="submit">Guardar datos del taller</button>
+            </form>
+            <p class="form-nota" hidden>Los cambios se guardan en tu cuenta cuando el panel de taller esté conectado.</p>
+          </div>
+          <div data-panel="seguridad" hidden>
+            <h2>Seguridad de la cuenta</h2>
+            <form class="form-registro" data-demo-form>
+              <label class="campo-ancho">Correo de acceso<input type="email" value="" /></label>
+              <button class="btn btn-solido campo-ancho" type="submit">Actualizar correo</button>
+            </form>
+            <form class="form-registro" data-demo-form>
+              <label>Nueva contraseña<input type="password" placeholder="Mínimo 6 caracteres" /></label>
+              <label>Confirmar contraseña<input type="password" /></label>
+              <button class="btn btn-solido campo-ancho" type="submit">Actualizar contraseña</button>
+            </form>
+            <div data-legal="baja"></div>
+            <p class="form-nota" hidden>Usa Recuperar contraseña si necesitas cambiarla ahora.</p>
+          </div>
+        </div>
+        <nav class="panel-nav-movil" aria-label="Navegación del panel">
+          <button type="button" data-tab="datos" class="panel-nav-movil-item activo">Datos</button>
+          <button type="button" data-tab="seguridad" class="panel-nav-movil-item">Seguridad</button>
+        </nav>
+      </section>
+
+      <section class="panel" data-rol="grua" hidden>
+        <aside class="panel-lado">
+          <p class="panel-correo">—</p>
+          <nav class="panel-menu" aria-label="Secciones de la grúa">
+            <button type="button" data-tab="datos" class="activo">Datos de la grúa</button>
+            <button type="button" data-tab="seguridad">Seguridad</button>
+          </nav>
+        </aside>
+        <div class="panel-cuerpo">
+          <header class="panel-cabeza">
+            <div>
+              <p class="kicker">Tu cuenta</p>
+              <h1>Panel de grúa</h1>
+              <p>Consulta y actualiza los datos de tu servicio de emergencia en Geomotor.</p>
+            </div>
+            <a class="btn btn-fantasma" href="#inicio">Volver al inicio</a>
+          </header>
+          <div data-panel="datos">
+            <p class="aviso-cuenta">Cargando datos de tu grúa…</p>
+            <h2>Datos de la grúa</h2>
+            <form class="form-registro" data-demo-form>
+              <label>Nombre jurídico<input placeholder="Razón social" /></label>
+              <label>Nombre comercial<input placeholder="Nombre comercial" /></label>
+              <label>RIF<input placeholder="J-00000000-0" /></label>
+              <label>Teléfono 1<input placeholder="0424-0000000" /></label>
+              <label>Teléfono 2<input placeholder="Opcional" /></label>
+              <label>Estado<select><option>Miranda</option></select></label>
+              <label>Ciudad / municipio<select><option>Chacao</option></select></label>
+              <label>Latitud (GPS)<input placeholder="10.480000" /></label>
+              <label>Longitud (GPS)<input placeholder="-66.900000" /></label>
+              <fieldset class="campo-ancho">
+                <legend>Tipos de grúa</legend>
+                <div class="chips">
+                  <label><input type="checkbox" checked /> Plataforma (cama baja)</label>
+                  <label><input type="checkbox" checked /> Gancho / tiro</label>
+                  <label><input type="checkbox" /> Especial para motos</label>
+                  <label><input type="checkbox" /> Pesada (camiones y gandolas)</label>
+                </div>
+              </fieldset>
+              <label class="campo-ancho">Acerca de nosotros<textarea rows="3" placeholder="Cobertura, horarios, tipos de servicio…"></textarea></label>
+              <div class="campo-ancho" data-legal="cuenta"></div>
+              <button class="btn btn-solido campo-ancho" type="submit">Guardar datos de la grúa</button>
+            </form>
+            <p class="form-nota" hidden>Los cambios se guardan en tu cuenta cuando el panel de grúa esté conectado.</p>
+          </div>
+          <div data-panel="seguridad" hidden>
+            <h2>Seguridad de la cuenta</h2>
+            <form class="form-registro" data-demo-form>
+              <label class="campo-ancho">Correo de acceso<input type="email" value="" /></label>
+              <button class="btn btn-solido campo-ancho" type="submit">Actualizar correo</button>
+            </form>
+            <form class="form-registro" data-demo-form>
+              <label>Nueva contraseña<input type="password" placeholder="Mínimo 6 caracteres" /></label>
+              <label>Confirmar contraseña<input type="password" /></label>
+              <button class="btn btn-solido campo-ancho" type="submit">Actualizar contraseña</button>
+            </form>
+            <div data-legal="baja"></div>
+            <p class="form-nota" hidden>Usa Recuperar contraseña si necesitas cambiarla ahora.</p>
+          </div>
+        </div>
+        <nav class="panel-nav-movil" aria-label="Navegación del panel">
+          <button type="button" data-tab="datos" class="panel-nav-movil-item activo">Datos</button>
+          <button type="button" data-tab="seguridad" class="panel-nav-movil-item">Seguridad</button>
+        </nav>
+      </section>
+
+      <section class="panel" data-rol="admin" hidden>
+        <aside class="panel-lado">
+          <p class="panel-correo">—</p>
+          <nav class="panel-menu" aria-label="Secciones de admin">
+            <button type="button" data-tab="resumen" class="activo">Inicio admin</button>
+            <button type="button" data-tab="mostrador" class="panel-menu-mostrador">Visor de mostrador</button>
+            <button type="button" data-tab="usuarios">Usuarios</button>
+            <button type="button" data-tab="productos">Productos</button>
+            <button type="button" data-tab="fotos">Gestión de fotos</button>
+            <button type="button" data-tab="vendedores">Vendedores</button>
+            <button type="button" data-tab="inventario">Inventario por vendedor</button>
+            <button type="button" data-tab="descarga">Descarga de publicaciones activas</button>
+            <button type="button" data-tab="apify">Apify</button>
+            <button type="button" data-tab="crear">Crear usuario</button>
+            <button type="button" data-tab="directorio">Crear talleres y grúas</button>
+            <button type="button" data-tab="talleres">Talleres</button>
+            <button type="button" data-tab="gruas">Grúas</button>
+            <button type="button" data-tab="compradores">Compradores</button>
+          </nav>
+        </aside>
+        <div class="panel-cuerpo">
+          <header class="panel-cabeza">
+            <div>
+              <p class="kicker">Administración</p>
+              <h1>Panel de admin</h1>
+              <p>Controles de cobro y pausa, y KPIs del sistema (datos reales de Supabase).</p>
+            </div>
+            <a class="btn btn-fantasma" href="#inicio">Volver al inicio</a>
+          </header>
+
+          <div data-panel="resumen" data-admin-resumen>
+            <h2>Resumen global</h2>
+            <p class="pantalla-texto" data-admin-resumen-estado>Cargando indicadores reales…</p>
+            <div class="control-admin">
+              <strong>Cobro de membresía</strong>
+              <p data-admin-cobro-texto>Leyendo ajuste de cobro…</p>
+              <div class="fila-acciones ajuste-acciones">
+                <button type="button" class="btn btn-fantasma" data-admin-cobro="cortesia" disabled>Mantener a todos vigentes</button>
+                <button type="button" class="btn btn-fantasma" data-admin-cobro="pago" disabled>Volver a modalidad de pago</button>
+              </div>
+              <p class="form-nota" data-admin-cobro-aviso hidden></p>
+            </div>
+            <div class="control-admin">
+              <strong>Pausa automática de artículos</strong>
+              <p data-admin-pausa-texto>Leyendo ajuste de pausa…</p>
+              <div class="fila-acciones ajuste-acciones">
+                <button type="button" class="btn btn-fantasma" data-admin-pausa="no_pausar" disabled>No pausar artículos</button>
+                <button type="button" class="btn btn-fantasma" data-admin-pausa="pausar" disabled>Volver al modo de pausar artículos</button>
+              </div>
+              <p class="form-nota" data-admin-pausa-aviso hidden></p>
+            </div>
+            <p class="pantalla-texto">Pulsa una tarjeta para ver el detalle en esta pantalla.</p>
+
+            <div class="kpi-grupos">
+              <div class="kpi-grupo">
+                <h3 class="kpi-grupo-titulo">Atención / pendientes</h3>
+                <div class="kpis">
+                  <button type="button" class="kpi kpi-btn kpi-alerta" data-kpi-id="vendedores_suspendidos_impago" data-kpi data-kpi-titulo="Vendedores suspendidos por impago" data-kpi-texto="Membresía vencida o sin vigencia."><p>Vendedores suspendidos por impago</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn kpi-alerta" data-kpi-id="talleres_suspendidos_impago" data-kpi data-kpi-titulo="Talleres suspendidos por impago" data-kpi-texto="Membresía vencida o sin vigencia."><p>Talleres suspendidos por impago</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn kpi-alerta" data-kpi-id="vendedores_nuevos" data-kpi data-kpi-titulo="Vendedores nuevos (5 días)" data-kpi-texto="Registros de tienda en los últimos 5 días."><p>Vendedores nuevos (5 días)</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn kpi-alerta" data-kpi-id="talleres_nuevos" data-kpi data-kpi-titulo="Talleres nuevos (5 días)" data-kpi-texto="Registros de taller en los últimos 5 días."><p>Talleres nuevos (5 días)</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn kpi-alerta" data-kpi-id="gruas_nuevas" data-kpi data-kpi-titulo="Grúas nuevas (5 días)" data-kpi-texto="Registros de grúa en los últimos 5 días."><p>Grúas nuevas (5 días)</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn kpi-alerta" data-kpi-id="productos_pendientes_web" data-kpi data-kpi-titulo="Productos por autorizar (web)" data-kpi-texto="Publicaciones con aprobación pendiente."><p>Productos por autorizar (web)</p><strong data-kpi-val>—</strong></button>
+                </div>
+              </div>
+
+              <div class="kpi-grupo">
+                <h3 class="kpi-grupo-titulo">Cuentas y roles</h3>
+                <div class="kpis">
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="usuarios_total" data-kpi data-kpi-titulo="Usuarios (total)" data-kpi-texto="Suma de vendedores + talleres + grúas (igual que en producción)."><p>Usuarios (total)</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="vendedores_total" data-kpi data-kpi-titulo="Vendedores (total)" data-kpi-texto="Total de tiendas."><p>Vendedores (total)</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="talleres_total" data-kpi data-kpi-titulo="Talleres (total)" data-kpi-texto="Total de talleres."><p>Talleres (total)</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="gruas_total" data-kpi data-kpi-titulo="Grúas (total)" data-kpi-texto="Total de grúas."><p>Grúas (total)</p><strong data-kpi-val>—</strong></button>
+                </div>
+              </div>
+
+              <div class="kpi-grupo">
+                <h3 class="kpi-grupo-titulo">Inventario / catálogo</h3>
+                <div class="kpis">
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="productos_total" data-kpi data-kpi-titulo="Total productos" data-kpi-texto="Todos los productos del sistema."><p>Total productos</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="productos_activos" data-kpi data-kpi-titulo="Productos activos" data-kpi-texto="Productos con activo = true."><p>Productos activos</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="productos_auto" data-kpi data-kpi-titulo="Catálogo auto" data-kpi-texto="Vertical auto."><p>Catálogo auto</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="productos_moto" data-kpi data-kpi-titulo="Catálogo moto" data-kpi-texto="Vertical moto."><p>Catálogo moto</p><strong data-kpi-val>—</strong></button>
+                </div>
+              </div>
+
+              <div class="kpi-grupo">
+                <h3 class="kpi-grupo-titulo">Productos pausados</h3>
+                <div class="kpis">
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="productos_pausados_stock0" data-kpi data-kpi-titulo="Pausados por inventario 0" data-kpi-texto="Pausados con stock_actual = 0."><p>Pausados por inventario 0</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="productos_pausados_fecha" data-kpi data-kpi-titulo="Pausados por fecha" data-kpi-texto="Pausados por stock vencido (&gt;60 días)."><p>Pausados por fecha</p><strong data-kpi-val>—</strong></button>
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="productos_pausados_vendedor" data-kpi data-kpi-titulo="Pausado por vendedor" data-kpi-texto="Pausados manualmente por el vendedor."><p>Pausado por vendedor</p><strong data-kpi-val>—</strong></button>
+                </div>
+              </div>
+
+              <div class="kpi-grupo">
+                <h3 class="kpi-grupo-titulo">Flujo: Contactar vendedor / taller</h3>
+                <p class="pantalla-texto">Clics reales (hora Venezuela). WhatsApp = pulsó el enlace.</p>
+                <div class="kpis">
+                  <button type="button" class="kpi kpi-btn" data-kpi-id="flujo_hoy_ficha" data-kpi data-kpi-titulo="Hoy · abrió ficha" data-kpi-texto="Cada fila es una ficha que alguien abrió hoy, con la hora de Venezuela. Veces es cuántas veces se abrió, no cuántas personas distintas."><p>Hoy · abrió ficha</p><strong data-kpi-val>—</strong></button>
+                  <div class="kpi" data-kpi-id="flujo_hoy_wa"><p>Hoy · WhatsApp</p><strong data-kpi-val>—</strong></div>
+                  <div class="kpi" data-kpi-id="flujo_hoy_total"><p>Hoy · total</p><strong data-kpi-val>—</strong></div>
+                  <div class="kpi" data-kpi-id="flujo_d7_ficha"><p>7 días · ficha</p><strong data-kpi-val>—</strong></div>
+                  <div class="kpi" data-kpi-id="flujo_d7_wa"><p>7 días · WhatsApp</p><strong data-kpi-val>—</strong></div>
+                  <div class="kpi" data-kpi-id="flujo_d7_total"><p>7 días · total</p><strong data-kpi-val>—</strong></div>
+                  <div class="kpi" data-kpi-id="flujo_d30_ficha"><p>30 días · ficha</p><strong data-kpi-val>—</strong></div>
+                  <div class="kpi" data-kpi-id="flujo_d30_wa"><p>30 días · WhatsApp</p><strong data-kpi-val>—</strong></div>
+                  <div class="kpi" data-kpi-id="flujo_d30_total"><p>30 días · total</p><strong data-kpi-val>—</strong></div>
+                </div>
+                <div class="detalle-kpi tabla-wrap" data-kpi-detalle hidden>
+                  <p class="pantalla-texto"><strong data-kpi-titulo-vista></strong></p>
+                  <p data-kpi-texto-vista></p>
+                  <p class="pantalla-texto" data-kpi-meta-vista hidden></p>
+                  <div class="tabla-wrap" data-kpi-tabla-vista></div>
+                </div>
+                <div class="flujo-tablas" data-admin-flujo-tops>
+                  <div>
+                    <h4 class="kpi-grupo-titulo">Top vendedores (30 días)</h4>
+                    <div class="tabla-wrap">
+                      <table class="tabla" data-admin-top="vendedores">
+                        <thead><tr><th>Nombre</th><th>Contactos</th></tr></thead>
+                        <tbody><tr><td colspan="2">Cargando…</td></tr></tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="kpi-grupo-titulo">Top productos (30 días)</h4>
+                    <div class="tabla-wrap">
+                      <table class="tabla" data-admin-top="productos">
+                        <thead><tr><th>Nombre</th><th>Contactos</th></tr></thead>
+                        <tbody><tr><td colspan="2">Cargando…</td></tr></tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="kpi-grupo-titulo">Top talleres (30 días)</h4>
+                    <div class="tabla-wrap">
+                      <table class="tabla" data-admin-top="talleres">
+                        <thead><tr><th>Nombre</th><th>Contactos</th></tr></thead>
+                        <tbody><tr><td colspan="2">Cargando…</td></tr></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <p class="form-nota" data-admin-flujo-nota hidden></p>
+              </div>
+
+              <div class="kpi-grupo">
+                <h3 class="kpi-grupo-titulo">Cuentas por estado</h3>
+                <p class="pantalla-texto">Vendedores, talleres y grúas según el estado del registro. Una sola tabla para leer bien en el teléfono.</p>
+                <div class="tabla-wrap tabla-conteo-estado-wrap">
+                  <table class="tabla tabla-conteo-estado" data-admin-conteo-estado>
+                    <thead>
+                      <tr><th>Estado</th><th>Vend.</th><th>Tall.</th><th>Grúas</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td colspan="4">Cargando…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="form-nota" data-admin-estado-nota hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="mostrador" hidden data-admin-mostrador>
+            <h2>Visor de mostrador</h2>
+            <p class="pantalla-texto">El admin abre el catálogo publicado de un vendedor, como el visor de mostrador. Escribe parte del nombre comercial, del nombre o del RIF; con algunas palabras basta.</p>
+            <div class="form-registro apify-form">
+              <div class="campo-ancho">
+                <span>Vendedor</span>
+                <div class="apify-buscador" data-mostrador-buscador data-sin-resultados="Ningún vendedor coincide. Prueba otras palabras.">
+                  <input type="search" placeholder="Ej: dlar, auto parts, J-123…" autocomplete="off" spellcheck="false" />
+                  <ul class="apify-buscador-lista" role="listbox" hidden></ul>
+                </div>
+              </div>
+              <label>Vertical del catálogo
+                <select data-mostrador-vertical>
+                  <option value="auto">Automóvil</option>
+                  <option value="moto">Motocicleta</option>
+                </select>
+              </label>
+            </div>
+            <p class="form-nota" data-mostrador-estado hidden></p>
+            <p class="pantalla-texto" data-mostrador-vacio>Selecciona un vendedor para cargar su catálogo de mostrador.</p>
+
+            <div data-mostrador-visor hidden>
+              <p class="pantalla-texto"><strong data-mostrador-titulo></strong></p>
+              <p class="pantalla-texto" data-mostrador-resumen></p>
+              <form class="guia-busca" data-mostrador-form>
+                <label>Buscar en el catálogo<input type="search" data-mostrador-texto placeholder="Nombre o código (ej: camara, amortiguadores…)" autocomplete="off" spellcheck="false" /></label>
+                <button class="btn btn-solido" type="submit">Buscar</button>
+              </form>
+              <p class="pantalla-texto"><label><input type="checkbox" checked data-mostrador-solo-activos /> Solo activos</label></p>
+              <div class="fila-acciones fila-acciones-compartir">
+                <button type="button" class="btn-compartir btn-compartir--con-texto" data-mostrador-compartir title="Compartir catálogo completo por WhatsApp" aria-label="Compartir catálogo completo por WhatsApp">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                  </svg>
+                  <span>Compartir catálogo completo por WhatsApp</span>
+                </button>
+              </div>
+              <p class="form-nota" data-mostrador-nota-vitrina hidden>Catálogo de visita: no se comparte, porque esos enlaces llevan al catálogo público.</p>
+              <ul class="visor-mostrador-lista" data-mostrador-lista></ul>
+              <div class="visor-mostrador-pie-carga">
+                <button type="button" class="btn btn-fantasma" data-mostrador-mas hidden>Cargar más</button>
+                <strong class="visor-mostrador-pagina-conteo" data-mostrador-contador role="status">—/—</strong>
+              </div>
+              <p class="form-nota" data-mostrador-nota hidden></p>
+            </div>
+          </div>
+
+          <div data-panel="usuarios" hidden data-admin-ops="usuarios">
+            <h2>Usuarios</h2>
+            <p class="pantalla-texto">Cuentas registradas (recientes primero). La búsqueda va al servidor: correo, nombre, teléfono, tipo o parte del ID. Junto al correo: <strong>Conf.</strong> = confirmó el registro; <strong>Env.</strong> = Supabase registró el envío (no garantiza llegada al buzón). Pasa el mouse para ver la fecha. <strong>Eliminar</strong> borra Auth + tiendas/talleres/productos (RPC <code>admin_eliminar_usuario</code>).</p>
+            <form class="admin-filtros" data-ops-filtros>
+              <label class="admin-filtro-buscar">Buscar<input type="search" name="buscar" placeholder="Ej: @gmail, vendedor, uuid…" autocomplete="off" spellcheck="false" /></label>
+              <button class="btn btn-solido" type="submit">Buscar</button>
+            </form>
+            <p class="form-nota" data-ops-nota hidden></p>
+            <div class="tabla-wrap">
+              <table class="tabla tabla-admin">
+                <thead><tr><th>Correo</th><th>Nombre</th><th>Teléfono</th><th>Tipo</th><th>Rol</th><th>Creado</th><th>User ID</th><th>Acciones</th></tr></thead>
+                <tbody data-ops-tbody><tr><td colspan="8">Abre la pestaña con sesión de administrador para cargar.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-mas"><button type="button" class="btn btn-fantasma" data-op="mas" hidden>Cargar más</button><strong class="visor-mostrador-pagina-conteo" data-ops-conteo></strong></div>
+          </div>
+
+          <div data-panel="productos" hidden data-admin-ops="productos">
+            <h2>Productos</h2>
+            <p class="pantalla-texto">Catálogo global. Antes de salir en la web, cada publicación nueva queda pendiente hasta que el admin la autoriza o la rechaza. Desde aquí también se pausa o activa la venta.</p>
+            <form class="admin-filtros" data-ops-filtros>
+              <label class="admin-filtro-buscar">Buscar<input type="search" name="buscar" placeholder="Nombre o código" autocomplete="off" spellcheck="false" /></label>
+              <label>Vendedor<select name="tienda"><option value="">Todos los vendedores</option></select></label>
+              <label>Vertical
+                <select name="vertical">
+                  <option value="todos">Todas</option>
+                  <option value="auto">Automóvil</option>
+                  <option value="moto">Motocicleta</option>
+                </select>
+              </label>
+              <label>Estado
+                <select name="estado">
+                  <option value="todos">Todos</option>
+                  <option value="activos">Activos</option>
+                  <option value="pausados">Pausados</option>
+                  <option value="por_aprobar">Por aprobar (web)</option>
+                  <option value="agregado_reciente">Agregados últimos 5 días</option>
+                </select>
+              </label>
+              <button class="btn btn-solido" type="submit">Aplicar filtros</button>
+            </form>
+            <div class="fila-acciones admin-bulk">
+              <button type="button" class="btn btn-solido" data-op="aprobar-pendientes" hidden>Autorizar pendientes visibles (0)</button>
+            </div>
+            <p class="form-nota" data-ops-nota hidden></p>
+            <div class="tabla-wrap">
+              <table class="tabla tabla-admin">
+                <thead><tr><th>Foto</th><th>Producto</th><th>Vendedor</th><th>Categoría</th><th>Precio</th><th>En la web</th><th>Venta</th><th>Stock</th><th>Creado</th></tr></thead>
+                <tbody data-ops-tbody><tr><td colspan="9">Abre la pestaña con sesión de administrador para cargar.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-mas"><button type="button" class="btn btn-fantasma" data-op="mas" hidden>Cargar más</button><strong class="visor-mostrador-pagina-conteo" data-ops-conteo></strong></div>
+          </div>
+
+          <div data-panel="fotos" hidden data-admin-extras="fotos">
+            <h2>Gestión de fotos</h2>
+            <p class="pantalla-texto">Sección solo para fotos. Elige el vendedor, busca por nombre o código (mismo criterio que producción), define el alcance y aplica hasta 4 fotos. Toca una fila para editar ese producto solo. No afecta los filtros de la pestaña Productos.</p>
+            <div class="form-registro apify-form">
+              <div class="campo-ancho">
+                <span>Vendedor</span>
+                <div class="apify-buscador" data-fotos-buscador data-sin-resultados="Ningún vendedor con esa palabra">
+                  <input type="search" placeholder="Una palabra del nombre o el RIF" autocomplete="off" spellcheck="false" />
+                  <ul class="apify-buscador-lista" role="listbox" hidden></ul>
+                </div>
+              </div>
+              <label>Buscar producto (nombre o código)
+                <input type="search" data-fotos-busqueda placeholder="Ej: camara, amortiguadores…" autocomplete="off" spellcheck="false" disabled />
+              </label>
+              <label>Alcance
+                <select data-fotos-alcance disabled>
+                  <option value="sin_foto">Solo sin foto principal</option>
+                  <option value="enlaces_externos">Sustituir fotos con enlaces externos (imgbb, etc.)</option>
+                  <option value="todos">Todos los de la búsqueda</option>
+                  <option value="seleccionados">Solo seleccionados manualmente</option>
+                </select>
+              </label>
+              <p class="campo-ancho pantalla-texto extras-estado"><span data-fotos-estado>Inicia sesión como administrador para cargar los vendedores reales.</span> <strong data-fotos-objetivo>Productos objetivo: 0</strong></p>
+              <div class="campo-ancho fila-acciones extras-seleccion" data-fotos-seleccion hidden>
+                <span data-fotos-sel-conteo>Seleccionados: 0. Márcalos en la lista.</span>
+                <button type="button" class="btn btn-fantasma" data-fotos-op="sel-visibles">Seleccionar visibles (0)</button>
+                <button type="button" class="btn btn-fantasma" data-fotos-op="sel-limpiar">Limpiar selección</button>
+              </div>
+              <label>Foto 1 (principal)<input type="file" accept="image/*" data-fotos-archivo="0" disabled /></label>
+              <label>Foto 2<input type="file" accept="image/*" data-fotos-archivo="1" disabled /></label>
+              <label>Foto 3<input type="file" accept="image/*" data-fotos-archivo="2" disabled /></label>
+              <label>Foto 4<input type="file" accept="image/*" data-fotos-archivo="3" disabled /></label>
+              <div class="fila-acciones campo-ancho">
+                <button type="button" class="btn btn-fantasma" data-fotos-op="reset" disabled>Resetear fotos</button>
+                <button type="button" class="btn btn-solido" data-fotos-op="aplicar" disabled>Aplicar fotos a 0 producto(s)</button>
+              </div>
+            </div>
+            <p class="form-nota apify-nota" data-extras-nota hidden></p>
+            <p class="form-nota apify-nota error" data-fotos-error hidden></p>
+            <div class="tabla-wrap" data-fotos-tabla hidden>
+              <table class="tabla tabla-admin">
+                <thead data-fotos-thead><tr><th>Foto</th><th>Producto</th><th>Fotos</th></tr></thead>
+                <tbody data-fotos-tbody></tbody>
+              </table>
+            </div>
+            <div class="admin-mas" data-fotos-pie hidden><span data-fotos-conteo></span><button type="button" class="btn btn-fantasma" data-fotos-op="mas" hidden>Mostrar más</button></div>
+
+            <div class="vend-fotos-modal-fondo" data-fotos-modal hidden>
+              <div class="vend-fotos-modal" role="dialog" aria-modal="true" aria-labelledby="fotos-modal-titulo">
+                <header class="vend-fotos-modal-cabeza">
+                  <div>
+                    <p class="vend-fotos-modal-kicker">Editar fotos</p>
+                    <h3 id="fotos-modal-titulo" data-fotos-modal-titulo>Producto</h3>
+                    <p class="vend-fotos-modal-codigo" data-fotos-modal-codigo hidden></p>
+                  </div>
+                  <button type="button" class="btn btn-fantasma" data-fotos-modal-cerrar>Cerrar</button>
+                </header>
+                <div class="vend-fotos-modal-cuerpo">
+                  <div class="vend-fotos-modal-preview">
+                    <img data-fotos-modal-grande src="" alt="" hidden />
+                    <div class="vend-fotos-modal-sin" data-fotos-modal-sin>Sin foto</div>
+                  </div>
+                  <div class="vend-fotos-modal-ranuras" data-fotos-modal-ranuras></div>
+                </div>
+                <p class="form-nota" data-fotos-modal-nota hidden></p>
+                <footer class="vend-fotos-modal-pie">
+                  <button type="button" class="btn btn-fantasma" data-fotos-modal-cerrar>Cancelar</button>
+                  <button type="button" class="btn btn-solido" data-fotos-modal-guardar>Guardar fotos</button>
+                </footer>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="vendedores" hidden data-admin-ops="vendedores">
+            <h2>Vendedores</h2>
+            <p class="pantalla-texto">Autoriza la cuenta para la web, oculta por impago o extiende la membresía (<strong>+30d</strong> / <strong>+1a</strong>). Sin autorización, la tienda no sale en la búsqueda. Los suspendidos por impago van arriba.</p>
+            <form class="admin-filtros" data-ops-filtros>
+              <label class="admin-filtro-buscar">Buscar<input type="search" name="buscar" placeholder="RIF, nombre, comercial, teléfono o correo" autocomplete="off" spellcheck="false" /></label>
+              <label>Filtrar listado
+                <select name="filtro">
+                  <option value="todos">Todos los vendedores</option>
+                  <option value="nuevos_5d">Nuevos últimos 5 días</option>
+                  <option value="suspendidos">Solo suspendidos por impago</option>
+                </select>
+              </label>
+              <button class="btn btn-solido" type="submit">Buscar</button>
+            </form>
+            <div class="fila-acciones admin-bulk">
+              <button type="button" class="btn btn-solido" data-op="aprobar-pendientes" hidden>Autorizar pendientes residuales (0)</button>
+            </div>
+            <p class="form-nota" data-ops-nota hidden></p>
+            <div class="tabla-wrap">
+              <table class="tabla tabla-admin">
+                <thead><tr><th>Nombre</th><th>Vertical</th><th>RIF</th><th>Teléfono</th><th>Correo</th><th>Zona</th><th>GPS</th><th>Autorización web</th><th>Pago</th><th>Visibilidad</th><th>Membresía hasta</th><th>Registro</th><th>Acciones</th></tr></thead>
+                <tbody data-ops-tbody><tr><td colspan="13">Abre la pestaña con sesión de administrador para cargar.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-mas"><button type="button" class="btn btn-fantasma" data-op="mas" hidden>Cargar más</button><strong class="visor-mostrador-pagina-conteo" data-ops-conteo></strong></div>
+          </div>
+
+          <div data-panel="inventario" hidden data-admin-ops="inventario">
+            <h2>Inventario por vendedor</h2>
+            <p class="pantalla-texto">Ordenado por fecha de registro (más reciente arriba). Incluye a quienes nunca subieron productos (ítems = 0).</p>
+            <form class="admin-filtros" data-ops-filtros>
+              <label class="admin-filtro-buscar">Buscar<input type="search" name="buscar" placeholder="Nombre, teléfono, estado, ciudad o RIF" autocomplete="off" spellcheck="false" /></label>
+              <label>Filtrar listado
+                <select name="filtro">
+                  <option value="todos">Todos (por fecha de registro)</option>
+                  <option value="sin_items">Sin inventario (0 ítems)</option>
+                  <option value="con_items">Con al menos 1 ítem</option>
+                </select>
+              </label>
+              <button class="btn btn-solido" type="submit">Buscar</button>
+            </form>
+            <p class="form-nota" data-ops-nota hidden></p>
+            <div class="tabla-wrap">
+              <table class="tabla tabla-admin">
+                <thead><tr><th>Nombre</th><th>Teléfono</th><th>Ubicación</th><th>Ítems</th><th>Registrado</th><th></th></tr></thead>
+                <tbody data-ops-tbody><tr><td colspan="6">Abre la pestaña con sesión de administrador para cargar.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-mas"><button type="button" class="btn btn-fantasma" data-op="mas" hidden>Cargar más</button><strong class="visor-mostrador-pagina-conteo" data-ops-conteo></strong></div>
+          </div>
+
+          <div data-panel="descarga" hidden data-admin-descarga>
+            <h2>Descarga de publicaciones activas</h2>
+            <p class="pantalla-texto">Elige la vertical y el vendedor. El Excel tiene la misma estructura de la carga masiva (codigo, nombre, categoria, comentarios, precio, moneda y cantidad), sin la columna de fotos. No incluye pausados, rechazados ni los que están en cantidad 0.</p>
+            <div class="form-registro apify-form">
+              <label>Vertical del catálogo
+                <select data-descarga-vertical>
+                  <option value="auto">Automóvil</option>
+                  <option value="moto">Motocicleta</option>
+                </select>
+              </label>
+              <div class="campo-ancho">
+                <span>Vendedor activo</span>
+                <div class="apify-buscador" data-descarga-buscador data-sin-resultados="Ningún vendedor activo con esa palabra">
+                  <input type="search" placeholder="Una palabra del nombre o el RIF" autocomplete="off" spellcheck="false" />
+                  <ul class="apify-buscador-lista" role="listbox" hidden></ul>
+                </div>
+              </div>
+              <p class="campo-ancho pantalla-texto" data-descarga-sin-vendedores hidden>No hay vendedores activos (aprobados y sin bloqueo) en esta vertical.</p>
+              <div class="fila-acciones campo-ancho">
+                <button type="button" class="btn btn-solido" data-descarga-btn disabled>Descargar Excel</button>
+              </div>
+            </div>
+            <p class="form-nota" data-descarga-mensaje hidden></p>
+          </div>
+
+          <div data-panel="apify" hidden data-apify>
+            <h2>Apify</h2>
+            <p class="pantalla-texto">Sube el Excel tal como lo descarga Apify. La app arma código, nombre, descripción, precio, cantidad, fotos y categoría. La vitrina de visita muestra ese catálogo en el visor, con el nombre del negocio, sin registrar su tienda y sin publicarlo en la web.</p>
+            <p class="form-nota" data-apify-aviso hidden></p>
+
+            <div class="form-registro apify-form">
+              <label>Vertical del catálogo
+                <select data-apify-vertical>
+                  <option value="auto">Automóvil</option>
+                  <option value="moto">Motocicleta</option>
+                </select>
+              </label>
+              <label>Destino
+                <select data-apify-destino>
+                  <option value="vitrina">Vitrina de visita</option>
+                  <option value="vendedor">Vendedor ya registrado</option>
+                </select>
+              </label>
+              <label class="campo-ancho" data-apify-campo-nombre>Nombre que verá
+                <input type="text" maxlength="80" placeholder="Ej: Mecanipartes" autocomplete="off" data-apify-nombre />
+              </label>
+              <div class="campo-ancho" data-apify-campo-vendedor hidden>
+                <span>Vendedor</span>
+                <div class="apify-buscador" data-apify-buscador="vendedor" data-sin-resultados="Ningún vendedor con esa palabra">
+                  <input type="text" placeholder="Una palabra del nombre" autocomplete="off" />
+                  <ul class="apify-buscador-lista" role="listbox" hidden></ul>
+                </div>
+              </div>
+              <p class="campo-ancho pantalla-texto" data-apify-sin-vendedores hidden>No hay vendedores activos en esta vertical.</p>
+              <label class="campo-ancho">Excel de Apify (.xls o .xlsx)
+                <input type="file" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-apify-archivo />
+              </label>
+              <div class="fila-acciones campo-ancho">
+                <button type="button" class="btn btn-solido" data-apify-preparar disabled>Preparar archivo</button>
+                <button type="button" class="btn btn-fantasma" data-apify-descargar disabled>Descargar Excel listo</button>
+                <button type="button" class="btn btn-solido" data-apify-subir disabled>Subir a la vitrina</button>
+                <button type="button" class="btn btn-azul" data-apify-abrir-visor hidden>Abrir en el visor</button>
+              </div>
+            </div>
+
+            <div class="control-admin apify-confirmacion" role="alertdialog" data-apify-confirmacion hidden>
+              <p><strong>¿Subir este lote?</strong></p>
+              <p data-apify-confirmacion-texto></p>
+              <div class="fila-acciones">
+                <button type="button" class="btn btn-fantasma" data-apify-cancelar>No, cancelar</button>
+                <button type="button" class="btn btn-solido" data-apify-confirmar>Sí, subir</button>
+              </div>
+            </div>
+
+            <p class="form-nota apify-nota" data-apify-mensaje hidden></p>
+            <p class="form-nota apify-nota ok" data-apify-resumen hidden></p>
+
+            <div class="tabla-wrap" data-apify-preview hidden>
+              <table class="tabla">
+                <thead><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th></tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="apify-mas" data-apify-mas hidden></p>
+            </div>
+
+            <div class="control-admin apify-errores" data-apify-errores hidden><ul></ul></div>
+
+            <section class="apify-bloque">
+              <h3>Pasar la vitrina a una tienda</h3>
+              <p class="pantalla-texto">Mueve los artículos que ya están en la vitrina de esta vertical a una tienda registrada. No se vuelve a subir el Excel.</p>
+              <div class="form-registro apify-form">
+                <div class="campo-ancho">
+                  <span>Tienda ya creada</span>
+                  <div class="apify-buscador" data-apify-buscador="paso" data-sin-resultados="Ninguna tienda con esa palabra">
+                    <input type="text" placeholder="Una palabra del nombre" autocomplete="off" />
+                    <ul class="apify-buscador-lista" role="listbox" hidden></ul>
+                  </div>
+                </div>
+                <div class="fila-acciones campo-ancho">
+                  <button type="button" class="btn btn-solido" data-apify-pedir-paso disabled>Pasar catálogo a esta tienda</button>
+                  <button type="button" class="btn btn-azul" data-apify-abrir-tienda hidden>Abrir esta tienda en el visor</button>
+                </div>
+              </div>
+              <div class="control-admin apify-confirmacion" role="alertdialog" data-apify-paso-confirmacion hidden>
+                <p><strong>¿Pasar este catálogo?</strong></p>
+                <p data-apify-paso-texto></p>
+                <div class="fila-acciones">
+                  <button type="button" class="btn btn-fantasma" data-apify-paso-cancelar>No, cancelar</button>
+                  <button type="button" class="btn btn-solido" data-apify-paso-confirmar>Sí, pasar</button>
+                </div>
+              </div>
+              <p class="form-nota apify-nota" data-apify-paso-mensaje hidden></p>
+            </section>
+
+            <section class="apify-bloque">
+              <h3>Borrar el catálogo provisional</h3>
+              <p class="pantalla-texto">Quita de la vitrina de <span data-apify-texto-vertical>automóvil</span> los artículos, las fotos y el nombre de la visita. Sirve cuando el vendedor no concreta. Una tienda ya creada no se toca.</p>
+              <div class="fila-acciones">
+                <button type="button" class="btn btn-peligro" data-apify-pedir-reset>Borrar catálogo provisional</button>
+              </div>
+              <div class="control-admin apify-confirmacion" role="alertdialog" data-apify-reset-confirmacion hidden>
+                <p><strong>¿Borrar esta visita?</strong></p>
+                <p data-apify-reset-texto></p>
+                <div class="fila-acciones">
+                  <button type="button" class="btn btn-fantasma" data-apify-reset-cancelar>No, cancelar</button>
+                  <button type="button" class="btn btn-peligro" data-apify-reset-confirmar>Sí, limpiar la vitrina</button>
+                </div>
+              </div>
+              <p class="form-nota apify-nota" data-apify-reset-mensaje hidden></p>
+            </section>
+          </div>
+
+          <div data-panel="crear" hidden data-admin-extras="crear">
+            <h2>Crear usuario</h2>
+            <p class="pantalla-texto">Crea una tienda, un taller o una grúa sin correo de confirmación. El acceso es un correo inventado que no recibe mensajes, con la clave que tú asignas. El negocio queda publicado en la página. Abajo puedes corregir los que ya creaste aquí.</p>
+            <section class="extras-lista">
+              <h3>Negocios creados aquí</h3>
+              <div class="admin-filtros">
+                <label class="admin-filtro-buscar">Buscar<input type="search" data-crear-buscar placeholder="Nombre, teléfono, RIF o usuario" autocomplete="off" spellcheck="false" /></label>
+                <button type="button" class="btn btn-fantasma" data-crear-op="recargar">Recargar</button>
+              </div>
+              <div class="tabla-wrap">
+                <table class="tabla tabla-admin">
+                  <thead><tr><th>Nombre</th><th>Tipo</th><th>Teléfono</th><th>Usuario</th><th></th></tr></thead>
+                  <tbody data-crear-tbody><tr><td colspan="5">Inicia sesión como administrador para ver los negocios creados.</td></tr></tbody>
+                </table>
+              </div>
+            </section>
+            <form class="form-registro apify-form" data-crear-form novalidate>
+              <p class="campo-ancho control-admin" data-crear-editando hidden></p>
+              <label>Tipo
+                <select name="tipo">
+                  <option value="vendedor">Tienda de repuestos</option>
+                  <option value="taller">Taller</option>
+                  <option value="grua">Grúa</option>
+                </select>
+              </label>
+              <label data-crear-campo-vertical>Vertical
+                <select name="vertical">
+                  <option value="auto">Automóvil</option>
+                  <option value="moto">Motocicleta</option>
+                </select>
+              </label>
+              <label>Nombre jurídico<input name="nombre" maxlength="120" autocomplete="off" /></label>
+              <label>Nombre comercial<input name="nombre_comercial" maxlength="120" autocomplete="off" /></label>
+              <div class="extras-campo">
+                <span>Teléfono</span>
+                <div class="fila-corta">
+                  <select name="codigo_tel" aria-label="Código del teléfono"></select>
+                  <input name="resto_tel" inputmode="numeric" maxlength="7" placeholder="1234567" aria-label="7 dígitos del teléfono" autocomplete="off" />
+                </div>
+              </div>
+              <div class="extras-campo">
+                <span>RIF</span>
+                <div class="fila-corta">
+                  <select name="tipo_rif" aria-label="Tipo de RIF"></select>
+                  <input name="numero_rif" maxlength="20" aria-label="Número de RIF" autocomplete="off" />
+                </div>
+              </div>
+              <label>Estado<select name="estado"></select></label>
+              <label>Ciudad<select name="ciudad" disabled></select></label>
+              <fieldset class="campo-ancho" data-crear-especialidades hidden>
+                <legend>Especialidades</legend>
+                <div class="chips" data-crear-chips-especialidad></div>
+              </fieldset>
+              <fieldset class="campo-ancho" data-crear-tipos-grua hidden>
+                <legend>Tipo de grúa</legend>
+                <div class="chips" data-crear-chips-grua></div>
+                <div class="chips extras-chips-extra">
+                  <label><input type="checkbox" name="servicio_24h" /> Servicio 24 horas</label>
+                  <label><input type="checkbox" name="auxilio_vial" /> Auxilio vial</label>
+                </div>
+              </fieldset>
+              <p class="campo-ancho pantalla-texto">Escribe la latitud y la longitud del negocio (punto dentro de Venezuela; no se acepta 0,0). Puedes copiarlas de Google Maps o usar el GPS de este equipo.</p>
+              <label>Latitud<input name="latitud" inputmode="decimal" placeholder="Latitud (ej: 10.500000)" autocomplete="off" /></label>
+              <label>Longitud<input name="longitud" inputmode="decimal" placeholder="Longitud (ej: -66.900000)" autocomplete="off" /></label>
+              <div class="campo-ancho fila-acciones">
+                <button type="button" class="btn btn-fantasma" data-crear-op="gps">Usar mi ubicación (GPS)</button>
+              </div>
+              <label class="campo-ancho">Usuario de acceso
+                <span class="extras-usuario"><input name="usuario" autocomplete="off" spellcheck="false" /><span data-crear-dominio>@acceso.geomotor</span></span>
+              </label>
+              <label><span data-crear-label-clave>Clave</span><input name="password" type="text" autocomplete="new-password" /></label>
+              <label>Repite la clave<input name="password2" type="text" autocomplete="new-password" /></label>
+              <div class="campo-ancho fila-acciones">
+                <button type="button" class="btn btn-fantasma" data-crear-op="nuevo" hidden>Volver a crear uno nuevo</button>
+                <button type="submit" class="btn btn-solido" data-crear-submit>Crear tienda</button>
+              </div>
+            </form>
+            <p class="form-nota apify-nota" data-extras-nota hidden></p>
+          </div>
+
+          <div data-panel="directorio" hidden data-admin-extras="directorio">
+            <h2>Crear talleres y grúas</h2>
+            <p class="pantalla-texto">Directorio por estado. Cada ficha queda visible en la búsqueda, con su zona y su punto en el mapa. No se crea correo ni clave, y no se cobra. El archivo de un estado no pasa de 1000 filas.</p>
+            <div class="segmento extras-segmento" role="group" aria-label="Qué vas a crear">
+              <button type="button" class="activo" data-dir-tipo="taller" aria-pressed="true">Taller</button>
+              <button type="button" data-dir-tipo="grua" aria-pressed="false">Grúa</button>
+            </div>
+            <form class="form-registro apify-form" data-dir-form>
+              <label>Nombre<input name="nombre" maxlength="120" autocomplete="off" required /></label>
+              <label data-dir-campo-vertical>Vertical
+                <select name="vertical">
+                  <option value="auto">Autos</option>
+                  <option value="moto">Motos</option>
+                </select>
+              </label>
+              <label>Estado<select name="estado" required></select></label>
+              <label>Ciudad<select name="ciudad" disabled required></select></label>
+              <label class="campo-ancho">Dirección<input name="direccion" maxlength="240" autocomplete="off" required /></label>
+              <label>Latitud<input name="latitud" inputmode="decimal" placeholder="Ej: 10.4806" autocomplete="off" required /></label>
+              <label>Longitud<input name="longitud" inputmode="decimal" placeholder="Ej: -66.9036" autocomplete="off" required /></label>
+              <div class="campo-ancho fila-acciones">
+                <button type="button" class="btn btn-fantasma" data-dir-op="gps">Usar mi ubicación (GPS)</button>
+              </div>
+              <label>Teléfono<input name="telefono" inputmode="tel" placeholder="04141234567" autocomplete="off" required /></label>
+              <label>Teléfono 2<input name="telefono_2" inputmode="tel" autocomplete="off" /></label>
+              <label>Teléfono 3<input name="telefono_3" inputmode="tel" autocomplete="off" /></label>
+              <label>Teléfono 4<input name="telefono_4" inputmode="tel" autocomplete="off" /></label>
+              <fieldset class="campo-ancho" data-dir-especialidades>
+                <legend>Especialidad</legend>
+                <div class="chips" data-dir-chips-especialidad></div>
+              </fieldset>
+              <fieldset class="campo-ancho" data-dir-tipos hidden>
+                <legend>Tipo de grúa</legend>
+                <div class="chips" data-dir-chips-grua></div>
+                <div class="chips extras-chips-extra">
+                  <label><input type="checkbox" name="servicio_24h" /> Servicio 24 horas</label>
+                  <label><input type="checkbox" name="auxilio_vial" /> Auxilio vial</label>
+                </div>
+              </fieldset>
+              <div class="campo-ancho fila-acciones">
+                <button type="submit" class="btn btn-solido" data-dir-crear>Crear ficha</button>
+              </div>
+            </form>
+            <p class="form-nota apify-nota" data-dir-nota="manual" hidden></p>
+            <section class="apify-bloque">
+              <h3>Archivo del estado</h3>
+              <p class="pantalla-texto" data-dir-columnas></p>
+              <input type="file" accept=".xlsx,.xls,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-dir-archivo hidden />
+              <div class="fila-acciones">
+                <button type="button" class="btn btn-fantasma" data-dir-op="plantilla">Descargar plantilla</button>
+                <button type="button" class="btn btn-azul" data-dir-op="elegir">Elegir Excel</button>
+                <button type="button" class="btn btn-solido" data-dir-op="subir" disabled>Subir lote</button>
+              </div>
+              <p class="pantalla-texto extras-resumen" data-dir-resumen hidden></p>
+              <div class="control-admin apify-errores" data-dir-errores hidden><ul></ul></div>
+              <p class="form-nota apify-nota" data-dir-nota="archivo" hidden></p>
+            </section>
+          </div>
+
+          <div data-panel="talleres" hidden data-admin-ops="talleres">
+            <h2>Talleres</h2>
+            <p class="pantalla-texto">La misma autorización que en vendedores: el taller nuevo no aparece en el mapa hasta que se autoriza. Los suspendidos por impago van arriba.</p>
+            <form class="admin-filtros" data-ops-filtros>
+              <label class="admin-filtro-buscar">Buscar<input type="search" name="buscar" placeholder="RIF, nombre, comercial, teléfono o correo" autocomplete="off" spellcheck="false" /></label>
+              <label>Filtrar listado
+                <select name="filtro">
+                  <option value="todos">Todos los talleres</option>
+                  <option value="nuevos_5d">Nuevos últimos 5 días</option>
+                  <option value="suspendidos">Solo suspendidos por impago</option>
+                </select>
+              </label>
+              <button class="btn btn-solido" type="submit">Buscar</button>
+            </form>
+            <div class="fila-acciones admin-bulk">
+              <button type="button" class="btn btn-solido" data-op="aprobar-pendientes" hidden>Autorizar pendientes residuales (0)</button>
+            </div>
+            <p class="form-nota" data-ops-nota hidden></p>
+            <div class="tabla-wrap">
+              <table class="tabla tabla-admin">
+                <thead><tr><th>Nombre</th><th>Especialidad</th><th>RIF</th><th>Teléfono</th><th>Correo</th><th>Zona</th><th>GPS</th><th>Autorización web</th><th>Pago</th><th>Visibilidad</th><th>Membresía hasta</th><th>Registro</th><th>Acciones</th></tr></thead>
+                <tbody data-ops-tbody><tr><td colspan="13">Abre la pestaña con sesión de administrador para cargar.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-mas"><button type="button" class="btn btn-fantasma" data-op="mas" hidden>Cargar más</button><strong class="visor-mostrador-pagina-conteo" data-ops-conteo></strong></div>
+          </div>
+
+          <div data-panel="gruas" hidden data-admin-ops="gruas">
+            <h2>Grúas</h2>
+            <p class="pantalla-texto">La grúa nueva espera autorización antes de salir en la búsqueda de auxilio. Las suspendidas por impago van arriba.</p>
+            <form class="admin-filtros" data-ops-filtros>
+              <label class="admin-filtro-buscar">Buscar<input type="search" name="buscar" placeholder="RIF, nombre, comercial, teléfono o correo" autocomplete="off" spellcheck="false" /></label>
+              <label>Filtrar listado
+                <select name="filtro">
+                  <option value="todos">Todas las grúas</option>
+                  <option value="nuevos_5d">Nuevas últimos 5 días</option>
+                  <option value="suspendidos">Solo suspendidas por impago</option>
+                </select>
+              </label>
+              <button class="btn btn-solido" type="submit">Buscar</button>
+            </form>
+            <div class="fila-acciones admin-bulk">
+              <button type="button" class="btn btn-solido" data-op="aprobar-pendientes" hidden>Autorizar pendientes residuales (0)</button>
+            </div>
+            <p class="form-nota" data-ops-nota hidden></p>
+            <div class="tabla-wrap">
+              <table class="tabla tabla-admin">
+                <thead><tr><th>Nombre</th><th>Tipos · servicio</th><th>RIF</th><th>Teléfono</th><th>Correo</th><th>Zona</th><th>GPS</th><th>Autorización web</th><th>Pago</th><th>Visibilidad</th><th>Membresía hasta</th><th>Registro</th><th>Acciones</th></tr></thead>
+                <tbody data-ops-tbody><tr><td colspan="13">Abre la pestaña con sesión de administrador para cargar.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-mas"><button type="button" class="btn btn-fantasma" data-op="mas" hidden>Cargar más</button><strong class="visor-mostrador-pagina-conteo" data-ops-conteo></strong></div>
+          </div>
+
+          <div data-panel="compradores" hidden data-admin-ops="compradores">
+            <h2>Compradores</h2>
+            <p class="pantalla-texto">Perfiles de compradores. La suspensión por pago queda en <code>app_metadata.suspendido_membresia</code>.</p>
+            <form class="admin-filtros" data-ops-filtros>
+              <label class="admin-filtro-buscar">Buscar<input type="search" name="buscar" placeholder="Correo, nombre, teléfono o parte del ID" autocomplete="off" spellcheck="false" /></label>
+              <button class="btn btn-solido" type="submit">Buscar</button>
+            </form>
+            <p class="form-nota" data-ops-nota hidden></p>
+            <div class="tabla-wrap">
+              <table class="tabla tabla-admin">
+                <thead><tr><th>Correo</th><th>Nombre</th><th>Teléfono</th><th>Estado</th><th>Ciudad</th><th>Membresía</th><th>Creado</th><th>Acciones</th></tr></thead>
+                <tbody data-ops-tbody><tr><td colspan="8">Abre la pestaña con sesión de administrador para cargar.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="admin-mas"><button type="button" class="btn btn-fantasma" data-op="mas" hidden>Cargar más</button><strong class="visor-mostrador-pagina-conteo" data-ops-conteo></strong></div>
+          </div>
+        </div>
+        <nav class="panel-nav-movil panel-nav-movil-admin" aria-label="Navegación del panel admin">
+          <button type="button" data-tab="resumen" class="panel-nav-movil-item activo">Inicio</button>
+          <button type="button" data-tab="mostrador" class="panel-nav-movil-item panel-nav-movil-mostrador">Visor</button>
+          <button type="button" data-tab="usuarios" class="panel-nav-movil-item">Usuarios</button>
+          <button type="button" data-tab="productos" class="panel-nav-movil-item">Productos</button>
+          <button type="button" data-tab="fotos" class="panel-nav-movil-item">Fotos</button>
+          <button type="button" data-tab="vendedores" class="panel-nav-movil-item">Vend.</button>
+          <button type="button" data-tab="inventario" class="panel-nav-movil-item">Invent.</button>
+          <button type="button" data-tab="talleres" class="panel-nav-movil-item">Talleres</button>
+          <button type="button" data-tab="gruas" class="panel-nav-movil-item">Grúas</button>
+          <button type="button" data-tab="compradores" class="panel-nav-movil-item">Comp.</button>
+        </nav>
+      </section>
+    </div>
+
+    <div data-vista="legal-divulgacion" hidden>
+      <section class="acceso">
+        <article class="legal-pagina" data-legal-pagina="divulgacion"></article>
+      </section>
+    </div>
+    <div data-vista="legal-baja" hidden>
+      <section class="acceso">
+        <article class="legal-pagina" data-legal-pagina="baja"></article>
+      </section>
+    </div>
+  </main>
+
+  <div class="cortina" data-capa-pub hidden>
+    <div class="hoja-vendedor hoja-pub" role="dialog" aria-modal="true" aria-labelledby="titulo-pub">
+      <header class="hoja-cabeza">
+        <h2 id="titulo-pub">Detalle de la publicación</h2>
+        <button type="button" class="hoja-cerrar" data-cerrar-pub aria-label="Cerrar">×</button>
+      </header>
+      <div class="hoja-cuerpo" data-pub-cuerpo></div>
+    </div>
+  </div>
+
+  <div class="cortina" data-cortina hidden>
+    <div class="hoja-vendedor" role="dialog" aria-modal="true" aria-labelledby="titulo-vendedor">
+      <header class="hoja-cabeza">
+        <h2 id="titulo-vendedor" data-hoja-titulo>Datos del vendedor</h2>
+        <button type="button" class="hoja-cerrar" data-cerrar-hoja aria-label="Cerrar">×</button>
+      </header>
+      <div class="hoja-cuerpo">
+        <dl class="perfil-demo">
+          <div><dt data-hoja-label-nombre>Nombre comercial</dt><dd data-hoja-nombre>—</dd></div>
+          <div><dt data-hoja-label-extra>RIF</dt><dd data-hoja-extra>—</dd></div>
+          <div><dt>Dirección</dt><dd data-hoja-dir>—</dd></div>
+          <div data-hoja-fila-pago><dt>Formas de pago</dt><dd><span class="chip">Efectivo Bs</span><span class="chip">Efectivo USD</span><span class="chip">Pago móvil</span></dd></div>
+        </dl>
+        <div class="hoja-producto">
+          <p class="etiqueta" data-hoja-etiqueta-producto>Producto seleccionado</p>
+          <p class="etiqueta etiqueta-suave" data-hoja-label-nombre-producto>Nombre del producto</p>
+          <strong data-hoja-producto>—</strong>
+          <p class="etiqueta etiqueta-suave" data-hoja-label-descripcion>Descripción</p>
+          <p data-hoja-detalle>—</p>
+        </div>
+        <p class="etiqueta" data-hoja-ubicacion>Ubicación</p>
+        <div class="mapa-real">
+          <iframe title="Mapa del negocio" data-mapa-frame></iframe>
+          <span class="pin pin-vendedor" data-mapa-pin style="left:52%;top:46%">●</span>
+        </div>
+        <div class="hoja-wa-lista" data-hoja-wa-lista></div>
+        <p class="aviso-maps" data-hoja-aviso-maps>Usa la navegación con Google solo si ya confirmaste la existencia del producto con el vendedor y si estás seguro de ir a su tienda. Si no estás seguro, vuelve a la búsqueda.</p>
+        <a class="btn btn-solido btn-ancho" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.4961,-66.8536" target="_blank" rel="noopener noreferrer">Navegar con Google Maps desde aquí</a>
+        <button type="button" class="btn-texto" data-cerrar-hoja>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cortina" data-capa-guia hidden>
+    <div class="hoja-guia" role="dialog" aria-modal="true" aria-labelledby="titulo-guia">
+      <div class="hoja-cabeza">
+        <h2 id="titulo-guia">Búsqueda personalizada inteligente</h2>
+        <button type="button" class="hoja-cerrar" data-cerrar-guia aria-label="Cerrar">×</button>
+      </div>
+      <div class="hoja-cuerpo">
+        <p data-guia-intro>Indica tu vehículo y el repuesto. Mostramos primero a los vendedores más cercanos.</p>
+        <div class="guia-rejilla">
+          <label>Marca
+            <select data-guia-marca><option value="">Selecciona</option></select>
+          </label>
+          <label>Modelo
+            <select data-guia-modelo disabled><option value="">Selecciona</option></select>
+          </label>
+          <label>Año (opcional)
+            <select data-guia-anio><option value="">Cualquiera</option></select>
+          </label>
+        </div>
+        <form class="guia-busca" data-guia-form>
+          <label>Repuesto que buscas
+            <input type="search" data-guia-texto placeholder="Ej. pastillas, bomba de agua, kit de tiempo" autocomplete="off" />
+          </label>
+          <button class="btn btn-solido" type="submit">Buscar</button>
+        </form>
+        <p class="zona-aviso" data-guia-aviso hidden></p>
+        <div data-guia-cerca></div>
+        <div data-guia-ficha hidden></div>
+        <div data-guia-top></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cortina" data-capa-busca hidden>
+    <div
+      class="hoja-zona hoja-busca"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Búsqueda de repuestos"
+      data-busca-panel
+    >
+      <div class="hoja-cabeza">
+        <h2>Resultados de búsqueda</h2>
+        <button type="button" class="btn-texto" data-cerrar-busca>← Volver</button>
+      </div>
+      <div class="hoja-cuerpo busqueda-repuestos busqueda-repuestos--pagina">
+        <div data-busca-full-intro>
+          <p class="busqueda-repuestos-subtitulo busqueda-repuestos-subtitulo--pagina">
+            Escribe el repuesto y, si quieres, la marca, modelo o año en el mismo texto. Ejemplo:
+            <strong>amortiguador Cherokee 2005</strong>.
+          </p>
+        </div>
+        <div class="busqueda-repuestos-texto-bloque busqueda-repuestos-texto-bloque--pagina">
+          <label class="busqueda-repuestos-texto-label" for="busqueda-repuesto-texto-full">¿Qué repuesto necesitas?</label>
+          <div class="busqueda-repuestos-texto-fila busqueda-repuestos-texto-fila--compact">
+            <div class="busqueda-repuestos-texto-inner busqueda-repuestos-texto-inner--compact" data-busca-wrap="full">
+              <input
+                id="busqueda-repuesto-texto-full"
+                type="text"
+                data-busca-full-input
+                placeholder="Ej: bomba de gasolina, sensor de oxígeno, pastillas de freno..."
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="busqueda-sugerencias-full"
+              />
+              <div class="busqueda-repuestos-sugerencias-bloque" data-busca-sugerencias="full" hidden>
+                <ul id="busqueda-sugerencias-full" class="busqueda-repuestos-sugerencias" role="listbox"></ul>
+                <div class="busqueda-repuestos-sugerencias-mas" data-busca-sugerencias-mas="full" hidden></div>
+              </div>
+            </div>
+            <button type="button" class="busqueda-repuestos-btn busqueda-repuestos-btn--compact" data-busca-full-lanzar>Buscar</button>
+          </div>
+        </div>
+        <p class="busqueda-repuestos-mensaje" data-busca-full-msg hidden></p>
+        <div class="busqueda-repuestos-resultados" data-busca-full-resultados hidden>
+          <h3 class="busqueda-repuestos-resultados-titulo" data-busca-full-titulo-res>Resultados</h3>
+          <div class="lista-productos" data-busca-full-lista></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cortina" data-capa-zona hidden>
+    <div class="hoja-zona" role="dialog" aria-modal="true" aria-labelledby="titulo-zona">
+      <div class="hoja-cabeza">
+        <h2 id="titulo-zona" data-zona-titulo>Vendedores</h2>
+        <button type="button" class="btn-texto" data-cerrar-zona>Volver</button>
+      </div>
+      <div class="hoja-cuerpo">
+        <form class="guia-busca" data-zona-nombre-form>
+          <label>Buscar vendedor por nombre
+            <input type="search" data-zona-nombre placeholder="Ej. mecanipartes, lubricantes del este…" autocomplete="off" />
+          </label>
+          <button class="btn btn-solido" type="submit">Buscar</button>
+        </form>
+        <p data-zona-nombre-nota></p>
+        <button type="button" class="btn btn-fantasma btn-azul" data-zona-gps>Ordenar por cercanía</button>
+        <p data-zona-gps-nota hidden>Listado ordenado del más cercano al más lejano según tu ubicación.</p>
+        <div class="zona-lista" data-zona-lista></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cortina" data-capa-tienda hidden>
+    <div class="hoja-zona" role="dialog" aria-modal="true" aria-labelledby="titulo-tienda">
+      <div class="hoja-cabeza">
+        <h2 id="titulo-tienda" data-tienda-titulo>Productos del vendedor</h2>
+        <button type="button" class="btn-texto" data-cerrar-tienda>Volver a vendedores</button>
+      </div>
+      <div class="hoja-cuerpo">
+        <p class="pantalla-texto" data-tienda-intro>Productos publicados por este vendedor.</p>
+        <form class="guia-busca" data-tienda-busca-form>
+          <label>Busca los productos solo de este vendedor
+            <input type="search" data-tienda-busca placeholder="Ej. pastillas, filtro, bujía" autocomplete="off" />
+          </label>
+          <button class="btn btn-solido" type="submit">Buscar</button>
+        </form>
+        <p data-tienda-busca-nota></p>
+        <div class="lista-productos" data-tienda-lista></div>
+        <button type="button" class="btn-texto" data-cerrar-tienda>Volver a vendedores</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cortina" data-capa-esp hidden>
+    <div class="hoja-zona" role="dialog" aria-modal="true" aria-labelledby="titulo-esp">
+      <div class="hoja-cabeza">
+        <h2 id="titulo-esp" data-esp-titulo>Listado</h2>
+        <button type="button" class="btn-texto" data-cerrar-esp>Volver</button>
+      </div>
+      <div class="hoja-cuerpo">
+        <p data-esp-intro>Listado del directorio filtrado por la especialidad o el tipo elegido.</p>
+        <ol class="cerca-lista" data-esp-lista></ol>
+        <button type="button" class="btn btn-fantasma" data-cerrar-esp>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <div class="bloque pie-rejilla">
+      <div>
+        <strong class="pie-marca">GEOMOTOR</strong>
+        <p>Plataforma de localización de repuestos, talleres y grúas en Venezuela.</p>
+      </div>
+      <div>
+        <p><a href="tel:+584241978797">+58 424-1978797</a></p>
+        <p><a href="mailto:geomotorvzla@gmail.com">geomotorvzla@gmail.com</a></p>
+        <p>Caracas, Venezuela</p>
+      </div>
+      <div class="pie-redes">
+        <a href="https://www.instagram.com/geomotorvzla/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/geomotorvzla" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.tiktok.com/@geomotorvzla" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+    <p class="pie-nota">Geomotor — repuestos, talleres y grúas en Venezuela.</p>
+  </footer>
+
+  <!-- Pie fijo móvil: 4 categorías (solo pantalla principal / inicio) -->
+  <nav class="pie-categorias" data-pie-categorias aria-label="Categorías principales">
+    <a href="#carros" data-pie-cat="carros">
+      <span class="pie-cat-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2.35" fill="currentColor"/><circle cx="17" cy="17" r="2.35" fill="currentColor"/><circle cx="7" cy="17" r="0.95" fill="#fff" stroke="none"/><circle cx="17" cy="17" r="0.95" fill="#fff" stroke="none"/><path d="M3 17h1.6"/><path d="M19.4 17H21"/><path d="M9.4 17h5.2"/><path d="M4.6 17V13.2l1.55-4A1.55 1.55 0 0 1 7.6 8.1h1.75c.32 0 .63-.11.88-.32l.95-.82A1.55 1.55 0 0 1 12.25 6.5h2.15c.62 0 1.18.36 1.44.93L18.5 12.8H19.4V17"/><path d="M9.85 8.85h5.05l1.2 3.35H8.75l1.1-3.35z"/></svg></span>
+      <span>Carros</span>
+    </a>
+    <a href="#motos" data-pie-cat="motos">
+      <span class="pie-cat-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="16.8" r="2.55" fill="currentColor"/><circle cx="18.4" cy="16.8" r="2.55" fill="currentColor"/><circle cx="5.6" cy="16.8" r="1" fill="#fff" stroke="none"/><circle cx="18.4" cy="16.8" r="1" fill="#fff" stroke="none"/><path d="M8.2 16.8h3.6"/><path d="M8.3 16.8 11.4 11.2h3.4"/><path d="M11.4 11.2 13.8 16.8"/><path d="M14.8 11.2H18l1.7 3.4h-2.6"/><path d="M18 11.2 19.6 8.4"/><path d="M18.6 8.4h2.3"/><path d="M10.6 13.5h2.4"/><path d="M12.2 9.2V7.6"/></svg></span>
+      <span>Motos</span>
+    </a>
+    <a href="#talleres" data-pie-cat="talleres">
+      <span class="pie-cat-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.9 4.4a3.6 3.6 0 0 0-4.7 4.6L4.2 15.1a1.6 1.6 0 0 0 0 2.3l2.4 2.4a1.6 1.6 0 0 0 2.3 0l6.1-6.1a3.6 3.6 0 0 0 4.6-4.7l-2.6 2.6-2.6-2.6 2.5-2.6z"/></svg></span>
+      <span>Talleres</span>
+    </a>
+    <a href="#gruas" data-pie-cat="gruas">
+      <span class="pie-cat-icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.2" cy="17.2" r="2.25" fill="currentColor"/><circle cx="16.6" cy="17.2" r="2.25" fill="currentColor"/><circle cx="6.2" cy="17.2" r="0.9" fill="#fff" stroke="none"/><circle cx="16.6" cy="17.2" r="0.9" fill="#fff" stroke="none"/><path d="M2.2 17.2h1.8"/><path d="M8.5 17.2h5.8"/><path d="M19 17.2h2.2"/><path d="M2.2 17.2V12.2h3.9l1.4 2.5H11v2.5"/><path d="M3.6 12.2V9.8h2.3l1 2.4"/><path d="M11 14.6h9.2"/><path d="M13.2 14.6V6.8h7"/><path d="M20.2 6.8v3.2"/><path d="M19.2 10h2"/></svg></span>
+      <span>Grúas</span>
+    </a>
+  </nav>
+
+  <script src="env.local.js?v=47"></script>
+  <script src="catalogo.js?v=70"></script>
+  <script src="auth.js?v=110"></script>
+  <script src="busquedaCanon.js?v=95"></script>
+  <script src="panelVendedor.js?v=106"></script>
+  <script src="panelVendedorFotos.js?v=96"></script>
+  <script src="guiaData.js?v=67"></script>
+  <script src="guia.js?v=68"></script>
+  <script src="panelAdmin.js?v=105"></script>
+  <script src="panelAdminOps.js?v=104"></script>
+  <script src="vendor/xlsx.full.min.js?v=0.18.5"></script>
+  <script src="apifyUtils.js?v=49"></script>
+  <script src="panelAdminApify.js?v=103"></script>
+  <script src="panelAdminMostrador.js?v=106"></script>
+  <script src="panelAdminExtras.js?v=105"></script>
+  <script src="app.js?v=126"></script>
+</body>
+</html>

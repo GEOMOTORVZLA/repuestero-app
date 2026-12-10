@@ -444,7 +444,7 @@ export function PerfilTaller() {
   if (cargando) {
     return (
       <div className="perfil-taller">
-        <p className="perfil-taller-mensaje">Preparando tu perfil…</p>
+        <p className="perfil-taller-mensaje perfil-taller-mensaje--muted">Preparando tu perfil…</p>
       </div>
     );
   }
@@ -452,10 +452,13 @@ export function PerfilTaller() {
   if (!datos) {
     return (
       <div className="perfil-taller">
-        <h3 className="perfil-taller-titulo">Perfil de taller</h3>
-        <p className="perfil-taller-mensaje perfil-taller-mensaje--muted">
-          No hay un taller asociado a esta cuenta. Esta sección aparece cuando te registras como taller.
-        </p>
+        <header className="perfil-taller-cabeza">
+          <p className="perfil-taller-kicker">Cuenta</p>
+          <h3 className="perfil-taller-titulo">Perfil de taller</h3>
+          <p className="perfil-taller-mensaje perfil-taller-mensaje--muted">
+            No hay un taller asociado a esta cuenta. Esta sección aparece cuando te registras como taller.
+          </p>
+        </header>
       </div>
     );
   }
@@ -471,8 +474,13 @@ export function PerfilTaller() {
 
   return (
     <div className="perfil-taller">
-      <h3 className="perfil-taller-titulo">Perfil de taller</h3>
-      <p className="perfil-taller-subtitulo">Datos de tu registro y lo que verán los clientes cuando tu perfil esté activo.</p>
+      <header className="perfil-taller-cabeza">
+        <p className="perfil-taller-kicker">Cuenta</p>
+        <h3 className="perfil-taller-titulo">Perfil de taller</h3>
+        <p className="perfil-taller-subtitulo">
+          Datos de tu registro y lo que verán los clientes cuando tu perfil esté activo.
+        </p>
+      </header>
 
       <EstadoCuentaNegocioBanner
         etiqueta="Taller"

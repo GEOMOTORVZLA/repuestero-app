@@ -69,15 +69,16 @@ export type Grua = {
 
 type BusquedaGruasProps = {
   vertical?: VerticalVehiculo;
+  tipoInicial?: TipoGruaId | '';
 };
 
 function nombreGrua(g: Grua) {
   return g.nombre_comercial || g.nombre || 'Sin nombre';
 }
 
-export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) {
+export function BusquedaGruas({ vertical = VERTICAL_AUTO, tipoInicial = '' }: BusquedaGruasProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [tipo, setTipo] = useState<TipoGruaId | ''>(vertical === 'moto' ? 'motos' : '');
+  const [tipo, setTipo] = useState<TipoGruaId | ''>(tipoInicial || (vertical === 'moto' ? 'motos' : ''));
   const [solo24h, setSolo24h] = useState(false);
   const [soloAuxilio, setSoloAuxilio] = useState(false);
   const [estado, setEstado] = useState('');
@@ -92,38 +93,32 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
   const [contactar, setContactar] = useState<Grua | null>(null);
   const ciudadesOpciones = estado ? getCiudadesPorEstado(estado) : [];
 
-  useEffect(() => {
-    setTipo(vertical === 'moto' ? 'motos' : '');
-    setSolo24h(false);
-    setSoloAuxilio(false);
-    setBuscado(false);
-    setGruas([]);
-    setLimite(PAGE_SIZE_GRUAS_BUSQUEDA);
-    setUbicacionUsuario(null);
-    setAvisoSeleccionarEstado(false);
-    setErrorDirectorio(false);
-  }, [vertical]);
-
   const construirQuery = (
     filtros?: {
       tipo?: TipoGruaId | '';
       solo24h?: boolean;
       soloAuxilio?: boolean;
+      estado?: string;
+      ciudad?: string;
     },
   ) => {
     const tipoQ = filtros?.tipo ?? tipo;
     const h24 = filtros?.solo24h ?? solo24h;
     const auxilio = filtros?.soloAuxilio ?? soloAuxilio;
+    const estadoQ = filtros?.estado ?? estado;
+    const ciudadQ = filtros?.ciudad ?? ciudad;
     let query = supabase.from('gruas').select(SELECT_GRUA);
 
     if (tipoQ) query = query.contains('tipos', [tipoQ]);
     if (h24) query = query.eq('servicio_24h', true);
     if (auxilio) query = query.eq('auxilio_vial', true);
-    query = query.eq('estado', estado);
-    if (ciudad) {
-      const ciudadesBd = valoresCiudadFiltroBd(estado, ciudad);
-      query =
-        ciudadesBd.length === 1 ? query.eq('ciudad', ciudadesBd[0]) : query.in('ciudad', ciudadesBd);
+    if (estadoQ.trim()) {
+      query = query.eq('estado', estadoQ);
+      if (ciudadQ) {
+        const ciudadesBd = valoresCiudadFiltroBd(estadoQ, ciudadQ);
+        query =
+          ciudadesBd.length === 1 ? query.eq('ciudad', ciudadesBd[0]) : query.in('ciudad', ciudadesBd);
+      }
     }
 
     return query
@@ -136,14 +131,21 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
     tipo?: TipoGruaId | '';
     solo24h?: boolean;
     soloAuxilio?: boolean;
+    estado?: string;
+    ciudad?: string;
+    exigirEstado?: boolean;
   }) => {
+    const tipoQ = filtros?.tipo ?? tipo;
+    const estadoQ = filtros?.estado ?? estado;
+    const exigirEstado = filtros?.exigirEstado ?? !tipoQ;
+
     setBuscado(true);
     setGruas([]);
     setLimite(PAGE_SIZE_GRUAS_BUSQUEDA);
     setUbicacionUsuario(null);
     setErrorDirectorio(false);
 
-    if (!estado.trim()) {
+    if (exigirEstado && !estadoQ.trim()) {
       setAvisoSeleccionarEstado(true);
       setCargando(false);
       return;
@@ -158,7 +160,12 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
     let desde = 0;
     while (desde < MAX_GRUAS) {
       const hasta = Math.min(desde + LOTE_GRUAS, MAX_GRUAS) - 1;
-      const { data, error } = await construirQuery(filtros).range(desde, hasta);
+      const { data, error } = await construirQuery({
+        ...filtros,
+        tipo: tipoQ,
+        estado: estadoQ,
+        ciudad: filtros?.ciudad ?? ciudad,
+      }).range(desde, hasta);
       if (error) {
         errorConsulta = true;
         console.error('Error buscando grúas:', error);
@@ -180,6 +187,28 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
     }
     setCargando(false);
   };
+
+  useEffect(() => {
+    const tipoElegido = tipoInicial || (vertical === 'moto' ? 'motos' : '');
+    setTipo(tipoElegido);
+    setSolo24h(false);
+    setSoloAuxilio(false);
+    setBuscado(false);
+    setGruas([]);
+    setLimite(PAGE_SIZE_GRUAS_BUSQUEDA);
+    setUbicacionUsuario(null);
+    setAvisoSeleccionarEstado(false);
+    setErrorDirectorio(false);
+    if (!tipoInicial) return;
+    void buscar({
+      tipo: tipoInicial,
+      estado: '',
+      ciudad: '',
+      exigirEstado: false,
+    });
+    // Solo reacciona a cambio de tipo elegido en las tarjetas / vertical.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vertical, tipoInicial]);
 
   const cargarMas = () => {
     setLimite((actual) => actual + PAGE_SIZE_GRUAS_BUSQUEDA);
@@ -313,7 +342,7 @@ export function BusquedaGruas({ vertical = VERTICAL_AUTO }: BusquedaGruasProps) 
   );
 
   return (
-    <div className="busqueda-gruas">
+    <div className="busqueda-gruas" id="buscar-gruas">
       <div className="busqueda-talleres-filtros">
         <div className="busqueda-talleres-campo">
           <label htmlFor="grua-estado">Estado</label>

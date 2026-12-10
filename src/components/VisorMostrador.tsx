@@ -385,13 +385,11 @@ export function VisorMostrador({
             Solo activos
           </label>
           <div className="visor-mostrador-meta-acciones">
-            <span className="visor-mostrador-contador" role="status">
-              {cargando
-                ? 'Buscando…'
-                : totalConsulta != null
-                  ? `${productos.length.toLocaleString('es-VE')} de ${totalConsulta.toLocaleString('es-VE')}`
-                  : `${productos.length} resultado${productos.length === 1 ? '' : 's'}${hayMas ? '+' : ''}`}
-            </span>
+            {cargando && (
+              <span className="visor-mostrador-contador" role="status">
+                Buscando…
+              </span>
+            )}
             {!ocultarCompartir && (
             <button
               type="button"

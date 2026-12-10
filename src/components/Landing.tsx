@@ -1,12 +1,14 @@
 import { useState, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
-import { CATEGORIAS_MOTO_MAS_BUSCADAS, imagenPinCategoriaMoto } from '../data/categoriasProductoMoto';
+import { CATEGORIAS_MOTO_MAS_BUSCADAS } from '../data/categoriasProductoMoto';
+import { FOTOS_CARRO, FOTOS_GRUA, FOTOS_MOTO, FOTOS_TALLER, type FotoSeccion } from '../data/fotosSecciones';
+import { ESPECIALIDADES_TALLER } from '../data/registroVenezuela';
+import { nombreTipoGrua, TIPOS_GRUA, type TipoGruaId } from '../data/tiposGrua';
 import { getUserAvatarUrl } from '../utils/userAvatar';
 import type { VerticalVehiculo } from '../utils/verticalVehiculo';
 import { VERTICAL_AUTO } from '../utils/verticalVehiculo';
 import { BusquedaRepuestos } from './BusquedaRepuestos';
-import { IconoCategoria } from './IconosCategorias';
 import {
   PARAM_REPUESTO_COMPARTIDO,
   PARAM_TIENDA_COMPARTIDA,
@@ -38,6 +40,9 @@ const BusquedaTalleres = lazy(() =>
 const BusquedaGruas = lazy(() =>
   import('./BusquedaGruas').then((m) => ({ default: m.BusquedaGruas }))
 );
+const CincoMasCercanos = lazy(() =>
+  import('./CincoMasCercanos').then((m) => ({ default: m.CincoMasCercanos }))
+);
 
 interface LandingProps {
   vertical?: VerticalVehiculo;
@@ -64,26 +69,16 @@ const HERO_IMAGENES_MOTO: HeroSlide[] = [
   { key: 'm3', src: '/header-banner-moto-3.webp?v=1', sm: '/header-banner-moto-3-sm.webp?v=1' },
 ];
 
-const ICONO_CATEGORIA_AUTO: Record<string, string> = {
-  Filtros: '/categoria-filtros.webp?v=1',
-  Frenos: '/categoria-frenos.webp?v=1',
-  Baterías: '/categoria-baterias.webp?v=1',
-  'Cauchos y rines': '/categoria-cauchos.webp?v=1',
-  'Amortiguadores y suspensiones': '/categoria-amortiguadores.webp?v=1',
-  'Correas y bandas': '/categoria-correas-bandas.webp?v=1',
-  'Bujías y encendido': '/categoria-bujias-encendido.webp?v=1',
-  'Aceites y lubricantes': '/categoria-aceites-lubricantes.webp?v=1',
-  'Luces y faros': '/categoria-luces-faros.webp?v=1',
-  Embrague: '/categoria-embrague.webp?v=1',
-  'Aire acondicionado Automotriz': '/aire acondicionado.webp?v=1',
-  'Tren Delantero': '/tren delantero.webp?v=1',
-  Transmisiones: '/transmisiones.webp?v=1',
-  Autosonido: '/categoria-autosonido.webp?v=1',
-  Accesorios: '/categoria-accesorios.webp?v=1',
-  Carrocería: '/carroceria.webp?v=1',
-  'Motores y componentes': '/motores y componentes.webp?v=1',
-  'Motores a diesel y componentes': '/motores a diesel y componentes.webp?v=1',
-};
+const MAS_BUSCADOS_AUTO = [
+  'Aceites y lubricantes',
+  'Frenos',
+  'Correas y bandas',
+  'Tren Delantero',
+  'Luces y faros',
+  'Motores y componentes',
+] as const;
+
+type ZonaPublica = 'inicio' | 'carros' | 'motos' | 'talleres' | 'gruas';
 
 const CATEGORIAS_REPUESTOS = [
   { nombre: 'Filtros' },
@@ -105,6 +100,39 @@ const CATEGORIAS_REPUESTOS = [
   { nombre: 'Motores y componentes' },
   { nombre: 'Motores a diesel y componentes' },
 ];
+
+function TarjetaFoto({
+  nombre,
+  foto,
+  onClick,
+  chica = false,
+  activa = false,
+}: {
+  nombre: string;
+  foto: FotoSeccion;
+  onClick: () => void;
+  chica?: boolean;
+  activa?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      className={`landing-cat-foto${chica ? ' landing-cat-foto--chica' : ''}${activa ? ' landing-cat-foto--activa' : ''}`}
+      onClick={onClick}
+    >
+      <img
+        src={foto.sm}
+        srcSet={`${foto.sm} 480w, ${foto.lg} 960w`}
+        sizes={chica ? '(max-width: 800px) 46vw, 220px' : '(max-width: 800px) 46vw, 280px'}
+        alt=""
+        style={foto.pos ? { objectPosition: foto.pos } : undefined}
+        loading="lazy"
+        decoding="async"
+      />
+      <span>{nombre}</span>
+    </button>
+  );
+}
 
 export function Landing({
   vertical = VERTICAL_AUTO,
@@ -249,6 +277,48 @@ export function Landing({
     cerrarPaginaBusquedaRepuestos,
   ]);
 
+  const zonaPedida = searchParams.get('zona');
+  const seccion: ZonaPublica = tiendaIdDesdeUrl
+    ? esMoto
+      ? 'motos'
+      : 'carros'
+    : esMoto
+      ? 'motos'
+      : zonaPedida === 'carros' || zonaPedida === 'talleres' || zonaPedida === 'gruas'
+        ? zonaPedida
+        : 'inicio';
+
+  const irAZona = (zona: ZonaPublica) => {
+    setCategoriaSeleccionada(null);
+    setGuiaCapaActiva(false);
+    setVistaBusquedaRepuestos({ activa: false, texto: '' });
+    if (zona === 'motos') {
+      navigate('/motos');
+      return;
+    }
+    if (zona === 'inicio') {
+      navigate('/');
+      return;
+    }
+    navigate({ pathname: '/', search: `?zona=${zona}` });
+  };
+
+  const irAContacto = () => {
+    if (seccion !== 'inicio') {
+      navigate('/');
+      window.setTimeout(() => {
+        document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+      return;
+    }
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const enRepuestos = seccion === 'carros' || seccion === 'motos';
+  const [especialidadTaller, setEspecialidadTaller] = useState('');
+  const [tipoGruaElegido, setTipoGruaElegido] = useState<TipoGruaId | ''>('');
+  const fotosRepuesto = esMoto ? FOTOS_MOTO : FOTOS_CARRO;
+
   return (
     <div className={`landing${esMoto ? ' landing--moto' : ''}${overlayLandingActivo ? ' landing--capa-overlay' : ''}`}>
       <header
@@ -257,22 +327,35 @@ export function Landing({
         inert={overlayLandingActivo ? true : undefined}
       >
         <div className="landing-header-izq">
-          <h1 className="landing-logo">Geomotor</h1>
-          <nav className="landing-vertical-nav" aria-label="Tipo de vehículo">
-            <Link
-              to="/"
-              className={`landing-vertical-nav-link${!esMoto ? ' landing-vertical-nav-link--activo' : ''}`}
-            >
-              Autos
-            </Link>
-            <Link
-              to="/motos"
-              className={`landing-vertical-nav-link${esMoto ? ' landing-vertical-nav-link--activo' : ''}`}
-            >
-              Motos
-            </Link>
-          </nav>
+          <h1 className="landing-logo">
+            <button type="button" className="landing-logo-btn" aria-label="Ir al inicio" onClick={() => irAZona('inicio')}>
+              <img src="/logo-geomotor.png" alt="Geomotor" width="42" height="42" />
+            </button>
+          </h1>
         </div>
+        <nav className="landing-menu" aria-label="Secciones">
+          {(
+            [
+              ['inicio', 'Inicio'],
+              ['carros', 'Carros'],
+              ['motos', 'Motos'],
+              ['talleres', 'Talleres'],
+              ['gruas', 'Grúas'],
+            ] as const
+          ).map(([id, etiqueta]) => (
+            <button
+              key={id}
+              type="button"
+              className={`landing-menu-btn${seccion === id ? ' activo' : ''}`}
+              onClick={() => irAZona(id)}
+            >
+              {etiqueta}
+            </button>
+          ))}
+          <button type="button" className="landing-menu-btn" onClick={irAContacto}>
+            Contacto
+          </button>
+        </nav>
         <div className="landing-header-derecha">
           {sessionUser ? (
             <div className="landing-header-sesion" role="group" aria-label="Cuenta de usuario">
@@ -322,6 +405,7 @@ export function Landing({
         </div>
       </header>
 
+      {seccion === 'inicio' && (
       <section className="landing-hero-banner">
         <div className="landing-hero-slides">
           {heroSlides.map((slide, i) => {
@@ -358,120 +442,190 @@ export function Landing({
           })}
         </div>
         <div className="landing-hero-overlay" />
-      </section>
-
-      {!vistaBusquedaRepuestos.activa && (
-        <BusquedaRepuestos
-          key={`compact-${vertical}-${busquedaRepuestosMountKey}`}
-          vertical={vertical}
-          variant="compact"
-          onIrAResultados={({ texto }) => abrirPaginaBusquedaRepuestos(texto)}
-        />
-      )}
-
-      {!vistaBusquedaRepuestos.activa && (
-        <Suspense fallback={<p className="landing-lazy-fallback landing-lazy-fallback--guia">Cargando guía de repuestos…</p>}>
-          <GuiaRepuestosLanding key={vertical} vertical={vertical} onCapaActiva={setGuiaCapaActiva} />
-        </Suspense>
-      )}
-
-      <Suspense fallback={<p className="landing-lazy-fallback">Cargando vendedores…</p>}>
-        <VendedoresCercaDeMi
-          vertical={vertical}
-          tiendaIdDesdeEnlace={tiendaIdDesdeUrl}
-          onLimpiarEnlaceTienda={limpiarEnlaceTiendaUrl}
-        />
-      </Suspense>
-
-      <section className="landing-categorias">
-        <h2 className="landing-seccion-titulo">
-          {esMoto ? 'CATEGORÍAS MÁS BUSCADAS EN MOTOS' : 'CATEGORIAS MAS BUSCADAS EN AUTOMOVILES'}
-        </h2>
-        <div className="landing-categorias-grid">
-          {(esMoto
-            ? CATEGORIAS_MOTO_MAS_BUSCADAS.map((nombre) => ({ nombre }))
-            : CATEGORIAS_REPUESTOS
-          ).map((cat) => {
-            return (
-            <button
-              key={cat.nombre}
-              type="button"
-              className="landing-categoria-item"
-              onClick={() => setCategoriaSeleccionada(cat.nombre)}
-            >
-              <div className="landing-categoria-circulo">
-                {(() => {
-                  const srcIcono = esMoto
-                    ? imagenPinCategoriaMoto(cat.nombre)
-                    : ICONO_CATEGORIA_AUTO[cat.nombre];
-                  if (!srcIcono) {
-                    return <IconoCategoria nombre={cat.nombre} className="landing-categoria-icono" />;
-                  }
-                  return (
-                    <img
-                      src={encodeURI(srcIcono)}
-                      alt=""
-                      className={
-                        'landing-categoria-icono landing-categoria-icono-img' +
-                        (esMoto ? ' landing-categoria-icono-moto' : '')
-                      }
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  );
-                })()}
-              </div>
-              <span className="landing-categoria-nombre">{cat.nombre}</span>
-            </button>
-            );
-          })}
+        <div className="landing-hero-claim">
+          <h2>El repuesto que buscas, cerca de ti</h2>
+          <button type="button" className="landing-hero-cta" onClick={() => document.getElementById('ventajas')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            Ver cómo funciona
+          </button>
         </div>
       </section>
+      )}
 
-      <section className="landing-emergencia">
-        <h2 className="landing-seccion-titulo">GRÚAS Y EMERGENCIAS VIALES</h2>
-        <div className="landing-emergencia-contenido">
-          <img
-            src={esMoto ? '/sticker-grua-moto-v3.webp' : '/sticker-grua-v3.webp'}
-            alt={esMoto ? 'Grúa de motos' : 'Grúas'}
-            className="landing-emergencia-sticker"
-            width={esMoto ? 705 : 718}
-            height={esMoto ? 499 : 513}
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="landing-emergencia-texto">
-            <p>
-              Si te quedaste varado, busca grúa o auxilio vial en tu estado.
+      {seccion === 'inicio' && (
+        <>
+          <section className="landing-elige" aria-label="Categorías principales">
+            <p>Elige la categoría en la que quieres buscar</p>
+            <div className="landing-servicios">
+              <button type="button" className="landing-servicio" onClick={() => irAZona('carros')}>
+                <strong>Carros</strong>
+                <span>Repuestos de auto, con el vendedor más cercano.</span>
+              </button>
+              <button type="button" className="landing-servicio" onClick={() => irAZona('motos')}>
+                <strong>Motos</strong>
+                <span>Repuestos de moto y contacto directo.</span>
+              </button>
+              <button type="button" className="landing-servicio" onClick={() => irAZona('talleres')}>
+                <strong>Talleres</strong>
+                <span>Servicios automotrices en tu zona.</span>
+              </button>
+              <button type="button" className="landing-servicio" onClick={() => irAZona('gruas')}>
+                <strong>Grúas</strong>
+                <span>Auxilio vial cuando lo necesitas.</span>
+              </button>
+            </div>
+          </section>
+          <section className="landing-mas" aria-label="Lo más buscado">
+            <h2 className="landing-seccion-titulo">Lo más buscado</h2>
+            <div className="landing-mas-grid">
+              {MAS_BUSCADOS_AUTO.map((nombre) => (
+                <button
+                  key={nombre}
+                  type="button"
+                  className="landing-mas-card"
+                  onClick={() => {
+                    navigate({ pathname: '/', search: '?zona=carros' });
+                    setCategoriaSeleccionada(nombre);
+                  }}
+                >
+                  <img
+                    src={FOTOS_CARRO[nombre].sm}
+                    srcSet={`${FOTOS_CARRO[nombre].sm} 480w, ${FOTOS_CARRO[nombre].lg} 960w`}
+                    sizes="(max-width: 800px) 46vw, 280px"
+                    alt=""
+                    style={FOTOS_CARRO[nombre].pos ? { objectPosition: FOTOS_CARRO[nombre].pos } : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{nombre}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      {enRepuestos && (
+        <>
+          <div className="landing-zona">
+            <h2>{seccion === 'motos' ? 'Repuestos de motos' : 'Repuestos de carros'}</h2>
+            <p>Elige la categoría o escribe el repuesto. Los resultados salen del catálogo publicado y se ordenan por cercanía.</p>
+          </div>
+          <section className="landing-categorias">
+            <div className="landing-cat-grid">
+              {(esMoto ? CATEGORIAS_MOTO_MAS_BUSCADAS : CATEGORIAS_REPUESTOS.map((cat) => cat.nombre)).map((nombre) => {
+                const foto = fotosRepuesto[nombre];
+                if (!foto) return null;
+                return (
+                  <TarjetaFoto
+                    key={nombre}
+                    nombre={nombre}
+                    foto={foto}
+                    onClick={() => setCategoriaSeleccionada(nombre)}
+                  />
+                );
+              })}
+            </div>
+          </section>
+          {!vistaBusquedaRepuestos.activa && (
+            <>
+              <BusquedaRepuestos
+                key={`compact-${vertical}-${busquedaRepuestosMountKey}`}
+                vertical={vertical}
+                variant="compact"
+                onIrAResultados={({ texto }) => abrirPaginaBusquedaRepuestos(texto)}
+              />
+              <Suspense fallback={<p className="landing-lazy-fallback landing-lazy-fallback--guia">Cargando guía de repuestos…</p>}>
+                <GuiaRepuestosLanding key={vertical} vertical={vertical} onCapaActiva={setGuiaCapaActiva} />
+              </Suspense>
+            </>
+          )}
+          <Suspense fallback={<p className="landing-lazy-fallback">Cargando vendedores…</p>}>
+            <VendedoresCercaDeMi
+              vertical={vertical}
+              tiendaIdDesdeEnlace={tiendaIdDesdeUrl}
+              onLimpiarEnlaceTienda={limpiarEnlaceTiendaUrl}
+            />
+          </Suspense>
+        </>
+      )}
+
+      {seccion === 'gruas' && (
+        <section className="landing-zona-pagina">
+          <div className="landing-zona">
+            <h2>Grúas en tu zona</h2>
+            <p>Primero los más cercanos por GPS. Luego puedes filtrar por tipo y estado.</p>
+          </div>
+          <Suspense fallback={<p className="landing-lazy-fallback">Buscando grúas cercanas…</p>}>
+            <CincoMasCercanos tipo="grua" vertical={vertical} />
+          </Suspense>
+          <div className="landing-cat-grid landing-cat-grid--chica">
+            {TIPOS_GRUA.map((tipo) => (
+              <TarjetaFoto
+                key={tipo.id}
+                nombre={tipo.nombre}
+                foto={FOTOS_GRUA[tipo.id]}
+                chica
+                activa={tipoGruaElegido === tipo.id}
+                onClick={() => {
+                  setTipoGruaElegido(tipo.id);
+                  document.getElementById('buscar-gruas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              />
+            ))}
+          </div>
+          {tipoGruaElegido && (
+            <p className="landing-zona-nota">
+              Mostrando grúas de tipo {nombreTipoGrua(tipoGruaElegido)}. Puedes acotar por estado si quieres.
             </p>
-            <Suspense fallback={<p className="landing-lazy-fallback">Cargando emergencias…</p>}>
-              <BusquedaGruas key={vertical} vertical={vertical} />
-            </Suspense>
-          </div>
-        </div>
-      </section>
+          )}
+          <Suspense fallback={<p className="landing-lazy-fallback">Cargando emergencias…</p>}>
+            <BusquedaGruas key={`${vertical}-${tipoGruaElegido || 'todas'}`} vertical={vertical} tipoInicial={tipoGruaElegido} />
+          </Suspense>
+        </section>
+      )}
 
-      <section className="landing-taller">
-        <div className="landing-taller-contenido">
-          <img
-            src={esMoto ? '/sticker-taller-moto-v3.webp' : '/sticker-taller-v3.webp'}
-            alt={esMoto ? 'Taller de motos' : 'Taller'}
-            className="landing-taller-sticker"
-            width={esMoto ? 684 : 683}
-            height={525}
-            loading="lazy"
-            decoding="async"
-          />
-          <h2 className="landing-seccion-titulo">ENCUENTRA EL TALLER QUE NECESITAS AQUI</h2>
-          <div className="landing-taller-texto">
-            <Suspense fallback={<p className="landing-lazy-fallback">Cargando talleres…</p>}>
-              <BusquedaTalleres vertical={vertical} />
-            </Suspense>
+      {seccion === 'talleres' && (
+        <section className="landing-zona-pagina">
+          <div className="landing-zona">
+            <h2>Talleres en tu zona</h2>
+            <p>Primero los más cercanos por GPS. Luego puedes filtrar por especialidad y estado.</p>
           </div>
-        </div>
-      </section>
+          <Suspense fallback={<p className="landing-lazy-fallback">Buscando talleres cercanos…</p>}>
+            <CincoMasCercanos tipo="taller" vertical={vertical} />
+          </Suspense>
+          <div className="landing-cat-grid landing-cat-grid--chica">
+            {ESPECIALIDADES_TALLER.map((nombre) => (
+              <TarjetaFoto
+                key={nombre}
+                nombre={nombre}
+                foto={FOTOS_TALLER[nombre]}
+                chica
+                activa={especialidadTaller === nombre}
+                onClick={() => {
+                  setEspecialidadTaller(nombre);
+                  document.getElementById('buscar-talleres')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              />
+            ))}
+          </div>
+          {especialidadTaller && (
+            <p className="landing-zona-nota">
+              Mostrando talleres de {especialidadTaller}. Puedes acotar por estado si quieres.
+            </p>
+          )}
+          <Suspense fallback={<p className="landing-lazy-fallback">Cargando talleres…</p>}>
+            <BusquedaTalleres
+              key={`${vertical}-${especialidadTaller || 'todas'}`}
+              vertical={vertical}
+              especialidadInicial={especialidadTaller}
+            />
+          </Suspense>
+        </section>
+      )}
 
-      <section className="landing-beneficios">
+      {seccion === 'inicio' && (
+      <>
+      <section className="landing-beneficios" id="ventajas">
         <h2 className="landing-seccion-titulo">¿Por qué Geomotor?</h2>
         <div className="landing-grid">
           <div className="landing-card">
@@ -519,7 +673,7 @@ export function Landing({
         </div>
       </section>
 
-      <section className="landing-empresa">
+      <section className="landing-empresa" id="contacto">
         <h2 className="landing-seccion-titulo">Sobre Geomotor</h2>
         <div className="landing-empresa-contenido">
           <div className="landing-empresa-col landing-empresa-info">
@@ -567,6 +721,8 @@ export function Landing({
           </div>
         </div>
       </section>
+      </>
+      )}
 
       {categoriaSeleccionada && (
         <div

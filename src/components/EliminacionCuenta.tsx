@@ -23,6 +23,7 @@ export function EliminacionCuenta() {
 
       <article className="politica-divulgacion-doc">
         <div className="politica-divulgacion-hoja">
+          <p className="politica-divulgacion-kicker">Legal</p>
           <h1 className="politica-divulgacion-titulo">Eliminación de cuenta y datos asociados</h1>
           <p className="politica-divulgacion-subtitulo">
             En Geomotor (sitio web y aplicaciones iOS y Android) puedes solicitar que eliminemos tu cuenta y los datos

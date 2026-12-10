@@ -22,7 +22,7 @@
 
 .registro-tienda input:focus {
   outline: none;
-  border-color: #646cff;
+  border-color: #163a66;
 }
 
 .registro-tienda .registro-tienda-ubicacion {
@@ -93,7 +93,7 @@
   font-size: 0.95rem;
   border: none;
   border-radius: 6px;
-  background: #646cff;
+  background: #163a66;
   color: white;
   cursor: pointer;
 }

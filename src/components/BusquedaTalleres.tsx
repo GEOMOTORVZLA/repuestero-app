@@ -72,11 +72,16 @@ export interface Taller {
 interface BusquedaTalleresProps {
   onBuscar?: () => void;
   vertical?: VerticalVehiculo;
+  especialidadInicial?: string;
 }
 
-export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: BusquedaTalleresProps) {
+export function BusquedaTalleres({
+  onBuscar,
+  vertical = VERTICAL_AUTO,
+  especialidadInicial = '',
+}: BusquedaTalleresProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [especialidad, setEspecialidad] = useState('');
+  const [especialidad, setEspecialidad] = useState(especialidadInicial);
   const [estado, setEstado] = useState('');
   const [ciudad, setCiudad] = useState('');
   const [talleres, setTalleres] = useState<Taller[]>([]);
@@ -90,24 +95,24 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
     vertical === 'moto' ? ESPECIALIDADES_TALLER_MOTO : ESPECIALIDADES_TALLER;
   const ciudadesOpciones = estado ? getCiudadesPorEstado(estado) : [];
 
-  useEffect(() => {
-    setEspecialidad('');
-    setBuscado(false);
-    setTalleres([]);
-    setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
-    setUbicacionUsuario(null);
-    setAvisoSeleccionarEstado(false);
-  }, [vertical]);
-
-  const construirQueryTalleres = () => {
+  const construirQueryTalleres = (filtros?: {
+    especialidad?: string;
+    estado?: string;
+    ciudad?: string;
+  }) => {
+    const espQ = filtros?.especialidad ?? especialidad;
+    const estadoQ = filtros?.estado ?? estado;
+    const ciudadQ = filtros?.ciudad ?? ciudad;
     let query = supabase.from('talleres').select(SELECT_TALLER).eq('vertical', vertical);
 
-    if (especialidad) {
-      query = query.contains('especialidad', [especialidad]);
+    if (espQ) {
+      query = query.contains('especialidad', [espQ]);
     }
-    query = query.eq('estado', estado);
-    if (ciudad) {
-      const ciudadesBd = valoresCiudadFiltroBd(estado, ciudad);
+    if (estadoQ.trim()) {
+      query = query.eq('estado', estadoQ);
+    }
+    if (ciudadQ && estadoQ.trim()) {
+      const ciudadesBd = valoresCiudadFiltroBd(estadoQ, ciudadQ);
       query = ciudadesBd.length === 1 ? query.eq('ciudad', ciudadesBd[0]) : query.in('ciudad', ciudadesBd);
     }
 
@@ -117,14 +122,24 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
       .order('id', { ascending: true });
   };
 
-  const buscar = async () => {
+  const buscar = async (filtros?: {
+    especialidad?: string;
+    estado?: string;
+    ciudad?: string;
+    exigirEstado?: boolean;
+  }) => {
+    const espQ = filtros?.especialidad ?? especialidad;
+    const estadoQ = filtros?.estado ?? estado;
+    const ciudadQ = filtros?.ciudad ?? ciudad;
+    const exigirEstado = filtros?.exigirEstado ?? !espQ.trim();
+
     onBuscar?.();
     setBuscado(true);
     setTalleres([]);
     setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
     setUbicacionUsuario(null);
 
-    if (!estado.trim()) {
+    if (exigirEstado && !estadoQ.trim()) {
       setAvisoSeleccionarEstado(true);
       setCargando(false);
       return;
@@ -139,7 +154,11 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
     let desde = 0;
     while (desde < MAX_TALLERES) {
       const hasta = Math.min(desde + LOTE_TALLERES, MAX_TALLERES) - 1;
-      const { data, error } = await construirQueryTalleres().range(desde, hasta);
+      const { data, error } = await construirQueryTalleres({
+        especialidad: espQ,
+        estado: estadoQ,
+        ciudad: ciudadQ,
+      }).range(desde, hasta);
       if (error) {
         errorConsulta = true;
         console.error('Error buscando talleres:', error);
@@ -160,6 +179,24 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
     }
     setCargando(false);
   };
+
+  useEffect(() => {
+    setEspecialidad(especialidadInicial);
+    setBuscado(false);
+    setTalleres([]);
+    setLimite(PAGE_SIZE_TALLERES_BUSQUEDA);
+    setUbicacionUsuario(null);
+    setAvisoSeleccionarEstado(false);
+    if (!especialidadInicial.trim()) return;
+    void buscar({
+      especialidad: especialidadInicial,
+      estado: '',
+      ciudad: '',
+      exigirEstado: false,
+    });
+    // Solo reacciona a cambio de especialidad elegida en las tarjetas / vertical.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vertical, especialidadInicial]);
 
   const cargarMasTalleres = () => {
     setLimite((actual) => actual + PAGE_SIZE_TALLERES_BUSQUEDA);
@@ -260,7 +297,7 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
   const hayMasTalleres = limite < talleres.length;
 
   return (
-    <div className="busqueda-talleres">
+    <div className="busqueda-talleres" id="buscar-talleres">
       <div className="busqueda-talleres-filtros">
         <div className="busqueda-talleres-campo">
           <label htmlFor="taller-especialidad">Especialidad</label>
@@ -327,7 +364,7 @@ export function BusquedaTalleres({ onBuscar, vertical = VERTICAL_AUTO }: Busqued
         <button
           type="button"
           className="busqueda-talleres-btn"
-          onClick={buscar}
+          onClick={() => void buscar()}
           disabled={cargando}
         >
           {cargando ? 'Buscando…' : 'Buscar'}

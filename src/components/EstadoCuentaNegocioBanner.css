@@ -1,46 +1,50 @@
 .estado-cuenta-negocio {
   margin: 0 0 1rem;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  border: 2px solid #cbd5e1;
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--linea, #e2e8f0);
   background: #f8fafc;
+  font-family: var(--fuente, 'Outfit', system-ui, sans-serif);
 }
 
 .estado-cuenta-negocio-etiqueta {
-  margin: 0 0 0.35rem;
-  font-size: 0.72rem;
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #64748b;
+  letter-spacing: 0.08em;
+  color: var(--suave, #526277);
 }
 
 .estado-cuenta-negocio-titulo {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-family: var(--display, 'Barlow Condensed', 'Arial Narrow', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  line-height: 1.35;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--azul, #163a66);
 }
 
 .estado-cuenta-negocio-alerta {
   margin: 0.55rem 0 0;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 .estado-cuenta-negocio-resumen {
   margin: 0.45rem 0 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #334155;
-  line-height: 1.4;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--suave, #526277);
+  line-height: 1.45;
 }
 
 .estado-cuenta-negocio--pausada {
-  border-color: #dc2626;
-  background: #fef2f2;
+  border-color: #f5c2c2;
+  background: #fff5f5;
   color: #7f1d1d;
 }
 
@@ -49,27 +53,27 @@
 }
 
 .estado-cuenta-negocio--revision {
-  border-color: #2563eb;
-  background: #eff6ff;
-  color: #1e3a8a;
+  border-color: #c7d7ee;
+  background: #f3f7fc;
+  color: var(--azul, #163a66);
 }
 
 .estado-cuenta-negocio--revision .estado-cuenta-negocio-titulo {
-  color: #1d4ed8;
+  color: var(--azul, #163a66);
 }
 
 .estado-cuenta-negocio--rechazada {
-  border-color: #ea580c;
+  border-color: #f5c9a8;
   background: #fff7ed;
   color: #7c2d12;
 }
 
 .estado-cuenta-negocio--rechazada .estado-cuenta-negocio-titulo {
-  color: #c2410c;
+  color: var(--ambar-oscuro, #c25612);
 }
 
 .estado-cuenta-negocio--activa {
-  border-color: #16a34a;
+  border-color: #bbf7d0;
   background: #f0fdf4;
   color: #14532d;
 }
@@ -79,5 +83,5 @@
 }
 
 .estado-cuenta-negocio--activa .estado-cuenta-negocio-alerta {
-  color: #b45309;
+  color: var(--ambar-oscuro, #c25612);
 }

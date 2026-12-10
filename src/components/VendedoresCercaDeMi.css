@@ -1,26 +1,39 @@
 .vendedores-cerca {
+  --vc-azul: #163a66;
+  --vc-ambar: #e36b1e;
+  --vc-ambar-oscuro: #c25612;
+  --vc-texto: #122033;
+  --vc-suave: #526277;
+  --vc-linea: #e2e8f0;
+  --vc-fondo: #f7f9fc;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2.5rem 2rem 3rem;
-  background: #f5f6f8;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 2.25rem 1.25rem 2.75rem;
+  background: #fff;
+  border-bottom: 1px solid var(--vc-linea);
+  color: var(--vc-texto);
+  font-family: 'Outfit', system-ui, sans-serif;
 }
 
 .vendedores-cerca-titulo {
   text-align: center;
-  margin: 0 0 0.5rem;
-  font-size: var(--seccion-titulo-size, 1.4rem);
-  font-weight: var(--seccion-titulo-weight, 600);
-  color: var(--seccion-titulo-color, #2d3748);
-  letter-spacing: -0.01em;
+  margin: 0 0 0.45rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--vc-azul);
 }
 
 .vendedores-cerca-subtitulo {
   text-align: center;
-  margin: 0 0 1.75rem;
-  font-size: var(--seccion-subtitulo-size, 0.95rem);
-  color: var(--seccion-subtitulo-color, #4a5568);
+  margin: 0 auto 1.5rem;
+  max-width: 36rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--vc-suave);
 }
 
 /* Filtros: Estado, Ciudad, Buscar centrados */
@@ -35,41 +48,46 @@
 
 .vendedores-cerca-filtros-campos label {
   display: block;
-  font-size: var(--form-label-size, 0.875rem);
-  font-weight: var(--form-label-weight, 500);
-  color: var(--form-label-color, #2d3748);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vc-azul);
   margin-bottom: 0.35rem;
 }
 
 .vendedores-cerca-filtros-campos select {
-  padding: var(--form-input-padding, 0.6rem 0.75rem);
+  padding: 0.65rem 0.85rem;
   font-size: 0.95rem;
-  border: var(--form-border, 1px solid #e2e8f0);
-  border-radius: var(--form-input-radius, 6px);
+  border: 1px solid #d5deea;
+  border-radius: 12px;
   min-width: 160px;
   background: #fff;
-  color: #2d3748;
+  color: var(--vc-texto);
+  font-family: inherit;
 }
 
 .vendedores-cerca-filtros-campos select:focus {
   outline: none;
-  border-color: var(--form-focus-color, #1e3a5f);
+  border-color: var(--vc-azul);
+  box-shadow: 0 0 0 3px rgba(22, 58, 102, 0.12);
 }
 
 .vendedores-cerca-btn-ubicar {
-  padding: 0.6rem 1.25rem;
-  font-size: 1rem;
-  font-weight: 600;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
   border: none;
-  border-radius: var(--form-input-radius, 6px);
-  background: var(--btn-primary-bg, #1e3a5f);
+  border-radius: 999px;
+  background: var(--vc-ambar);
   color: #fff;
   cursor: pointer;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .vendedores-cerca-btn-ubicar:hover:not(:disabled) {
-  background: var(--btn-primary-hover, #2c5282);
+  background: var(--vc-ambar-oscuro);
 }
 
 .vendedores-cerca-btn-ubicar:disabled {
@@ -78,12 +96,14 @@
 }
 
 .vendedores-cerca-instruccion {
-  margin: 1.5rem 0 0;
-  padding: 1rem;
-  font-size: 0.95rem;
-  color: #4a5568;
-  background: #f8f9fb;
-  border-radius: 8px;
+  margin: 1.35rem 0 0;
+  padding: 0.9rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--vc-suave);
+  background: var(--vc-fondo);
+  border: 1px solid #d5deea;
+  border-radius: 12px;
   text-align: center;
 }
 
@@ -104,9 +124,12 @@
 
 .vendedores-cerca-resultados-header h3 {
   margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #2d3748;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--vc-azul);
 }
 
 .vendedores-cerca-resultados .vendedores-cerca-gps {
@@ -126,18 +149,20 @@
 
 .vendedores-cerca-busqueda-nombre {
   margin: 0 0 0.85rem;
-  padding: 0.75rem 0.85rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  background: var(--vc-fondo);
+  border: 1px solid #d5deea;
+  border-radius: 14px;
 }
 
 .vendedores-cerca-busqueda-nombre-label {
   display: block;
   margin: 0 0 0.4rem;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: #1e3a5f;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vc-azul);
 }
 
 .vendedores-cerca-busqueda-nombre-fila {
@@ -149,17 +174,19 @@
 .vendedores-cerca-busqueda-nombre-input {
   flex: 1;
   min-width: 0;
-  padding: 0.55rem 0.7rem;
+  padding: 0.6rem 0.8rem;
   font-size: 0.92rem;
-  border: 1px solid #cbd5e0;
-  border-radius: 6px;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
   background: #fff;
-  color: #2d3748;
+  color: var(--vc-texto);
+  font-family: inherit;
 }
 
 .vendedores-cerca-busqueda-nombre-input:focus {
-  outline: 2px solid rgba(30, 58, 95, 0.25);
-  border-color: #1e3a5f;
+  outline: none;
+  border-color: var(--vc-azul);
+  box-shadow: 0 0 0 3px rgba(22, 58, 102, 0.12);
 }
 
 .vendedores-cerca-busqueda-nombre-hint {
@@ -189,22 +216,23 @@
 
 .vendedores-cerca-btn-gps,
 .vendedores-cerca-btn-quitar-gps {
-  padding: 0.6rem 1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
   border: none;
-  border-radius: var(--form-input-radius, 6px);
+  border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .vendedores-cerca-btn-gps {
-  background: var(--btn-primary-bg, #1e3a5f);
+  background: var(--vc-ambar);
   color: #fff;
 }
 
 .vendedores-cerca-btn-gps:hover:not(:disabled) {
-  background: var(--btn-primary-hover, #2c5282);
+  background: var(--vc-ambar-oscuro);
 }
 
 .vendedores-cerca-btn-gps:disabled {
@@ -213,12 +241,13 @@
 }
 
 .vendedores-cerca-btn-quitar-gps {
-  background: #4a5568;
-  color: #fff;
+  background: #edf2f7;
+  color: var(--vc-azul);
+  border: 1px solid #d5deea;
 }
 
 .vendedores-cerca-btn-quitar-gps:hover {
-  background: #2d3748;
+  background: #e2e8f0;
 }
 
 .vendedores-cerca-gps-error {
@@ -269,20 +298,20 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 0.85rem 1rem;
-  background: #f8f9fb;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--vc-linea);
+  border-radius: 14px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .vendedores-cerca-item:hover {
-  border-color: #cbd5e0;
-  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+  border-color: #c9d5e4;
+  box-shadow: 0 8px 20px rgba(16, 32, 58, 0.06);
 }
 
 .vendedores-cerca-item-nombre {
-  font-weight: 600;
-  color: #1e3a5f;
+  font-weight: 700;
+  color: var(--vc-azul);
   font-size: 0.95rem;
 }
 
@@ -317,24 +346,25 @@
 .vendedores-cerca-btn-ubicacion {
   padding: 0.4rem 0.75rem;
   font-size: 0.85rem;
-  font-weight: 600;
-  border: 1px solid #1e3a5f;
-  border-radius: 6px;
+  font-weight: 700;
+  border: 1px solid #d5deea;
+  border-radius: 999px;
   background: #fff;
-  color: #1e3a5f;
+  color: var(--vc-azul);
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
+  font-family: inherit;
 }
 
 .vendedores-cerca-btn-ubicacion:hover {
-  background: #1e3a5f;
-  color: #fff;
+  background: var(--vc-fondo);
+  color: var(--vc-azul);
 }
 
 .vendedores-cerca-item-distancia {
   font-size: 0.8rem;
-  font-weight: 500;
-  color: #718096;
+  font-weight: 800;
+  color: var(--vc-ambar-oscuro);
 }
 
 .vendedores-cerca-chips {
@@ -352,15 +382,16 @@
   display: flex;
   flex-direction: column;
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border: 1px solid var(--vc-linea);
+  border-radius: 14px;
   overflow: hidden;
+  box-shadow: 0 6px 18px rgba(16, 32, 58, 0.04);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .vendedores-cerca-card:hover {
-  border-color: #cbd5e0;
-  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+  border-color: #c9d5e4;
+  box-shadow: 0 10px 24px rgba(16, 32, 58, 0.08);
 }
 
 .vendedores-cerca-card-cuerpo {
@@ -381,8 +412,8 @@
 .vendedores-cerca-card-nombre {
   margin: 0 0 0.15rem;
   font-size: 1.05rem;
-  font-weight: 600;
-  color: #1e3a5f;
+  font-weight: 700;
+  color: var(--vc-azul);
   line-height: 1.25;
 }
 
@@ -391,12 +422,16 @@
   flex-wrap: wrap;
   gap: 0.35rem 0.5rem;
   font-size: 0.8125rem;
-  color: #718096;
+  color: var(--vc-suave);
 }
 
-.vendedores-cerca-card-distancia,
+.vendedores-cerca-card-distancia {
+  color: var(--vc-ambar-oscuro);
+  font-weight: 800;
+}
+
 .vendedores-cerca-card-subtitulo {
-  color: #4a5568;
+  color: var(--vc-suave);
 }
 
 .vendedores-cerca-card-chips {
@@ -408,13 +443,13 @@
 .vendedores-cerca-card-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.1rem 0.4rem;
+  padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  background: #edf2f7;
-  color: #2d3748;
+  background: #eef3f8;
+  color: var(--vc-azul);
   font-size: 0.7rem;
-  font-weight: 500;
-  border: 1px solid #e2e8f0;
+  font-weight: 600;
+  border: 0;
 }
 
 .vendedores-cerca-card-botones {
@@ -508,19 +543,20 @@
 }
 
 .vendedores-cerca-card-btn {
-  padding: 0.45rem 0.8rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
   border: none;
-  border-radius: 6px;
-  background: #1e3a5f;
+  border-radius: 999px;
+  background: var(--vc-ambar);
   color: #fff;
   cursor: pointer;
   transition: background 0.2s;
+  font-family: inherit;
 }
 
 .vendedores-cerca-card-btn:hover {
-  background: #2c5282;
+  background: var(--vc-ambar-oscuro);
 }
 
 .vendedores-cerca-card-btn:disabled {
@@ -530,36 +566,42 @@
 }
 
 .vendedores-cerca-card-btn:disabled:hover {
-  background: #1e3a5f;
+  background: var(--vc-ambar);
 }
 
 .vendedores-cerca-card-btn-ubicacion {
-  background: #2d3748;
+  background: #fff;
+  color: var(--vc-azul);
+  border: 1px solid #d5deea;
 }
 
 .vendedores-cerca-card-btn-ubicacion:hover {
-  background: #4a5568;
+  background: var(--vc-fondo);
+  color: var(--vc-azul);
 }
 
 .vendedores-cerca-card-btn-productos {
-  background: #2d3748;
+  background: var(--vc-azul);
 }
 
 .vendedores-cerca-card-btn-productos:hover {
-  background: #4a5568;
+  background: #1f5fa8;
 }
 
 .vendedores-cerca-productos {
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
-  padding: 0.75rem;
+  border-top: 1px solid var(--vc-linea);
+  background: var(--vc-fondo);
+  padding: 0.85rem;
 }
 
 .vendedores-cerca-productos-titulo {
   margin: 0 0 0.65rem;
-  font-size: 0.92rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: #1e3a5f;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--vc-azul);
 }
 
 .vendedores-cerca-productos-grid {
@@ -610,8 +652,8 @@
   display: flex;
   flex-direction: column;
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.32);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.28);
   overflow: hidden;
 }
 
@@ -620,16 +662,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
-  background: #f8fafc;
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid var(--vc-linea);
+  background: #fff;
 }
 
 .vendedores-cerca-productos-panel-header h4 {
   margin: 0;
-  font-size: 1rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.35rem;
   font-weight: 700;
-  color: #1e3a5f;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--vc-azul);
 }
 
 .vendedores-cerca-productos-contador {
@@ -670,16 +715,17 @@
   margin-bottom: 1rem;
   padding: 0.85rem 1rem;
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 1px solid var(--vc-linea, #e2e8f0);
+  border-radius: 14px;
 }
 
 .vendedores-cerca-productos-busqueda-titulo {
   margin: 0 0 0.75rem;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #1e3a5f;
+  text-transform: uppercase;
+  color: var(--vc-azul, #163a66);
   text-align: center;
 }
 
@@ -723,7 +769,7 @@
 
 .vendedores-cerca-productos-busqueda-fila .busqueda-repuestos-texto-inner--compact input:focus {
   outline: none;
-  border-color: var(--form-focus-color, #1e3a5f);
+  border-color: var(--form-focus-color, #163a66);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 0 2px rgba(30, 58, 95, 0.22);
 }
 
@@ -743,7 +789,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #1e3a5f;
+  color: #163a66;
   font-size: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -768,39 +814,44 @@
 
 .vendedores-cerca-modal {
   background: #fff;
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  padding: 1.1rem 1.25rem;
   max-width: 480px;
   width: 100%;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
 }
 
 .vendedores-cerca-modal-titulo {
   margin: 0 0 0.25rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #2d3748;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--vc-azul, #163a66);
 }
 
 .vendedores-cerca-modal-nombre {
   margin: 0 0 0.75rem;
-  font-size: 0.9rem;
-  color: #718096;
+  font-size: 0.92rem;
+  color: var(--vc-suave, #526277);
 }
 
 .vendedores-cerca-modal-cerrar {
   margin-top: 1rem;
-  padding: 0.4rem 0.85rem;
+  padding: 0.45rem 0.95rem;
   font-size: 0.85rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
+  font-weight: 700;
+  border: 1px solid #d5deea;
+  border-radius: 999px;
   background: #fff;
-  color: #2d3748;
+  color: var(--vc-azul, #163a66);
   cursor: pointer;
+  font-family: inherit;
 }
 
 .vendedores-cerca-modal-cerrar:hover {
-  background: #f8f9fb;
+  background: var(--vc-fondo, #f7f9fc);
 }
 
 .vendedores-cerca-modal-contactar {
@@ -825,18 +876,18 @@
 .vendedores-cerca-modal-ruta-btn {
   display: inline-block;
   margin: 0.5rem auto 0;
-  padding: 0.5rem 0.9rem;
+  padding: 0.55rem 1rem;
   font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 6px;
-  background: #2d3748;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--vc-ambar, #e36b1e);
   color: #fff;
   text-decoration: none;
   transition: background 0.2s;
 }
 
 .vendedores-cerca-modal-ruta-btn:hover {
-  background: #4a5568;
+  background: var(--vc-ambar-oscuro, #c25612);
 }
 
 @media (max-width: 640px) {

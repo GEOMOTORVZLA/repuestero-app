@@ -202,6 +202,7 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
       <div className="dashboard-main">
         <header className="dashboard-header">
           <div className="dashboard-header-titulos">
+            <p className="dashboard-kicker">Cuenta de negocio</p>
             <h1 className="dashboard-titulo">Panel de vendedor</h1>
             <p className="dashboard-subtitulo">
               Gestiona tus repuestos y tu tienda.
@@ -247,21 +248,17 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
 
           {tab === 'publicar' && (
             <section className="dashboard-seccion">
-              <h2 className="dashboard-seccion-titulo">Publicar</h2>
-              <div
-                className="dashboard-productos-toolbar"
-                role="group"
-                aria-label={`Publicar productos de ${etiquetaVertical}`}
-              >
-                <p className="dashboard-productos-toolbar-hint">
-                  Este panel es solo de <strong>{etiquetaVertical}</strong>. Aquí puedes{' '}
-                  <strong>publicar un producto nuevo</strong> o <strong>importar</strong> varios de una vez.
-                  Para editar o eliminar, usa <strong>Editar productos</strong>.
+              <header className="dashboard-resumen-cabeza">
+                <p className="dashboard-kicker">Catálogo</p>
+                <h2 className="dashboard-seccion-titulo">Publicar</h2>
+                <p className="dashboard-kpi-grid-hint">
+                  Panel de <strong>{etiquetaVertical}</strong>: publica uno o importa varios. Para editar o
+                  eliminar, usa <strong>Editar productos</strong>.
                 </p>
                 <p className="dashboard-productos-toolbar-vertical" role="status">
                   Catálogo activo: <strong>{etiquetaVerticalMayus}</strong>
                 </p>
-              </div>
+              </header>
               <div className="dashboard-card" key={`registro-${vertical}`}>
                 <RegistroRepuestos
                   vertical={vertical}
@@ -295,7 +292,17 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
 
           {tab === 'productos' && (
             <section className="dashboard-seccion">
-              <h2 className="dashboard-seccion-titulo">Editar productos</h2>
+              <header className="dashboard-resumen-cabeza">
+                <p className="dashboard-kicker">Catálogo</p>
+                <h2 className="dashboard-seccion-titulo">Editar productos</h2>
+                <p className="dashboard-kpi-grid-hint">
+                  Panel de <strong>{etiquetaVertical}</strong>: busca, edita, pausa o elimina. Para uno nuevo,
+                  usa <strong>Publicar</strong>.
+                </p>
+                <p className="dashboard-productos-toolbar-vertical" role="status">
+                  Catálogo activo: <strong>{etiquetaVerticalMayus}</strong>
+                </p>
+              </header>
               {pausaAutomaticaActiva && (
                 <div className="mis-productos-alerta-stock mis-productos-alerta-stock--titilar" role="alert">
                   <strong>Control de inventario:</strong> todo producto con más de 60 días sin actualización de
@@ -303,19 +310,6 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
                   reactives.
                 </div>
               )}
-              <div
-                className="dashboard-productos-toolbar"
-                role="group"
-                aria-label={`Editar productos de ${etiquetaVertical}`}
-              >
-                <p className="dashboard-productos-toolbar-hint">
-                  Este panel es solo de <strong>{etiquetaVertical}</strong>. Aquí puedes buscar, editar, pausar
-                  o eliminar tus publicaciones. Para un producto nuevo, usa <strong>Publicar</strong>.
-                </p>
-                <p className="dashboard-productos-toolbar-vertical" role="status">
-                  Catálogo activo: <strong>{etiquetaVerticalMayus}</strong>
-                </p>
-              </div>
               <div className="dashboard-card">
                 <MisProductos refreshTrigger={refreshProductos} vertical={vertical} />
               </div>
@@ -326,11 +320,14 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
 
           {tab === 'fotos' && (
             <section className="dashboard-seccion">
-              <h2 className="dashboard-seccion-titulo">Gestión de fotos</h2>
-              <p className="dashboard-productos-toolbar-hint">
-                Asigna fotos a varios productos de <strong>{etiquetaVertical}</strong>, elige el alcance y aplica
-                hasta 4 fotos.
-              </p>
+              <header className="dashboard-resumen-cabeza">
+                <p className="dashboard-kicker">Catálogo</p>
+                <h2 className="dashboard-seccion-titulo">Gestión de fotos</h2>
+                <p className="dashboard-kpi-grid-hint">
+                  Asigna hasta 4 fotos a varios productos de <strong>{etiquetaVertical}</strong>; elige el
+                  alcance y aplica.
+                </p>
+              </header>
               <div className="dashboard-card">
                 <GestionFotosVendedor vertical={vertical} refreshTrigger={refreshProductos} />
               </div>
@@ -339,9 +336,15 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
 
           {tab === 'mostrador' && (
             <section className="dashboard-seccion">
-              <h2 className="dashboard-seccion-titulo dashboard-seccion-titulo--mostrador-busqueda">
-                BÚSQUEDA EN TUS PRODUCTOS PUBLICADOS
-              </h2>
+              <header className="dashboard-resumen-cabeza">
+                <p className="dashboard-kicker">Mostrador</p>
+                <h2 className="dashboard-seccion-titulo dashboard-seccion-titulo--mostrador-busqueda">
+                  Búsqueda en tus productos publicados
+                </h2>
+                <p className="dashboard-kpi-grid-hint">
+                  Buscas en tu catálogo, ves foto y precio, y puedes compartir la ficha.
+                </p>
+              </header>
               <div className="dashboard-card">
                 <VisorMostrador vertical={vertical} refreshTrigger={refreshProductos} />
               </div>
@@ -350,7 +353,14 @@ export function DashboardVendedor({ onVolverInicio, vertical = VERTICAL_AUTO }: 
 
           {tab === 'perfil' && (
             <section className="dashboard-seccion">
-              <h2 className="dashboard-seccion-titulo">Mi perfil</h2>
+              <header className="dashboard-resumen-cabeza">
+                <p className="dashboard-kicker">Cuenta</p>
+                <h2 className="dashboard-seccion-titulo">Mi perfil</h2>
+                <p className="dashboard-kpi-grid-hint">
+                  Nombre comercial, teléfonos, RIF y el pin del mapa. El comprador ve estos datos al
+                  contactarte.
+                </p>
+              </header>
               <div className="dashboard-card">
                 <PerfilUsuario />
               </div>

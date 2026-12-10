@@ -13,6 +13,7 @@ export function PoliticaDivulgacionDatos() {
 
       <article className="politica-divulgacion-doc">
         <div className="politica-divulgacion-hoja">
+          <p className="politica-divulgacion-kicker">Legal</p>
           <h1 className="politica-divulgacion-titulo">
             Términos y condiciones de uso y autorización para el tratamiento de datos personales
           </h1>

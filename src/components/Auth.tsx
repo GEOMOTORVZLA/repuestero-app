@@ -131,6 +131,7 @@ export function Auth({ onVolver, onIrARegistro, restablecerPassword = false, men
               ← Volver
             </button>
           )}
+          <p className="auth-kicker">Acceso</p>
           <h2 className="auth-titulo">
             {modo === 'login'
               ? 'Iniciar sesión'
@@ -140,6 +141,15 @@ export function Auth({ onVolver, onIrARegistro, restablecerPassword = false, men
                   ? 'Recuperar contraseña'
                   : 'Nueva contraseña'}
           </h2>
+          <p className="auth-lead">
+            {modo === 'login'
+              ? 'Solo para vendedores, talleres y grúas.'
+              : modo === 'registro'
+                ? 'Crea tu cuenta de negocio en Geomotor.'
+                : modo === 'recuperar'
+                  ? 'Te escribimos un enlace al correo con el que te registraste.'
+                  : 'Elige una contraseña nueva para tu cuenta.'}
+          </p>
           {modo === 'login' && (
             <>
               <button

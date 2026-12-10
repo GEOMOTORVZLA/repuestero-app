@@ -304,6 +304,21 @@ begin
     where c.created_at >= hoy_ini
       and c.tipo_contacto = 'contactar_modal'
     group by c.taller_id, tl.nombre_comercial, tl.nombre
+
+    union all
+
+    -- Contactos de producto/tienda sin ids (cuentan en el KPI pero no entraban al listado)
+    select
+      'vendedor'::text,
+      'Contacto sin ficha vinculada'::text,
+      '—'::text,
+      count(*)::int
+    from public.contactos_productos c
+    where c.created_at >= hoy_ini
+      and c.tipo_contacto = 'contactar_modal'
+      and c.producto_id is null
+      and c.tienda_id is null
+    having count(*) > 0
   ) q
   order by q.veces desc, q.nombre;
 end;

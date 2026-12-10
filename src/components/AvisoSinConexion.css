@@ -32,32 +32,36 @@
 
 .aviso-sin-conexion-titulo {
   margin: 0 0 0.55rem;
-  font-size: 1.2rem;
+  font-family: var(--display, 'Barlow Condensed', 'Arial Narrow', sans-serif);
+  font-size: 1.35rem;
   font-weight: 700;
-  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--azul, #163a66);
 }
 
 .aviso-sin-conexion-texto {
   margin: 0 0 1.15rem;
   font-size: 0.95rem;
   line-height: 1.45;
-  color: #475569;
+  color: var(--suave, #526277);
 }
 
 .aviso-sin-conexion-btn {
   width: 100%;
   padding: 0.7rem 1rem;
   border: none;
-  border-radius: 10px;
-  background: #0f766e;
+  border-radius: 999px;
+  background: var(--ambar, #e36b1e);
   color: #fff;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .aviso-sin-conexion-btn:hover:not(:disabled) {
-  background: #0d9488;
+  background: var(--ambar-oscuro, #c25612);
 }
 
 .aviso-sin-conexion-btn:disabled {

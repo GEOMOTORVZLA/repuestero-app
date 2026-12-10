@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  font-family: var(--fuente, 'Outfit', system-ui, sans-serif);
 }
 
 .importar-productos-header {
@@ -15,43 +16,48 @@
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: #4a5568;
+  color: var(--suave, #526277);
   max-width: 52rem;
 }
 
 .importar-productos-titulo {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #2d3748;
+  font-family: var(--display, 'Barlow Condensed', 'Arial Narrow', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--azul, #163a66);
 }
 
 .importar-productos-link {
-  background: #e6f4ea;
-  color: #14532d;
+  background: #e8f0fa;
+  color: var(--azul, #163a66);
   border: none;
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
   font-size: 0.85rem;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .importar-productos-link:hover:not(:disabled) {
-  background: #c9efd8;
+  background: #d5e4f5;
 }
 
 .importar-productos-boton {
-  background: #f6e05e;
-  color: #1a202c;
+  background: var(--ambar, #e36b1e);
+  color: #fff;
   border: none;
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .importar-productos-boton:hover:not(:disabled) {
-  background: #efd34b;
+  background: var(--ambar-oscuro, #c25612);
 }
 
 .importar-productos-botones-row {
@@ -80,16 +86,16 @@
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.4;
-  color: #4a5568;
+  color: var(--suave, #526277);
 }
 
 .importar-productos-modo-btn {
   width: 100%;
   text-align: left;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--linea, #e2e8f0);
   background: #f8fafc;
-  color: #334155;
-  border-radius: 8px;
+  color: var(--tinta, #122033);
+  border-radius: 12px;
   padding: 0.55rem 0.85rem;
   font-size: 0.88rem;
   font-weight: 650;
@@ -104,8 +110,8 @@
 }
 
 .importar-productos-modo-btn.activo {
-  background: #1e3a5f;
-  border-color: #1e3a5f;
+  background: var(--azul, #163a66);
+  border-color: var(--azul, #163a66);
   color: #fff;
 }
 
@@ -123,7 +129,7 @@
 .importar-productos-mensaje {
   margin: 0;
   font-size: 0.85rem;
-  color: #4a5568;
+  color: var(--suave, #526277);
 }
 
 .importar-productos-mensaje.error {
@@ -138,7 +144,7 @@
   background: #fff5f5;
   border: 1px solid #fecaca;
   padding: 0.75rem 1rem;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .importar-productos-errores ul {
@@ -147,9 +153,9 @@
 }
 
 .importar-productos-confirmacion {
-  background: #fffbeb;
-  border: 1px solid #f59e0b;
-  border-radius: 10px;
+  background: #fff7ed;
+  border: 1px solid #f5c9a8;
+  border-radius: 12px;
   padding: 0.85rem 1rem;
   display: flex;
   flex-direction: column;
@@ -161,14 +167,14 @@
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #92400e;
+  color: var(--ambar-oscuro, #c25612);
 }
 
 .importar-productos-confirmacion-lista {
   margin: 0;
   padding-left: 1.2rem;
   font-size: 0.88rem;
-  color: #78350f;
+  color: #7c2d12;
   line-height: 1.45;
 }
 
@@ -181,8 +187,8 @@
 
 .importar-productos-boton-cancelar {
   background: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  color: var(--tinta, #122033);
+  border: 1px solid var(--linea, #e2e8f0);
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
   font-size: 0.9rem;
@@ -198,4 +204,3 @@
   opacity: 0.7;
   cursor: not-allowed;
 }
-

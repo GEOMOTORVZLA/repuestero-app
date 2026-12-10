@@ -169,176 +169,222 @@ export function PerfilGrua() {
     setMensaje('Datos actualizados.');
   };
 
-  if (!datos) return <p>Cargando datos…</p>;
+  if (!datos) {
+    return (
+      <div className="perfil-taller">
+        <p className="perfil-taller-mensaje perfil-taller-mensaje--muted">Cargando datos…</p>
+      </div>
+    );
+  }
 
   return (
-    <form onSubmit={(e) => void guardar(e)} className="perfil-usuario-form">
-      <div className="perfil-usuario-grid">
-        <div className="perfil-usuario-campo">
-          <label htmlFor="grua-nombre">Nombre jurídico</label>
-          <input
-            id="grua-nombre"
-            value={datos.nombre}
-            onChange={(e) => setDatos({ ...datos, nombre: e.target.value })}
-            disabled={guardando}
-          />
-        </div>
-        <div className="perfil-usuario-campo">
-          <label htmlFor="grua-nombre-com">Nombre comercial</label>
-          <input
-            id="grua-nombre-com"
-            value={datos.nombre_comercial}
-            onChange={(e) => setDatos({ ...datos, nombre_comercial: e.target.value })}
-            disabled={guardando}
-          />
-        </div>
-        <div className="perfil-usuario-campo perfil-usuario-campo-full">
-          <label htmlFor="grua-tel">Teléfono 1</label>
-          <input
-            id="grua-tel"
-            type="tel"
-            inputMode="tel"
-            value={datos.telefono}
-            onChange={(e) => setDatos({ ...datos, telefono: e.target.value })}
-            disabled={guardando}
-          />
-        </div>
-        {([2, 3, 4] as const).map((n) => {
-          const clave = `telefono_${n}` as 'telefono_2' | 'telefono_3' | 'telefono_4';
-          return (
-            <div className="perfil-usuario-campo perfil-usuario-campo-full" key={clave}>
-              <label htmlFor={`grua-tel-${n}`}>{`Teléfono ${n}`}</label>
+    <div className="perfil-taller">
+      <header className="perfil-taller-cabeza">
+        <p className="perfil-taller-kicker">Cuenta</p>
+        <h3 className="perfil-taller-titulo">Perfil de grúa</h3>
+        <p className="perfil-taller-subtitulo">
+          Datos de tu servicio de emergencia y lo que verán quienes busquen auxilio en tu zona.
+        </p>
+      </header>
+
+      <form onSubmit={(e) => void guardar(e)} className="perfil-taller-form">
+        <section className="perfil-taller-seccion" aria-labelledby="pg-ident">
+          <h4 id="pg-ident" className="perfil-taller-seccion-titulo">
+            Identificación
+          </h4>
+          <div className="perfil-taller-grid">
+            <div className="perfil-taller-campo">
+              <label htmlFor="grua-nombre">Nombre jurídico</label>
               <input
-                id={`grua-tel-${n}`}
-                type="tel"
-                inputMode="tel"
-                value={datos[clave]}
-                placeholder="Opcional"
-                onChange={(e) => setDatos({ ...datos, [clave]: e.target.value })}
+                id="grua-nombre"
+                value={datos.nombre}
+                onChange={(e) => setDatos({ ...datos, nombre: e.target.value })}
                 disabled={guardando}
               />
             </div>
-          );
-        })}
-        <div className="perfil-usuario-campo">
-          <label htmlFor="grua-rif">RIF</label>
-          <input
-            id="grua-rif"
-            value={datos.rif}
-            onChange={(e) => setDatos({ ...datos, rif: e.target.value })}
-            disabled={guardando}
-          />
-        </div>
-        <div className="perfil-usuario-campo">
-          <label htmlFor="grua-estado">Estado</label>
-          <select
-            id="grua-estado"
-            value={datos.estado}
-            onChange={(e) => setDatos({ ...datos, estado: e.target.value, ciudad: '' })}
-            disabled={guardando}
-          >
-            <option value="">Selecciona el estado</option>
-            {ESTADOS_VENEZUELA.map((e) => (
-              <option key={e} value={e}>
-                {e}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="perfil-usuario-campo">
-          <label htmlFor="grua-ciudad">Ciudad / Municipio</label>
-          <select
-            id="grua-ciudad"
-            value={datos.ciudad}
-            onChange={(e) => setDatos({ ...datos, ciudad: e.target.value })}
-            disabled={guardando || !datos.estado}
-          >
-            <option value="">Selecciona ciudad o municipio</option>
-            {(datos.estado ? getCiudadesPorEstado(datos.estado) : []).map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+            <div className="perfil-taller-campo">
+              <label htmlFor="grua-nombre-com">Nombre comercial</label>
+              <input
+                id="grua-nombre-com"
+                value={datos.nombre_comercial}
+                onChange={(e) => setDatos({ ...datos, nombre_comercial: e.target.value })}
+                disabled={guardando}
+              />
+            </div>
+            <div className="perfil-taller-campo">
+              <label htmlFor="grua-rif">RIF</label>
+              <input
+                id="grua-rif"
+                value={datos.rif}
+                onChange={(e) => setDatos({ ...datos, rif: e.target.value })}
+                disabled={guardando}
+              />
+            </div>
+            <div className="perfil-taller-campo">
+              <label htmlFor="grua-tel">Teléfono 1</label>
+              <input
+                id="grua-tel"
+                type="tel"
+                inputMode="tel"
+                value={datos.telefono}
+                onChange={(e) => setDatos({ ...datos, telefono: e.target.value })}
+                disabled={guardando}
+              />
+            </div>
+            {([2, 3, 4] as const).map((n) => {
+              const clave = `telefono_${n}` as 'telefono_2' | 'telefono_3' | 'telefono_4';
+              return (
+                <div className="perfil-taller-campo" key={clave}>
+                  <label htmlFor={`grua-tel-${n}`}>{`Teléfono ${n}`}</label>
+                  <input
+                    id={`grua-tel-${n}`}
+                    type="tel"
+                    inputMode="tel"
+                    value={datos[clave]}
+                    placeholder="Opcional"
+                    onChange={(e) => setDatos({ ...datos, [clave]: e.target.value })}
+                    disabled={guardando}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-      <p className="form-registro-metodos-pago-hint">Tipos de grúa</p>
-      <div className="form-registro-metodos-pago-opciones">
-        {TIPOS_GRUA.map((t) => (
-          <label key={t.id} className="form-registro-metodos-pago-opcion">
-            <input
-              type="checkbox"
-              checked={datos.tipos.includes(t.id)}
-              onChange={(e) => {
-                setDatos({
-                  ...datos,
-                  tipos: e.target.checked
-                    ? [...datos.tipos, t.id]
-                    : datos.tipos.filter((x) => x !== t.id),
-                });
-              }}
+        <section className="perfil-taller-seccion" aria-labelledby="pg-ubic">
+          <h4 id="pg-ubic" className="perfil-taller-seccion-titulo">
+            Ubicación
+          </h4>
+          <div className="perfil-taller-grid">
+            <div className="perfil-taller-campo">
+              <label htmlFor="grua-estado">Estado</label>
+              <select
+                id="grua-estado"
+                value={datos.estado}
+                onChange={(e) => setDatos({ ...datos, estado: e.target.value, ciudad: '' })}
+                disabled={guardando}
+              >
+                <option value="">Selecciona el estado</option>
+                {ESTADOS_VENEZUELA.map((e) => (
+                  <option key={e} value={e}>
+                    {e}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="perfil-taller-campo">
+              <label htmlFor="grua-ciudad">Ciudad / Municipio</label>
+              <select
+                id="grua-ciudad"
+                value={datos.ciudad}
+                onChange={(e) => setDatos({ ...datos, ciudad: e.target.value })}
+                disabled={guardando || !datos.estado}
+              >
+                <option value="">Selecciona ciudad o municipio</option>
+                {(datos.estado ? getCiudadesPorEstado(datos.estado) : []).map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section className="perfil-taller-seccion" aria-labelledby="pg-serv">
+          <h4 id="pg-serv" className="perfil-taller-seccion-titulo">
+            Servicio
+          </h4>
+          <p className="perfil-taller-hint">Tipos de grúa</p>
+          <div className="perfil-taller-check-grid">
+            {TIPOS_GRUA.map((t) => (
+              <label key={t.id} className="perfil-taller-check">
+                <input
+                  type="checkbox"
+                  checked={datos.tipos.includes(t.id)}
+                  onChange={(e) => {
+                    setDatos({
+                      ...datos,
+                      tipos: e.target.checked
+                        ? [...datos.tipos, t.id]
+                        : datos.tipos.filter((x) => x !== t.id),
+                    });
+                  }}
+                  disabled={guardando}
+                />
+                {t.nombre}
+              </label>
+            ))}
+          </div>
+          <p className="perfil-taller-hint perfil-taller-hint--despues">Cobertura</p>
+          <div className="perfil-taller-check-grid">
+            <label className="perfil-taller-check">
+              <input
+                type="checkbox"
+                checked={datos.servicio_24h}
+                onChange={(e) => setDatos({ ...datos, servicio_24h: e.target.checked })}
+                disabled={guardando}
+              />
+              Servicio 24 horas
+            </label>
+            <label className="perfil-taller-check">
+              <input
+                type="checkbox"
+                checked={datos.auxilio_vial}
+                onChange={(e) => setDatos({ ...datos, auxilio_vial: e.target.checked })}
+                disabled={guardando}
+              />
+              Auxilio vial
+            </label>
+          </div>
+          <div className="perfil-taller-campo perfil-taller-campo-full perfil-taller-campo--despues">
+            <label htmlFor="grua-acerca">Acerca de nosotros</label>
+            <textarea
+              id="grua-acerca"
+              value={datos.acerca_de}
+              onChange={(e) => setDatos({ ...datos, acerca_de: e.target.value })}
+              rows={3}
               disabled={guardando}
+              className="perfil-taller-textarea"
             />
-            {t.nombre}
-          </label>
-        ))}
-      </div>
-      <div className="form-registro-metodos-pago-opciones">
-        <label className="form-registro-metodos-pago-opcion">
-          <input
-            type="checkbox"
-            checked={datos.servicio_24h}
-            onChange={(e) => setDatos({ ...datos, servicio_24h: e.target.checked })}
-            disabled={guardando}
-          />
-          Servicio 24 horas
-        </label>
-        <label className="form-registro-metodos-pago-opcion">
-          <input
-            type="checkbox"
-            checked={datos.auxilio_vial}
-            onChange={(e) => setDatos({ ...datos, auxilio_vial: e.target.checked })}
-            disabled={guardando}
-          />
-          Auxilio vial
-        </label>
-      </div>
-      <div className="perfil-usuario-campo">
-        <label htmlFor="grua-acerca">Acerca de nosotros</label>
-        <textarea
-          id="grua-acerca"
-          value={datos.acerca_de}
-          onChange={(e) => setDatos({ ...datos, acerca_de: e.target.value })}
-          rows={3}
-          disabled={guardando}
-          className="form-registro-textarea"
-        />
-      </div>
-      <div className="form-registro-metodos-pago-opciones">
-        {METODOS_PAGO.map((m) => (
-          <label key={m} className="form-registro-metodos-pago-opcion">
-            <input
-              type="checkbox"
-              checked={datos.metodos_pago.includes(m)}
-              onChange={(e) => {
-                setDatos({
-                  ...datos,
-                  metodos_pago: e.target.checked
-                    ? [...datos.metodos_pago, m]
-                    : datos.metodos_pago.filter((x) => x !== m),
-                });
-              }}
-              disabled={guardando}
-            />
-            {m}
-          </label>
-        ))}
-      </div>
-      {mensaje && <p className={`perfil-usuario-mensaje ${error ? 'error' : 'ok'}`}>{mensaje}</p>}
-      <button type="submit" className="perfil-usuario-boton-secundario" disabled={guardando}>
-        {guardando ? 'Guardando…' : 'Guardar cambios'}
-      </button>
-    </form>
+          </div>
+        </section>
+
+        <section className="perfil-taller-seccion" aria-labelledby="pg-pago">
+          <h4 id="pg-pago" className="perfil-taller-seccion-titulo">
+            Formas de pago
+          </h4>
+          <div className="perfil-taller-check-grid">
+            {METODOS_PAGO.map((m) => (
+              <label key={m} className="perfil-taller-check">
+                <input
+                  type="checkbox"
+                  checked={datos.metodos_pago.includes(m)}
+                  onChange={(e) => {
+                    setDatos({
+                      ...datos,
+                      metodos_pago: e.target.checked
+                        ? [...datos.metodos_pago, m]
+                        : datos.metodos_pago.filter((x) => x !== m),
+                    });
+                  }}
+                  disabled={guardando}
+                />
+                {m}
+              </label>
+            ))}
+          </div>
+        </section>
+
+        {mensaje && (
+          <p className={`perfil-taller-mensaje ${error ? 'error' : 'ok'}`}>{mensaje}</p>
+        )}
+        <div className="perfil-taller-botones">
+          <button type="submit" className="perfil-taller-btn" disabled={guardando}>
+            {guardando ? 'Guardando…' : 'Guardar datos de la grúa'}
+          </button>
+        </div>
+      </form>
+    </div>
   );
 }

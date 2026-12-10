@@ -35,7 +35,7 @@
 
 .busqueda-talleres-campo select:focus {
   outline: none;
-  border-color: var(--form-focus-color, #1e3a5f);
+  border-color: var(--form-focus-color, #163a66);
 }
 
 .busqueda-talleres-campo select:disabled {
@@ -49,7 +49,7 @@
   font-weight: 600;
   border: none;
   border-radius: var(--form-input-radius, 6px);
-  background: var(--btn-primary-bg, #1e3a5f);
+  background: var(--btn-primary-bg, #163a66);
   color: #fff;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -147,7 +147,7 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
-  color: #1e3a5f;
+  color: #163a66;
   white-space: nowrap;
 }
 
@@ -201,7 +201,7 @@
 }
 
 .busqueda-talleres-card-resumen:focus-visible {
-  outline: 2px solid #1e3a5f;
+  outline: 2px solid #163a66;
   outline-offset: 2px;
 }
 

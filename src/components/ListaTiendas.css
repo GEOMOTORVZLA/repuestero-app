@@ -30,10 +30,10 @@
 .btn-refrescar {
   padding: 0.4rem 0.8rem;
   font-size: 0.9rem;
-  border: 1px solid #646cff;
+  border: 1px solid #163a66;
   border-radius: 6px;
   background: white;
-  color: #646cff;
+  color: #163a66;
   cursor: pointer;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .btn-editar {
-  background: #646cff;
+  background: #163a66;
   color: white;
 }
 

@@ -61,6 +61,9 @@ export function FormRegistro({ tipo, onVolver, onExito }: FormRegistroProps) {
   const rutaPoliticaDivulgacion = location.pathname.startsWith('/motos')
     ? '/motos/legal/politica-divulgacion-datos'
     : RUTA_POLITICA_DIVULGACION_DATOS;
+  const rutaEliminacionCuenta = location.pathname.startsWith('/motos')
+    ? '/motos/legal/eliminacion-cuenta'
+    : '/legal/eliminacion-cuenta';
 
   const [tipoPersona, setTipoPersona] = useState<'natural' | 'juridico'>('natural');
   const [nombreJuridico, setNombreJuridico] = useState('');
@@ -554,7 +557,11 @@ export function FormRegistro({ tipo, onVolver, onExito }: FormRegistroProps) {
         <button type="button" className="form-registro-volver" onClick={onVolver}>
           ← Volver
         </button>
+        <p className="form-registro-kicker">Registro</p>
         <h2 className="form-registro-titulo">{titulo}</h2>
+        <p className="form-registro-lead">
+          Los mismos datos que pide Geomotor antes de confirmar el correo.
+        </p>
 
         <form onSubmit={handleSubmit} className="form-registro-form" autoComplete="off">
           <div className="form-registro-campo form-registro-tipo-persona">
@@ -1109,6 +1116,15 @@ export function FormRegistro({ tipo, onVolver, onExito }: FormRegistroProps) {
               <p className="form-registro-politica-ayuda">
                 Puedes abrir el documento en una pestaña nueva para leerlo con calma en el móvil.
               </p>
+              <div className="form-registro-baja">
+                <p>
+                  Si más adelante ya no quieres estar en Geomotor, puedes solicitar la eliminación de tu
+                  cuenta y de los datos asociados. El cierre suele hacerse en hasta 30 días naturales.
+                </p>
+                <Link to={rutaEliminacionCuenta} target="_blank" rel="noopener noreferrer">
+                  Cómo darte de baja
+                </Link>
+              </div>
             </div>
           )}
 

@@ -5,6 +5,14 @@ import { supabase } from '../supabaseClient';
 import { verticalDesdePathname } from '../utils/verticalVehiculo';
 import { MAPA_MAX_PUNTOS_POR_TIPO } from '../constants/limitesConsultaPublica';
 import { normalizeEspecialidadesTallerDb } from '../utils/tallerEspecialidades';
+import {
+  COLOR_MARCADOR,
+  ETIQUETA_MARCADOR,
+  MARCADOR_MAPA_ANCHOR,
+  MARCADOR_MAPA_SIZE,
+  marcadorMapaUrl,
+  type TipoMarcadorMapa,
+} from '../utils/mapaMarcadores';
 import './Mapa.css';
 
 const LIBRARIES: ('places')[] = ['places'];
@@ -21,7 +29,7 @@ export interface PuntoMapa {
   nombre: string;
   lat: number;
   lng: number;
-  tipo: 'taller' | 'tienda';
+  tipo: TipoMarcadorMapa;
   especialidad?: string | null;
   telefono?: string | null;
 }
@@ -59,7 +67,7 @@ export function Mapa() {
 
   const cargarPuntos = useCallback(async () => {
     const limite = MAPA_MAX_PUNTOS_POR_TIPO;
-    const [resTalleres, resTiendas] = await Promise.all([
+    const [resTalleres, resTiendas, resGruas] = await Promise.all([
       supabase
         .from('talleres')
         .select('id, nombre, nombre_comercial, latitud, longitud, especialidad, telefono')
@@ -76,6 +84,15 @@ export function Mapa() {
         .eq('vertical', vertical)
         .not('latitud', 'is', null)
         .not('longitud', 'is', null)
+        .order('nombre', { ascending: true, nullsFirst: false })
+        .order('id', { ascending: true })
+        .range(0, limite),
+      supabase
+        .from('gruas')
+        .select('id, nombre, nombre_comercial, latitud, longitud, tipos, telefono')
+        .not('latitud', 'is', null)
+        .not('longitud', 'is', null)
+        .order('nombre_comercial', { ascending: true, nullsFirst: false })
         .order('nombre', { ascending: true, nullsFirst: false })
         .order('id', { ascending: true })
         .range(0, limite),
@@ -96,10 +113,21 @@ export function Mapa() {
       latitud: number;
       longitud: number;
     }>;
+    const rawGruas = (resGruas.data ?? []) as Array<{
+      id: string;
+      nombre: string | null;
+      nombre_comercial: string | null;
+      latitud: number;
+      longitud: number;
+      tipos?: string[] | null;
+      telefono?: string | null;
+    }>;
     const truncadoTalleres = rawTalleres.length > limite;
     const truncadoTiendas = rawTiendas.length > limite;
+    const truncadoGruas = rawGruas.length > limite;
     const talleres = truncadoTalleres ? rawTalleres.slice(0, limite) : rawTalleres;
     const tiendas = truncadoTiendas ? rawTiendas.slice(0, limite) : rawTiendas;
+    const gruas = truncadoGruas ? rawGruas.slice(0, limite) : rawGruas;
 
     const pts: PuntoMapa[] = [
       ...talleres.map((t) => ({
@@ -121,9 +149,18 @@ export function Mapa() {
         lng: t.longitud,
         tipo: 'tienda' as const,
       })),
+      ...gruas.map((g) => ({
+        id: g.id,
+        nombre: g.nombre_comercial || g.nombre || 'Sin nombre',
+        lat: g.latitud,
+        lng: g.longitud,
+        tipo: 'grua' as const,
+        especialidad: Array.isArray(g.tipos) && g.tipos.length ? g.tipos.join(' · ') : null,
+        telefono: g.telefono ?? null,
+      })),
     ];
     setPuntos(pts);
-    setMapaLimiteAlcanzado(truncadoTalleres || truncadoTiendas);
+    setMapaLimiteAlcanzado(truncadoTalleres || truncadoTiendas || truncadoGruas);
   }, [vertical]);
 
   useEffect(() => {
@@ -146,7 +183,7 @@ export function Mapa() {
       const lat = location.lat();
       const lng = location.lng();
       setCenter({ lat, lng });
-      setZoom(14);
+      setZoom(17);
       mapRef.current?.panTo({ lat, lng });
     }
   }, []);
@@ -162,7 +199,7 @@ export function Mapa() {
         const loc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         setUserLocation(loc);
         setCenter(loc);
-        setZoom(13);
+        setZoom(16);
         mapRef.current?.panTo(loc);
       },
       () => setGpsError('No se pudo obtener tu ubicación.'),
@@ -221,12 +258,9 @@ export function Mapa() {
               title={`${p.nombre}${p.especialidad ? ` - ${p.especialidad}` : ''}`}
               onClick={() => setSeleccionado(p)}
               icon={{
-                path: google.maps.SymbolPath.CIRCLE,
-                scale: 9,
-                fillColor: p.tipo === 'tienda' ? '#111111' : '#1e5bff',
-                fillOpacity: 1,
-                strokeColor: '#ffffff',
-                strokeWeight: 2,
+                url: marcadorMapaUrl(p.tipo),
+                scaledSize: new google.maps.Size(MARCADOR_MAPA_SIZE.width, MARCADOR_MAPA_SIZE.height),
+                anchor: new google.maps.Point(MARCADOR_MAPA_ANCHOR.x, MARCADOR_MAPA_ANCHOR.y),
               }}
             />
           ))}
@@ -237,7 +271,7 @@ export function Mapa() {
               icon={{
                 path: google.maps.SymbolPath.CIRCLE,
                 scale: 7,
-                fillColor: '#16a34a',
+                fillColor: COLOR_MARCADOR.usuario,
                 fillOpacity: 1,
                 strokeColor: '#ffffff',
                 strokeWeight: 2,
@@ -271,15 +305,23 @@ export function Mapa() {
                 <p className="mapa-ficha-nombre">{seleccionado.nombre}</p>
                 <span
                   className={`mapa-chip ${
-                    seleccionado.tipo === 'tienda' ? 'mapa-chip-vendedor' : 'mapa-chip-taller'
+                    seleccionado.tipo === 'tienda'
+                      ? 'mapa-chip-vendedor'
+                      : seleccionado.tipo === 'grua'
+                        ? 'mapa-chip-grua'
+                        : 'mapa-chip-taller'
                   }`}
                 >
-                  {seleccionado.tipo === 'tienda' ? 'Vendedor' : 'Taller'}
+                  {ETIQUETA_MARCADOR[seleccionado.tipo]}
                 </span>
               </div>
               <p className="mapa-ficha-detalle">
                 {seleccionado.especialidad ||
-                  (seleccionado.tipo === 'tienda' ? 'Venta de repuestos' : 'Servicio técnico')}
+                  (seleccionado.tipo === 'tienda'
+                    ? 'Venta de repuestos'
+                    : seleccionado.tipo === 'grua'
+                      ? 'Servicio de grúa'
+                      : 'Servicio técnico')}
               </p>
               <p className="mapa-ficha-distancia">
                 {distanciaSeleccionado != null
@@ -291,11 +333,12 @@ export function Mapa() {
         </GoogleMap>
       </div>
       <div className="mapa-leyenda">
-        <span><strong style={{ color: '#111111' }}>●</strong> Vendedor / Tienda</span>
-        <span><strong style={{ color: '#1e5bff' }}>●</strong> Taller</span>
+        <span><strong style={{ color: COLOR_MARCADOR.tienda }}>●</strong> Vendedor</span>
+        <span><strong style={{ color: COLOR_MARCADOR.taller }}>●</strong> Taller</span>
+        <span><strong style={{ color: COLOR_MARCADOR.grua }}>●</strong> Grúa</span>
         {mapaLimiteAlcanzado && (
           <span className="mapa-leyenda-aviso" role="status">
-            Mostrando hasta {MAPA_MAX_PUNTOS_POR_TIPO} vendedores y {MAPA_MAX_PUNTOS_POR_TIPO} talleres en el mapa.
+            Mostrando hasta {MAPA_MAX_PUNTOS_POR_TIPO} puntos por tipo en el mapa.
             Usa la búsqueda por zona para ver más.
           </span>
         )}

@@ -376,17 +376,23 @@ function GuiaRepuestosVertical({
 
   return (
     <>
-      <section className="guia-repuestos guia-repuestos--cta" aria-label="Busqueda personalizada inteligente">
-        <button
-          type="button"
-          className="guia-repuestos-cta-btn"
-          onClick={() => setPanelAbierto(true)}
-        >
-          BUSQUEDA PERSONALIZADA INTELIGENTE
-        </button>
-        <p className="guia-repuestos-cta-nota">
-          En esta sección encontrarás de manera personalizada los principales repuestos que necesita tu vehículo.
-        </p>
+      <section className="guia-repuestos guia-repuestos--cta" aria-label="Búsqueda personalizada inteligente">
+        <div className="guia-repuestos-banda">
+          <div className="guia-repuestos-banda-texto">
+            <h2 className="guia-repuestos-banda-titulo">Búsqueda personalizada inteligente</h2>
+            <p className="guia-repuestos-banda-nota">
+              Si ya sabes el vehículo y la pieza, indícalos aquí. Ves primero a los vendedores más cercanos y,
+              debajo, los 15 repuestos más reemplazados para ese vehículo.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="guia-repuestos-cta-btn"
+            onClick={() => setPanelAbierto(true)}
+          >
+            Abrir búsqueda
+          </button>
+        </div>
       </section>
 
       {panelAbierto && (

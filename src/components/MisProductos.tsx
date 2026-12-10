@@ -827,13 +827,19 @@ export function MisProductos({ refreshTrigger = 0, vertical }: MisProductosProps
 
   return (
     <div className="mis-productos">
+      <header className="mis-productos-cabeza">
+        <p className="mis-productos-kicker">Catálogo</p>
+        <p className="mis-productos-lead">
+          Filtra, confirma stock y toca una ficha para detalle, etiquetas y edición.
+        </p>
+      </header>
+
       <section className="mis-productos-filtros" aria-label="Buscar y filtrar productos">
         <div>
-          <p className="mis-productos-ajuste-masivo-titulo">Buscar y filtrar mis productos</p>
+          <p className="mis-productos-ajuste-masivo-titulo">Buscar y filtrar</p>
             <p className="mis-productos-ajuste-masivo-descripcion">
-              Escribe el nombre o código y pulsa <strong>Aplicar filtros</strong> (o Intro). Se consultan{' '}
-              {PRODUCTOS_VENDEDOR_PAGE} productos por vez; usa <strong>Cargar más</strong> si hace falta.
-              Acepta plural/singular (ej. camaras → camara). Para fotos masivas usa el menú{' '}
+              Nombre o código + <strong>Aplicar filtros</strong>. Se cargan {PRODUCTOS_VENDEDOR_PAGE} por vez;
+              usa <strong>Cargar más</strong> si hace falta. Plural/singular ok. Fotos masivas: menú{' '}
               <strong>Gestión de fotos</strong>.
             </p>
         </div>
@@ -1023,7 +1029,28 @@ export function MisProductos({ refreshTrigger = 0, vertical }: MisProductosProps
           <p className="mis-productos-ajuste-masivo-mensaje">{mensajeAccionMasiva}</p>
         )}
       </section>
-      {productoDetalle && (
+      {productoDetalle && (() => {
+        const detalleActivo = productoDetalle.activo !== false;
+        const detalleMod = (productoDetalle.aprobacion_publica ?? 'aprobado').toLowerCase();
+        const detalleWeb =
+          detalleMod === 'aprobado'
+            ? 'En la web'
+            : detalleMod === 'rechazado'
+              ? 'No en la web'
+              : 'Pendiente web';
+        const detalleSemaforo = semaforoStockProducto(productoDetalle);
+        const detalleDisponibilidad = etiquetaDisponibilidadAviso(productoDetalle.disponibilidad_aviso);
+        const detalleCantidad =
+          productoDetalle.stock_actual != null && Number.isFinite(Number(productoDetalle.stock_actual))
+            ? String(Number(productoDetalle.stock_actual))
+            : 'Sin control de unidades';
+        const patchDetalle = (patch: Partial<ProductoPanel>) => {
+          setProductoDetalle((prev) => (prev ? { ...prev, ...patch } : prev));
+          setProductos((prev) =>
+            prev.map((x) => (x.id === productoDetalle.id ? { ...x, ...patch } : x))
+          );
+        };
+        return (
         <div
           className="mis-productos-modal-overlay"
           onClick={() => setProductoDetalle(null)}
@@ -1033,12 +1060,41 @@ export function MisProductos({ refreshTrigger = 0, vertical }: MisProductosProps
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mis-productos-detalle-header">
-              <h3 className="mis-productos-detalle-nombre">{productoDetalle.nombre}</h3>
-              {productoDetalle.categoria && (
-                <p className="mis-productos-detalle-categoria">{productoDetalle.categoria}</p>
-              )}
+              <p className="mis-productos-detalle-kicker">Detalle de publicación</p>
+              <div className="mis-productos-detalle-header-fila">
+                <div>
+                  <h3 className="mis-productos-detalle-nombre">{productoDetalle.nombre}</h3>
+                  {productoDetalle.categoria && (
+                    <p className="mis-productos-detalle-categoria">{productoDetalle.categoria}</p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="mis-productos-detalle-x"
+                  aria-label="Cerrar detalle"
+                  onClick={() => setProductoDetalle(null)}
+                >
+                  ×
+                </button>
+              </div>
+              <div className="mis-productos-detalle-chips">
+                <span className={`mis-productos-card-chip ${detalleActivo ? 'mis-productos-card-chip--activo' : 'mis-productos-card-chip--pausado'}`}>
+                  {detalleActivo ? 'Activo' : 'Pausado'}
+                </span>
+                <span
+                  className={`mis-productos-card-chip mis-productos-card-chip--web mis-productos-card-chip--web-${
+                    detalleMod === 'aprobado' ? 'aprobado' : detalleMod === 'rechazado' ? 'rechazado' : 'pendiente'
+                  }`}
+                >
+                  {detalleWeb}
+                </span>
+                {productoDetalle.es_oferta ? (
+                  <span className="mis-productos-card-chip mis-productos-card-chip--oferta">Oferta</span>
+                ) : null}
+              </div>
             </div>
             <div className="mis-productos-detalle-cuerpo">
+              <div className="mis-productos-detalle-layout">
               <div className="mis-productos-detalle-galeria">
                 <div className="mis-productos-detalle-galeria-principal">
                   {fotoDetalleActiva ? (
@@ -1049,7 +1105,7 @@ export function MisProductos({ refreshTrigger = 0, vertical }: MisProductosProps
                       height={1080}
                       loading="lazy"
                       decoding="async"
-                      sizes="(max-width: 900px) 90vw, 640px"
+                      sizes="(max-width: 900px) 90vw, 280px"
                     />
                   ) : (
                     <div className="mis-productos-card-foto-placeholder">Sin fotos cargadas</div>
@@ -1069,6 +1125,7 @@ export function MisProductos({ refreshTrigger = 0, vertical }: MisProductosProps
                             fotoDetalleActiva === url ? ' activa' : ''
                           }`}
                           onMouseEnter={() => setFotoDetalleActiva(url)}
+                          onClick={() => setFotoDetalleActiva(url)}
                         >
                           <ImagenProducto
                             url={url}
@@ -1086,6 +1143,11 @@ export function MisProductos({ refreshTrigger = 0, vertical }: MisProductosProps
                 )}
               </div>
               <div className="mis-productos-detalle-info">
+                {productoDetalle.codigo ? (
+                  <p className="mis-productos-detalle-linea">
+                    <strong>Código:</strong> {productoDetalle.codigo}
+                  </p>
+                ) : null}
                 <p className="mis-productos-detalle-linea">
                   <strong>Vehículo:</strong>{' '}
                   {[productoDetalle.marca, productoDetalle.modelo, productoDetalle.anio]
@@ -1097,33 +1159,154 @@ export function MisProductos({ refreshTrigger = 0, vertical }: MisProductosProps
                   {etiquetaMoneda(productoDetalle.moneda)}{' '}
                   {formatearPrecioProducto(productoDetalle.precio_usd)}
                 </p>
+                <p className="mis-productos-detalle-linea">
+                  <strong>Cantidad:</strong> {detalleCantidad}
+                </p>
+                <p className="mis-productos-detalle-linea">
+                  <strong>Disponibilidad:</strong> {detalleDisponibilidad || 'Sin aviso'}
+                </p>
+                <p className="mis-productos-detalle-linea">
+                  <strong>Oferta:</strong>{' '}
+                  {productoDetalle.es_oferta ? 'Sí, se muestra destacada' : 'No'}
+                </p>
+                <p className="mis-productos-detalle-linea">
+                  <strong>Venta:</strong>{' '}
+                  {detalleActivo ? 'Activo' : 'Pausado'}
+                  {productoDetalle.pausado_por_stock_vencido ? ' · stock vencido' : ''}
+                </p>
+                <p className="mis-productos-detalle-linea">
+                  <strong>Web:</strong> {detalleWeb}
+                </p>
+                <p className="mis-productos-detalle-linea">
+                  <strong>Stock confirmado:</strong>{' '}
+                  <span className={`mis-productos-card-stock-semaforo mis-productos-card-stock-semaforo--${detalleSemaforo.clase}`}>
+                    {detalleSemaforo.texto}
+                  </span>
+                </p>
                 {productoDetalle.comentarios && (
                   <p className="mis-productos-detalle-linea">
                     <strong>Descripción:</strong> {productoDetalle.comentarios}
                   </p>
                 )}
+                <div className="mis-productos-detalle-metricas">
+                  <h4>Contactos de esta publicación</h4>
+                  {cargandoContactos ? (
+                    <p className="mis-productos-detalle-metricas-texto">Cargando métricas…</p>
+                  ) : (
+                    <p className="mis-productos-detalle-metricas-texto">
+                      {contactosDetalle ?? 0} contactos registrados.
+                    </p>
+                  )}
+                </div>
               </div>
-              <div className="mis-productos-detalle-metricas">
-                <h4>Estadísticas de contacto</h4>
-                {cargandoContactos ? (
-                  <p className="mis-productos-detalle-metricas-texto">Cargando métricas…</p>
-                ) : (
-                  <p className="mis-productos-detalle-metricas-texto">
-                    {contactosDetalle ?? 0} contactos registrados para este producto.
-                  </p>
-                )}
               </div>
             </div>
-            <button
-              type="button"
-              className="mis-productos-btn-secundario mis-productos-detalle-cerrar"
-              onClick={() => setProductoDetalle(null)}
-            >
-              Cerrar
-            </button>
+            <div className="mis-productos-detalle-acciones" role="group" aria-label="Acciones de la publicación">
+              <button
+                type="button"
+                className="mis-productos-btn-activar"
+                onClick={async () => {
+                  const ahoraIso = new Date().toISOString();
+                  const { error: err } = await supabase
+                    .from('productos')
+                    .update({
+                      activo: true,
+                      stock_confirmado_at: ahoraIso,
+                      pausado_por_stock_vencido: false,
+                    })
+                    .eq('id', productoDetalle.id);
+                  if (err) {
+                    setError(err.message || 'Error al confirmar el stock.');
+                    return;
+                  }
+                  patchDetalle({
+                    activo: true,
+                    stock_confirmado_at: ahoraIso,
+                    pausado_por_stock_vencido: false,
+                  });
+                }}
+              >
+                {detalleActivo ? 'Confirmar stock' : 'Activar y confirmar stock'}
+              </button>
+              {detalleActivo ? (
+                <button
+                  type="button"
+                  className="mis-productos-btn-pausar"
+                  onClick={async () => {
+                    const { error: err } = await supabase
+                      .from('productos')
+                      .update({ activo: false })
+                      .eq('id', productoDetalle.id);
+                    if (err) {
+                      setError(err.message || 'Error al pausar el producto.');
+                      return;
+                    }
+                    patchDetalle({ activo: false });
+                  }}
+                >
+                  Pausar
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="mis-productos-btn-activar"
+                  onClick={async () => {
+                    const ahoraIso = new Date().toISOString();
+                    const { error: err } = await supabase
+                      .from('productos')
+                      .update({
+                        activo: true,
+                        stock_confirmado_at: ahoraIso,
+                        pausado_por_stock_vencido: false,
+                      })
+                      .eq('id', productoDetalle.id);
+                    if (err) {
+                      setError(err.message || 'Error al activar el producto.');
+                      return;
+                    }
+                    patchDetalle({
+                      activo: true,
+                      stock_confirmado_at: ahoraIso,
+                      pausado_por_stock_vencido: false,
+                    });
+                  }}
+                >
+                  Activar
+                </button>
+              )}
+              <button
+                type="button"
+                className="mis-productos-btn-primario"
+                onClick={() => {
+                  setProductoEditando(productoDetalle);
+                  setProductoDetalle(null);
+                }}
+              >
+                Editar
+              </button>
+              <button
+                type="button"
+                className="mis-productos-btn-eliminar"
+                disabled={eliminandoId === productoDetalle.id}
+                onClick={() => {
+                  setProductoAEliminar(productoDetalle);
+                  setProductoDetalle(null);
+                }}
+              >
+                Eliminar
+              </button>
+              <button
+                type="button"
+                className="mis-productos-btn-secundario mis-productos-detalle-cerrar"
+                onClick={() => setProductoDetalle(null)}
+              >
+                Cerrar
+              </button>
+            </div>
           </div>
         </div>
-      )}
+        );
+      })()}
       {confirmarEliminarMasivo && (
         <div className="mis-productos-modal-overlay">
           <div className="mis-productos-modal" onClick={(e) => e.stopPropagation()}>

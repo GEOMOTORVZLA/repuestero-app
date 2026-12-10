@@ -1,4 +1,7 @@
 {
+  "buildCommand": "node scripts/prepare-maqueta-vercel.mjs",
+  "outputDirectory": "maqueta",
+  "framework": null,
   "rewrites": [
     {
       "source": "/((?!\\.well-known/|robots\\.txt).*)",

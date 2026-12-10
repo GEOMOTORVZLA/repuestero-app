@@ -103,7 +103,7 @@ export function construirUrlTiendaCompartida(tiendaId: string, vertical: Vertica
 
 export function mensajeWhatsappCompartirCatalogoVendedor(nombreTienda: string, url: string): string {
   const n = nombreTienda.trim() || 'este vendedor';
-  return `Mira el catálogo de repuestos de ${n} en Geomotor:\n${url}`;
+  return `Mira el catálogo de repuestos de ${n} en Geomotor (inicia sesión para ver los productos):\n${url}`;
 }
 
 /** Query param para abrir la ficha de un taller (?taller=uuid). */

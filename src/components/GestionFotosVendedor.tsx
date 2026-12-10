@@ -66,6 +66,19 @@ export function GestionFotosVendedor({ vertical, refreshTrigger = 0 }: GestionFo
   const [productoEditando, setProductoEditando] = useState<ProductoFotosEditable | null>(null);
   const [catalogoVacio, setCatalogoVacio] = useState(false);
 
+  const previewsArchivos = useMemo(
+    () => archivos.map((f) => (f ? URL.createObjectURL(f) : null)),
+    [archivos]
+  );
+
+  useEffect(() => {
+    return () => {
+      for (const url of previewsArchivos) {
+        if (url) URL.revokeObjectURL(url);
+      }
+    };
+  }, [previewsArchivos]);
+
   const verticalFiltro = vertical === 'auto' || vertical === 'moto' ? vertical : null;
 
   const cargarPrimeraPagina = async (opts: {
@@ -328,19 +341,31 @@ export function GestionFotosVendedor({ vertical, refreshTrigger = 0 }: GestionFo
   if (catalogoVacio) {
     return (
       <div className="mis-productos">
-        <p className="mis-productos-mensaje">
-          Aún no tienes productos. Publícalos en <strong>Publicar</strong> y vuelve aquí para asignar fotos.
-        </p>
+        <header className="mis-productos-cabeza">
+          <p className="mis-productos-kicker">Catálogo</p>
+          <p className="mis-productos-lead">
+            Aún no tienes productos. Publícalos en <strong>Publicar</strong> y vuelve aquí para asignar
+            fotos.
+          </p>
+        </header>
       </div>
     );
   }
 
   return (
     <div className="mis-productos">
+      <header className="mis-productos-cabeza">
+        <p className="mis-productos-kicker">Catálogo</p>
+        <p className="mis-productos-lead">
+          Asigna hasta 4 fotos a varios productos. Elige el alcance y aplica; también puedes tocar una
+          ficha para editarla sola.
+        </p>
+      </header>
+
       <section className="mis-productos-fotos-masivas" aria-label="Gestión de fotos">
         <div className="mis-productos-fotos-masivas-header">
           <div>
-            <p className="mis-productos-ajuste-masivo-titulo">Gestión de fotos</p>
+            <p className="mis-productos-ajuste-masivo-titulo">Asignación masiva</p>
             <p className="mis-productos-ajuste-masivo-descripcion">
               Busca por nombre o código y pulsa <strong>Buscar</strong>. Se muestran{' '}
               {PRODUCTOS_VENDEDOR_LISTA_PAGE} por vez; usa <strong>Cargar más</strong> si hace falta. El
@@ -348,7 +373,7 @@ export function GestionFotosVendedor({ vertical, refreshTrigger = 0 }: GestionFo
             </p>
           </div>
           <span className="mis-productos-fotos-masivas-contador">
-            Objetivo masivo: {objetivos.length}
+            Objetivo: {objetivos.length}
             {hayMas ? '+' : ''}
           </span>
         </div>
@@ -388,7 +413,7 @@ export function GestionFotosVendedor({ vertical, refreshTrigger = 0 }: GestionFo
               </select>
             </label>
           </div>
-          <div className="mis-productos-fotos-masivas-acciones" style={{ marginTop: '0.5rem' }}>
+          <div className="mis-productos-fotos-masivas-acciones mis-productos-fotos-masivas-acciones--buscar">
             <button
               type="button"
               className="mis-productos-btn-primario"
@@ -426,9 +451,19 @@ export function GestionFotosVendedor({ vertical, refreshTrigger = 0 }: GestionFo
 
         <div className="mis-productos-fotos-masivas-files">
           {archivos.map((archivo, idx) => (
-            <label key={`${inputKey}-${idx}`}>
+            <label
+              key={`${inputKey}-${idx}`}
+              className={`mis-productos-fotos-slot${archivo ? ' mis-productos-fotos-slot--llena' : ''}`}
+            >
               Foto {idx + 1}
-              {idx === 0 ? ' (principal)' : ''}
+              {idx === 0 ? ' · principal' : ''}
+              <div className="mis-productos-fotos-slot-preview">
+                {previewsArchivos[idx] ? (
+                  <img src={previewsArchivos[idx]!} alt="" />
+                ) : (
+                  <span className="mis-productos-fotos-slot-vacio">+ foto</span>
+                )}
+              </div>
               <input
                 type="file"
                 accept="image/*"

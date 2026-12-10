@@ -1,7 +1,7 @@
 {
   "name": "repuestero-app",
   "private": true,
-  "version": "1.0.25",
+  "version": "1.0.29",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,8 +9,10 @@
     "android:sync": "npm run build && cap sync android",
     "android:open": "cap open android",
     "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug",
+    "android:apk:maqueta": "node scripts/apk-maqueta.mjs",
     "android:apk:release": "npm run android:sync && cd android && gradlew.bat assembleRelease",
     "android:bundle:release": "npm run android:sync && cd android && gradlew.bat bundleRelease",
+    "android:bundle:maqueta": "node scripts/aab-maqueta-release.mjs",
     "android:assets": "capacitor-assets generate --android",
     "ios:sync": "npm run build && cap sync ios",
     "ios:open": "cap open ios",
@@ -21,7 +23,10 @@
     "supabase:deploy-mecanico": "npx supabase functions deploy mecanico-virtual-obd",
     "supabase:deploy-vision": "node scripts/deploy-vision.mjs",
     "check-encoding": "node scripts/check-src-encoding.mjs",
-    "fotos:copiar": "node scripts/copiar-fotos-externas.mjs"
+    "fotos:copiar": "node scripts/copiar-fotos-externas.mjs",
+    "maqueta:env": "node scripts/gen-maqueta-env.mjs",
+    "maqueta:prepare": "node scripts/prepare-maqueta-vercel.mjs",
+    "deploy:maqueta": "node scripts/prepare-maqueta-vercel.mjs && npx vercel deploy --prod --yes"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",

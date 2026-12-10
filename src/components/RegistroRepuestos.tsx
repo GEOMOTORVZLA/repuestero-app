@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { supabase } from '../supabaseClient';
 import { useAuth } from '../contexts/AuthContext';
 import { CATEGORIAS_PRODUCTO } from '../data/categoriasProducto';
@@ -67,6 +67,29 @@ export function RegistroRepuestos({
   /** Una ranura por foto adicional (1…4); no se pisan al elegir archivo en otra ranura. */
   const [fotosExtraSlots, setFotosExtraSlots] = useState<(File | null)[]>(() => slotsArchivosExtraVacios());
   const registrandoRef = useRef(false);
+
+  const previewPrincipal = useMemo(
+    () => (fotoPrincipal ? URL.createObjectURL(fotoPrincipal) : null),
+    [fotoPrincipal]
+  );
+  const previewsExtra = useMemo(
+    () => fotosExtraSlots.map((f) => (f ? URL.createObjectURL(f) : null)),
+    [fotosExtraSlots]
+  );
+
+  useEffect(() => {
+    return () => {
+      if (previewPrincipal) URL.revokeObjectURL(previewPrincipal);
+    };
+  }, [previewPrincipal]);
+
+  useEffect(() => {
+    return () => {
+      for (const url of previewsExtra) {
+        if (url) URL.revokeObjectURL(url);
+      }
+    };
+  }, [previewsExtra]);
 
   useEffect(() => {
     if (!user) return;
@@ -478,192 +501,265 @@ export function RegistroRepuestos({
 
   return (
     <div className="registro-repuestos">
-      <h2>{esMoto ? 'Registrar producto (moto)' : 'Registrar producto'}</h2>
-      <select
-        value={categoria}
-        onChange={(e) => setCategoria(e.target.value)}
-        disabled={estado === 'registrando'}
-      >
-        <option value="">Categoría del producto</option>
-        {categoriasOpciones.map((c) => (
-          <option key={c} value={c}>
-            {c}
-          </option>
-        ))}
-      </select>
-      <input
-        type="text"
-        placeholder="Nombre del repuesto"
-        value={nombre}
-        onChange={(e) => setNombre(e.target.value.toUpperCase())}
-        disabled={estado === 'registrando'}
-        spellCheck={false}
-      />
-      <div className="registro-repuestos-codigo">
-        <label htmlFor="codigo-producto-registro">Código del producto</label>
-        <p className="registro-repuestos-codigo-ayuda">Opcional</p>
-        <input
-          id="codigo-producto-registro"
-          type="text"
-          placeholder="Ej. RPT1049-0.50"
-          value={codigo}
-          onChange={(e) => setCodigo(e.target.value.toUpperCase())}
-          disabled={estado === 'registrando'}
-          spellCheck={false}
-          autoCapitalize="characters"
-          maxLength={64}
-        />
-      </div>
-      <textarea
-        placeholder={`Descripción del producto (máx. ${LIMITE_DESCRIPCION_PRODUCTO} caracteres)`}
-        value={comentarios}
-        onChange={(e) => setComentarios(e.target.value.slice(0, LIMITE_DESCRIPCION_PRODUCTO))}
-        disabled={estado === 'registrando'}
-        rows={6}
-        className="registro-repuestos-comentarios"
-        spellCheck={false}
-      />
-      <div className="registro-repuestos-precio">
-        <div className="registro-repuestos-moneda">
-          <label>
-            <input
-              type="radio"
-              name="moneda"
-              value="BS"
-              checked={moneda === 'BS'}
-              onChange={() => setMoneda('BS')}
+      <header className="registro-repuestos-cabeza">
+        <p className="registro-repuestos-kicker">Catálogo</p>
+        <h2>{esMoto ? 'Publicar producto (moto)' : 'Publicar producto'}</h2>
+        <p className="registro-repuestos-lead">
+          Completa los datos, el inventario y las fotos. El comprador ve esta ficha en la búsqueda.
+        </p>
+      </header>
+
+      <section className="registro-repuestos-seccion" aria-labelledby="rr-datos">
+        <h3 id="rr-datos">Datos del producto</h3>
+        <div className="registro-repuestos-rejilla">
+          <div className="registro-repuestos-campo">
+            <label htmlFor="categoria-producto-registro">Categoría</label>
+            <select
+              id="categoria-producto-registro"
+              value={categoria}
+              onChange={(e) => setCategoria(e.target.value)}
               disabled={estado === 'registrando'}
-            />
-            Bolívares (Bs)
-          </label>
-          <label>
+            >
+              <option value="">Categoría del producto</option>
+              {categoriasOpciones.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="registro-repuestos-campo">
+            <label htmlFor="nombre-producto-registro">Nombre del repuesto</label>
             <input
-              type="radio"
-              name="moneda"
-              value="USD"
-              checked={moneda === 'USD'}
-              onChange={() => setMoneda('USD')}
+              id="nombre-producto-registro"
+              type="text"
+              placeholder="Nombre del repuesto"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value.toUpperCase())}
               disabled={estado === 'registrando'}
+              spellCheck={false}
             />
-            USD
-          </label>
+          </div>
+          <div className="registro-repuestos-campo registro-repuestos-codigo">
+            <label htmlFor="codigo-producto-registro">Código del producto</label>
+            <p className="registro-repuestos-codigo-ayuda">Opcional</p>
+            <input
+              id="codigo-producto-registro"
+              type="text"
+              placeholder="Ej. RPT1049-0.50"
+              value={codigo}
+              onChange={(e) => setCodigo(e.target.value.toUpperCase())}
+              disabled={estado === 'registrando'}
+              spellCheck={false}
+              autoCapitalize="characters"
+              maxLength={64}
+            />
+          </div>
+          <div className="registro-repuestos-campo registro-repuestos-campo--ancho">
+            <label htmlFor="descripcion-producto-registro">
+              Descripción (máx. {LIMITE_DESCRIPCION_PRODUCTO} caracteres)
+            </label>
+            <textarea
+              id="descripcion-producto-registro"
+              placeholder="Lo que el comprador debe confirmar"
+              value={comentarios}
+              onChange={(e) => setComentarios(e.target.value.slice(0, LIMITE_DESCRIPCION_PRODUCTO))}
+              disabled={estado === 'registrando'}
+              rows={5}
+              className="registro-repuestos-comentarios"
+              spellCheck={false}
+            />
+          </div>
         </div>
-        <input
-          type="text"
-          placeholder={`Precio (${moneda === 'BS' ? 'Bs' : 'USD'}) *`}
-          value={precio}
-          onChange={(e) => setPrecio(normalizarInputPrecio(e.target.value))}
-          disabled={estado === 'registrando'}
-        />
-      </div>
-      <div className="registro-repuestos-avisos-publicacion">
-        <label className="registro-repuestos-fotos-label" htmlFor="stock-actual-registro">
-          Cantidad disponible (opcional)
-        </label>
-        <input
-          id="stock-actual-registro"
-          type="text"
-          inputMode="numeric"
-          placeholder="Vacío = sin control · 0 = no publicar · ≥1 = unidades"
-          value={stockActualInput}
-          onChange={(e) => {
-            const v = e.target.value.replace(/[^\d]/g, '');
-            setStockActualInput(v);
-            const parsed = parseStockActualInput(v);
-            if (parsed.ok && parsed.value != null && parsed.value > 0) {
-              const auto = avisoDesdeStockActual(parsed.value);
-              setDisponibilidadAviso(auto ?? '');
-            }
-          }}
-          disabled={estado === 'registrando'}
-        />
-        <p className="registro-repuestos-fotos-peso-ayuda">
-          Opcional. Si la usas: 1 = única, 2–3 = pocas, 6+ = muchas. Con 0 el producto queda pausado y no sale al público.
-        </p>
-        <label className="registro-repuestos-fotos-label" htmlFor="disponibilidad-aviso-registro">
-          Disponibilidad en la publicación{stockActualInput.trim() ? ' (automática por cantidad)' : ' *'}
-        </label>
-        <select
-          id="disponibilidad-aviso-registro"
-          value={disponibilidadAviso}
-          onChange={(e) =>
-            setDisponibilidadAviso(
-              e.target.value === '' ? '' : (e.target.value as DisponibilidadAviso)
-            )
-          }
-          disabled={estado === 'registrando' || Boolean(stockActualInput.trim())}
-        >
-          <option value="">Elige disponibilidad</option>
-          {DISPONIBILIDAD_AVISO_OPCIONES.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <label className="registro-repuestos-oferta-check">
-          <input
-            type="checkbox"
-            checked={esOferta}
-            onChange={(e) => setEsOferta(e.target.checked)}
-            disabled={estado === 'registrando'}
-          />
-          Marcar como <strong>OFERTA</strong> (se verá titilando en la búsqueda)
-        </label>
-      </div>
-      <div className="registro-repuestos-fotos">
-        <label className="registro-repuestos-fotos-label">Subir foto *</label>
-        <p className="registro-repuestos-fotos-peso-ayuda">
-          Máximo {MAX_MB_FOTO_PRODUCTO} MB por imagen (JPG, PNG, WebP, etc.).
-        </p>
-        <input
-          type="file"
-          accept="image/*"
-          disabled={estado === 'registrando'}
-          onChange={(e) => {
-            const file = e.target.files?.[0] ?? null;
-            setFotoPrincipal(file);
-          }}
-        />
-        <span className="registro-repuestos-fotos-label">Fotos adicionales (opcionales, hasta {MAX_FOTOS_EXTRA})</span>
-        <p className="registro-repuestos-fotos-extra-ayuda">
-          Cada botón es una foto distinta; se guardan por separado y se verán todas en la ficha del producto.
-        </p>
-        <div className="registro-repuestos-fotos-extra-bloque">
-          {Array.from({ length: MAX_FOTOS_EXTRA }, (_, idx) => (
-            <div key={idx} className="registro-repuestos-fotos-extra-fila">
-              <label className="registro-repuestos-fotos-extra-etiqueta" htmlFor={`foto-extra-reg-${idx}`}>
-                Foto adicional {idx + 1}
-              </label>
+      </section>
+
+      <section className="registro-repuestos-seccion" aria-labelledby="rr-inventario">
+        <h3 id="rr-inventario">Precio e inventario</h3>
+        <div className="registro-repuestos-precio">
+          <div className="registro-repuestos-moneda" role="group" aria-label="Moneda">
+            <label>
               <input
-                id={`foto-extra-reg-${idx}`}
-                type="file"
-                accept="image/*"
+                type="radio"
+                name="moneda"
+                value="BS"
+                checked={moneda === 'BS'}
+                onChange={() => setMoneda('BS')}
                 disabled={estado === 'registrando'}
-                onChange={(e) => {
-                  const file = e.target.files?.[0] ?? null;
-                  setFotosExtraSlots((prev) => {
-                    const next = [...prev];
-                    next[idx] = file;
-                    return next;
-                  });
-                  e.target.value = '';
-                }}
               />
-              {fotosExtraSlots[idx] && (
-                <span className="registro-repuestos-fotos-extra-nombre">{fotosExtraSlots[idx]!.name}</span>
-              )}
-            </div>
-          ))}
+              Bolívares (Bs)
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="moneda"
+                value="USD"
+                checked={moneda === 'USD'}
+                onChange={() => setMoneda('USD')}
+                disabled={estado === 'registrando'}
+              />
+              USD
+            </label>
+          </div>
+          <div className="registro-repuestos-campo">
+            <label htmlFor="precio-producto-registro">Precio ({moneda === 'BS' ? 'Bs' : 'USD'}) *</label>
+            <input
+              id="precio-producto-registro"
+              type="text"
+              placeholder={`Precio (${moneda === 'BS' ? 'Bs' : 'USD'}) *`}
+              value={precio}
+              onChange={(e) => setPrecio(normalizarInputPrecio(e.target.value))}
+              disabled={estado === 'registrando'}
+            />
+          </div>
         </div>
+        <div className="registro-repuestos-avisos-publicacion">
+          <div className="registro-repuestos-campo">
+            <label className="registro-repuestos-fotos-label" htmlFor="stock-actual-registro">
+              Cantidad disponible (opcional)
+            </label>
+            <input
+              id="stock-actual-registro"
+              type="text"
+              inputMode="numeric"
+              placeholder="Vacío = sin control · 0 = no publicar · ≥1 = unidades"
+              value={stockActualInput}
+              onChange={(e) => {
+                const v = e.target.value.replace(/[^\d]/g, '');
+                setStockActualInput(v);
+                const parsed = parseStockActualInput(v);
+                if (parsed.ok && parsed.value != null && parsed.value > 0) {
+                  const auto = avisoDesdeStockActual(parsed.value);
+                  setDisponibilidadAviso(auto ?? '');
+                }
+              }}
+              disabled={estado === 'registrando'}
+            />
+            <p className="registro-repuestos-fotos-peso-ayuda">
+              Opcional. Si la usas: 1 = única, 2–3 = pocas, 6+ = muchas. Con 0 el producto queda pausado y no sale al público.
+            </p>
+          </div>
+          <div className="registro-repuestos-campo">
+            <label className="registro-repuestos-fotos-label" htmlFor="disponibilidad-aviso-registro">
+              Disponibilidad en la publicación{stockActualInput.trim() ? ' (automática por cantidad)' : ' *'}
+            </label>
+            <select
+              id="disponibilidad-aviso-registro"
+              value={disponibilidadAviso}
+              onChange={(e) =>
+                setDisponibilidadAviso(
+                  e.target.value === '' ? '' : (e.target.value as DisponibilidadAviso)
+                )
+              }
+              disabled={estado === 'registrando' || Boolean(stockActualInput.trim())}
+            >
+              <option value="">Elige disponibilidad</option>
+              {DISPONIBILIDAD_AVISO_OPCIONES.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <label className="registro-repuestos-oferta-check">
+            <input
+              type="checkbox"
+              checked={esOferta}
+              onChange={(e) => setEsOferta(e.target.checked)}
+              disabled={estado === 'registrando'}
+            />
+            <span>
+              Marcar como <strong>OFERTA</strong> (se verá titilando en la búsqueda)
+            </span>
+          </label>
+        </div>
+        <p className="registro-repuestos-pista">
+          Al publicar se confirma el stock. Si pasan 60 días sin volver a confirmarlo, la publicación se pausa sola.
+        </p>
+      </section>
+
+      <section className="registro-repuestos-seccion" aria-labelledby="rr-fotos">
+        <h3 id="rr-fotos">Fotos</h3>
+        <div className="registro-repuestos-fotos">
+          <div>
+            <label className="registro-repuestos-fotos-label" htmlFor="foto-principal-registro">
+              Foto principal *
+            </label>
+            <p className="registro-repuestos-fotos-peso-ayuda">
+              Máximo {MAX_MB_FOTO_PRODUCTO} MB por imagen (JPG, PNG, WebP, etc.).
+            </p>
+            <input
+              id="foto-principal-registro"
+              type="file"
+              accept="image/*"
+              disabled={estado === 'registrando'}
+              onChange={(e) => {
+                const file = e.target.files?.[0] ?? null;
+                setFotoPrincipal(file);
+              }}
+            />
+            {previewPrincipal && (
+              <div className="registro-repuestos-fotos-preview">
+                <img src={previewPrincipal} alt="Vista previa de la foto principal" />
+              </div>
+            )}
+          </div>
+          <div>
+            <span className="registro-repuestos-fotos-label">
+              Fotos adicionales (opcionales, hasta {MAX_FOTOS_EXTRA})
+            </span>
+            <p className="registro-repuestos-fotos-extra-ayuda">
+              Cada ranura es una foto distinta; se guardan por separado y se verán todas en la ficha del producto.
+            </p>
+            <div className="registro-repuestos-fotos-extra-bloque">
+              {Array.from({ length: MAX_FOTOS_EXTRA }, (_, idx) => (
+                <div key={idx} className="registro-repuestos-fotos-extra-fila">
+                  <label className="registro-repuestos-fotos-extra-etiqueta" htmlFor={`foto-extra-reg-${idx}`}>
+                    Foto adicional {idx + 1}
+                  </label>
+                  <input
+                    id={`foto-extra-reg-${idx}`}
+                    type="file"
+                    accept="image/*"
+                    disabled={estado === 'registrando'}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0] ?? null;
+                      setFotosExtraSlots((prev) => {
+                        const next = [...prev];
+                        next[idx] = file;
+                        return next;
+                      });
+                      e.target.value = '';
+                    }}
+                  />
+                  {previewsExtra[idx] ? (
+                    <img
+                      className="registro-repuestos-fotos-extra-thumb"
+                      src={previewsExtra[idx]!}
+                      alt={`Vista previa foto adicional ${idx + 1}`}
+                    />
+                  ) : (
+                    <span className="registro-repuestos-fotos-extra-sin">Sin foto</span>
+                  )}
+                  {fotosExtraSlots[idx] && (
+                    <span className="registro-repuestos-fotos-extra-nombre">{fotosExtraSlots[idx]!.name}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="registro-repuestos-acciones">
+        <button
+          type="button"
+          className="btn-registrar"
+          onClick={registrarRepuesto}
+          disabled={estado === 'registrando' || !nombre.trim() || !precio.trim()}
+        >
+          {estado === 'registrando' ? 'Publicando…' : 'Publicar producto'}
+        </button>
       </div>
-      <button
-        type="button"
-        className="btn-registrar"
-        onClick={registrarRepuesto}
-        disabled={estado === 'registrando' || !nombre.trim() || !precio.trim()}
-      >
-        {estado === 'registrando' ? 'Registrando...' : 'Registrar producto'}
-      </button>
       {mensaje && (
         <p className={`mensaje ${estado === 'error' ? 'error' : estado === 'ok' ? 'ok' : ''}`}>
           {mensaje}

@@ -15,8 +15,11 @@ export function SelectorTipoRegistro({ onSeleccionar, onVolver, onIrALogin }: Se
         <button type="button" className="selector-registro-volver" onClick={onVolver}>
           ← Volver
         </button>
+        <p className="selector-registro-kicker">Registro</p>
         <h2 className="selector-registro-titulo">Crear cuenta</h2>
-        <p className="selector-registro-subtitulo">Elige el tipo de cuenta que deseas registrar</p>
+        <p className="selector-registro-subtitulo">
+          Elige el tipo de cuenta. Quien busca un repuesto no necesita registrarse.
+        </p>
         <div className="selector-registro-opciones">
           <button
             type="button"
@@ -31,7 +34,7 @@ export function SelectorTipoRegistro({ onSeleccionar, onVolver, onIrALogin }: Se
             className="selector-registro-opcion"
             onClick={() => onSeleccionar('taller')}
           >
-            <span className="selector-registro-nombre">Talleres</span>
+            <span className="selector-registro-nombre">Taller</span>
             <span className="selector-registro-desc">Servicios automotrices</span>
           </button>
           <button
@@ -39,7 +42,7 @@ export function SelectorTipoRegistro({ onSeleccionar, onVolver, onIrALogin }: Se
             className="selector-registro-opcion"
             onClick={() => onSeleccionar('grua')}
           >
-            <span className="selector-registro-nombre">Grúas</span>
+            <span className="selector-registro-nombre">Grúa</span>
             <span className="selector-registro-desc">Emergencias y auxilio vial</span>
           </button>
         </div>

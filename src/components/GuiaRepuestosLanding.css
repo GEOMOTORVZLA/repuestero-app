@@ -54,7 +54,7 @@
 .guia-repuestos-btn {
   border: none;
   border-radius: 8px;
-  background: #1e3a5f;
+  background: #163a66;
   color: #fff;
   font-weight: 600;
   padding: 0.62rem 1.15rem;
@@ -70,7 +70,7 @@
   margin: 0.55rem 0 0.85rem;
   font-size: 1.045rem;
   font-weight: 700;
-  color: #1e3a5f;
+  color: #163a66;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -89,7 +89,7 @@
 .guia-repuestos-chip {
   border: 1px solid #cbd5e1;
   background: #fff;
-  color: #1e3a5f;
+  color: #163a66;
   border-radius: 999px;
   padding: 0.38rem 0.75rem;
   font-size: 0.82rem;
@@ -98,8 +98,8 @@
 
 .guia-repuestos-chip:hover,
 .guia-repuestos-chip--activo {
-  background: #1e3a5f;
-  border-color: #1e3a5f;
+  background: #163a66;
+  border-color: #163a66;
   color: #fff;
 }
 
@@ -139,63 +139,86 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto 1.5rem;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
-.guia-repuestos-cta-nota {
-  margin: 0.4rem 0 0;
-  width: 100%;
-  max-width: 40rem;
-  text-align: center;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  font-weight: 400;
-  color: #64748b;
+.guia-repuestos-banda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 1.25rem 1.25rem;
+  border-radius: 16px;
+  background: #163a66;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(16, 32, 58, 0.16);
+}
+
+.guia-repuestos-banda-texto {
+  min-width: 0;
+  flex: 1;
+}
+
+.guia-repuestos-banda-titulo {
+  margin: 0 0 0.4rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.guia-repuestos-banda-nota {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .guia-repuestos-cta-btn {
-  display: block;
-  width: 100%;
-  max-width: 40rem;
-  min-width: 0;
-  box-sizing: border-box;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  background: #e5e7eb;
-  color: #111827;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #e36b1e;
+  color: #fff;
   font-weight: 700;
   font-size: 0.92rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   text-align: center;
-  white-space: normal;
-  line-height: 1.3;
-  padding: 0.95rem 1rem;
+  white-space: nowrap;
+  line-height: 1.2;
+  padding: 0.85rem 1.2rem;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .guia-repuestos-cta-btn:hover,
 .guia-repuestos-cta-btn:focus-visible {
-  background: #d1d5db;
-  border-color: #9ca3af;
+  background: #c25612;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 720px) {
+  .guia-repuestos-banda {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.1rem 1rem;
+  }
+
   .guia-repuestos-cta-btn {
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
-    padding: 0.85rem 0.7rem;
+    width: 100%;
+    white-space: normal;
   }
 }
-.guia-repuestos-overlay { position: fixed; inset: 0; z-index: 960; background: #f8fafc; display: flex; justify-content: center; align-items: stretch; padding: 0; overflow: hidden; overscroll-behavior: none; }
-.guia-repuestos-overlay-panel { background: #f8fafc; width: min(1100px, 100%); height: 100%; max-height: 100%; overflow: hidden; border-radius: 0; display: flex; flex-direction: column; }
-.guia-repuestos-overlay-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; background: #1e3a5f; color: #fff; }
-.guia-repuestos-overlay-titulo { margin: 0; flex: 1; font-size: 0.95rem; letter-spacing: 0.05em; }
-.guia-repuestos-overlay-cerrar { border: 1px solid rgba(255,255,255,0.45); background: #fff; color: #1e3a5f; font-size: 0.82rem; font-weight: 700; line-height: 1.2; cursor: pointer; padding: 0.4rem 0.75rem; border-radius: 8px; white-space: nowrap; }
+
+.guia-repuestos-overlay { position: fixed; inset: 0; z-index: 960; background: rgba(8, 18, 34, 0.55); display: flex; justify-content: center; align-items: stretch; padding: 0; overflow: hidden; overscroll-behavior: none; }
+.guia-repuestos-overlay-panel { background: #f4f7fb; width: min(1100px, 100%); height: 100%; max-height: 100%; overflow: hidden; border-radius: 0; display: flex; flex-direction: column; box-shadow: 0 18px 48px rgba(8, 18, 34, 0.28); }
+.guia-repuestos-overlay-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; background: #163a66; color: #fff; }
+.guia-repuestos-overlay-titulo { margin: 0; flex: 1; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.guia-repuestos-overlay-cerrar { border: 1px solid rgba(255,255,255,0.45); background: #fff; color: #163a66; font-size: 0.82rem; font-weight: 700; line-height: 1.2; cursor: pointer; padding: 0.45rem 0.85rem; border-radius: 999px; white-space: nowrap; }
 .guia-repuestos-overlay-body { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1rem 1rem 1.5rem; flex: 1; min-height: 0; }
 @media (min-width: 900px) { .guia-repuestos-overlay { padding: 0; } .guia-repuestos-overlay-body { padding: 1.25rem 1.5rem 1.75rem; } }
 
@@ -211,11 +234,12 @@
 }
 .guia-mini {
   display: flex;
-  align-items: stretch;
-  gap: 0.2rem;
+  align-items: center;
+  gap: 0.35rem;
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
+  padding-right: 0.45rem;
   overflow: hidden;
 }
 .guia-mini-cuerpo {
@@ -243,15 +267,44 @@
 .guia-mini-precio {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #1e3a5f;
+  color: #163a66;
 }
 .guia-mini-compartir {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 2.5rem;
-  border: none;
-  background: #f1f5f9;
-  color: #1e3a5f;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid #1da851;
+  background: #25d366;
+  color: #fff;
   cursor: pointer;
+  box-shadow: 0 1px 3px rgba(18, 140, 126, 0.35);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+
+.guia-mini-compartir:hover {
+  background: #20bd5a;
+  border-color: #128c7e;
+  box-shadow: 0 2px 8px rgba(18, 140, 126, 0.45);
+}
+
+.guia-mini-compartir:focus-visible {
+  outline: 2px solid #128c7e;
+  outline-offset: 2px;
+}
+
+.guia-mini-compartir:active {
+  transform: scale(0.96);
+}
+
+.guia-mini-compartir svg {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
 }
 .guia-repuestos-ficha-overlay {
   position: fixed;
@@ -280,7 +333,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 0.85rem;
-  background: #1e3a5f;
+  background: #163a66;
   color: #fff;
   position: sticky;
   top: 0;
@@ -312,7 +365,7 @@
   border: none;
   border-radius: 8px;
   background: #fff;
-  color: #1e3a5f;
+  color: #163a66;
   font-weight: 700;
   font-size: 0.9rem;
   padding: 0.55rem 0.85rem;
@@ -326,7 +379,7 @@
 .guia-repuestos-volver--abajo {
   margin-top: 0.85rem;
   text-align: center;
-  background: #1e3a5f;
+  background: #163a66;
   color: #fff;
 }
 .guia-repuestos-volver--abajo:hover {
@@ -344,7 +397,7 @@
   width: auto;
   flex-shrink: 0;
   background: #fff;
-  color: #1e3a5f;
+  color: #163a66;
   text-align: center;
   padding: 0.45rem 0.75rem;
   font-size: 0.82rem;
@@ -376,26 +429,34 @@
 .guia-top15-celda {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.45rem;
   min-width: 0;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid #d5deea;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(16, 32, 58, 0.05);
 }
 .guia-top15-tipo {
   border: none;
   background: transparent;
   padding: 0;
   text-align: left;
-  font-size: 0.78rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: #1e3a5f;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #163a66;
   cursor: pointer;
 }
-.guia-top15-tipo--activo { color: #0f172a; text-decoration: underline; }
+.guia-top15-tipo--activo { color: #c25612; text-decoration: underline; }
 .guia-top15-vacio {
   margin: 0;
   padding: 0.65rem 0.7rem;
   font-size: 0.8rem;
   color: #64748b;
-  background: #fff;
+  background: #f7f9fc;
   border: 1px dashed #cbd5e1;
   border-radius: 8px;
 }

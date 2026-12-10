@@ -1,60 +1,202 @@
 .perfil-taller {
-  padding: 0;
+  --pt-azul: #163a66;
+  --pt-ambar: #e36b1e;
+  --pt-ambar-oscuro: #c25612;
+  --pt-suave: #526277;
+  --pt-linea: #e2e8f0;
+  --pt-fondo: #f7f9fc;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0.25rem 0 1.5rem;
+  color: #122033;
+  font-family: 'Outfit', system-ui, sans-serif;
+  text-align: left;
+}
+
+.perfil-taller-cabeza {
+  margin-bottom: 1.15rem;
+}
+
+.perfil-taller-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pt-ambar-oscuro);
 }
 
 .perfil-taller-titulo {
   margin: 0 0 0.35rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #2d3748;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--pt-azul);
 }
 
 .perfil-taller-subtitulo {
-  margin: 0 0 1rem;
-  font-size: 0.9rem;
-  color: #718096;
-  line-height: 1.4;
+  margin: 0;
+  max-width: 40rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--pt-suave);
 }
 
 .perfil-taller-form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+.perfil-taller-seccion {
+  margin: 0;
+  padding: 1rem 1.05rem 1.1rem;
+  background: #fff;
+  border: 1px solid var(--pt-linea);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(16, 32, 58, 0.04);
+}
+
+.perfil-taller-seccion--lectura {
+  background: var(--pt-fondo);
+}
+
+.perfil-taller-seccion-titulo {
+  margin: 0 0 0.85rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--pt-azul);
+}
+
+.perfil-taller-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 1rem;
+}
+
+.perfil-taller-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.perfil-taller-campo-full,
+.perfil-usuario-campo-full {
+  grid-column: 1 / -1;
 }
 
 .perfil-taller-campo label {
   display: block;
-  margin-bottom: 0.35rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #2d3748;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pt-azul);
 }
 
 .perfil-taller-hint {
-  margin: 0 0 0.5rem;
-  font-size: 0.8rem;
-  color: #718096;
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--pt-suave);
+}
+
+.perfil-taller-hint--despues {
+  margin-top: 0.85rem;
+}
+
+.perfil-taller-campo--despues {
+  margin-top: 0.85rem;
+}
+
+.perfil-taller-campo input:not([type='checkbox']):not([type='radio']),
+.perfil-taller-campo select,
+.perfil-taller-textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  border: 1px solid #d5deea;
+  border-radius: 12px;
+  background: #fff;
+  color: #122033;
+  font-family: inherit;
+}
+
+.perfil-taller-campo input:not([type='checkbox']):not([type='radio']):focus,
+.perfil-taller-campo select:focus,
+.perfil-taller-textarea:focus {
+  outline: none;
+  border-color: var(--pt-azul);
+  box-shadow: 0 0 0 3px rgba(22, 58, 102, 0.12);
+}
+
+.perfil-taller-input-sololectura {
+  background: var(--pt-fondo) !important;
+  color: var(--pt-suave);
+}
+
+.perfil-taller-campo input:disabled,
+.perfil-taller-campo select:disabled,
+.perfil-taller-textarea:disabled {
+  background: var(--pt-fondo);
+  color: var(--pt-suave);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.perfil-taller-textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.perfil-taller-valor-solo {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #122033;
+  padding: 0.35rem 0;
+}
+
+.perfil-taller-radio-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
 }
 
 .perfil-taller-check-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.55rem 0.85rem;
 }
 
 .perfil-taller-check {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  color: #4a5568;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--pt-linea);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2a3b52;
   cursor: pointer;
 }
 
 .perfil-taller-check input {
   width: 1rem;
   height: 1rem;
-  accent-color: #1e3a5f;
+  accent-color: var(--pt-azul);
+  margin: 0;
 }
 
 .perfil-taller-mensaje {
@@ -63,7 +205,7 @@
 }
 
 .perfil-taller-mensaje--muted {
-  color: #718096;
+  color: var(--pt-suave);
 }
 
 .perfil-taller-mensaje.ok {
@@ -77,18 +219,24 @@
 .perfil-taller-botones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  margin-top: 0.15rem;
 }
 
 .perfil-taller-btn {
-  padding: 0.55rem 1.1rem;
+  padding: 0.75rem 1.2rem;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
+  font-family: inherit;
   color: #fff;
-  background: #1e3a5f;
+  background: var(--pt-ambar);
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
+}
+
+.perfil-taller-btn:hover:not(:disabled) {
+  background: var(--pt-ambar-oscuro);
 }
 
 .perfil-taller-btn:disabled {
@@ -97,25 +245,26 @@
 }
 
 .perfil-taller-btn-sec {
-  padding: 0.55rem 1.1rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #2c5282;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--pt-azul);
   background: #fff;
-  border: 1px solid #cbd5e0;
-  border-radius: 6px;
+  border: 1px solid #d5deea;
+  border-radius: 999px;
   cursor: pointer;
 }
 
 .perfil-taller-btn-sec:hover:not(:disabled) {
-  background: #edf2f7;
+  background: var(--pt-fondo);
 }
 
 .perfil-taller-moderacion {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1rem;
   padding: 0.9rem 1rem;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  border: 1px solid var(--pt-linea);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -147,100 +296,46 @@
   color: #742a2a;
 }
 
-.perfil-taller-seccion {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #edf2f7;
-}
-
-.perfil-taller-seccion:last-of-type {
-  border-bottom: none;
-}
-
-.perfil-taller-seccion--lectura {
-  padding-bottom: 0;
-}
-
-.perfil-taller-seccion-titulo {
-  margin: 0 0 0.65rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #2d3748;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.perfil-taller-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.85rem 1rem;
-}
-
-.perfil-taller-campo-full,
-.perfil-usuario-campo-full {
-  grid-column: 1 / -1;
-}
-
-.perfil-taller-campo input:not([type='checkbox']):not([type='radio']),
-.perfil-taller-campo select,
-.perfil-taller-textarea {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 0.55rem 0.65rem;
-  font-size: 0.9rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  background: #fff;
-}
-
-.perfil-taller-input-sololectura {
-  background: #f7fafc !important;
-  color: #4a5568;
-}
-
-.perfil-taller-campo input:disabled,
-.perfil-taller-campo select:disabled,
-.perfil-taller-textarea:disabled {
-  background: #f7fafc;
-  color: #4a5568;
-  cursor: not-allowed;
-  opacity: 1;
-}
-
-.perfil-taller-textarea {
-  min-height: 5rem;
-  resize: vertical;
-  font-family: inherit;
-}
-
-.perfil-taller-valor-solo {
-  margin: 0;
-  font-size: 0.95rem;
-  color: #2d3748;
-  padding: 0.35rem 0;
-}
-
-.perfil-taller-radio-fila {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-}
-
 .perfil-taller-dl {
   margin: 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.35rem 1.25rem;
+  gap: 0.4rem 1.25rem;
   font-size: 0.9rem;
 }
 
 .perfil-taller-dl dt {
   margin: 0;
-  font-weight: 600;
-  color: #718096;
+  font-weight: 700;
+  color: var(--pt-suave);
 }
 
 .perfil-taller-dl dd {
   margin: 0;
-  color: #2d3748;
+  color: #122033;
+}
+
+@media (max-width: 720px) {
+  .perfil-taller-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-taller-seccion {
+    padding: 0.9rem 0.85rem 1rem;
+    border-radius: 14px;
+  }
+
+  .perfil-taller-botones {
+    flex-direction: column;
+  }
+
+  .perfil-taller-btn,
+  .perfil-taller-btn-sec {
+    width: 100%;
+  }
+
+  .perfil-taller-campo input:not([type='checkbox']):not([type='radio']),
+  .perfil-taller-campo select {
+    font-size: 16px;
+  }
 }

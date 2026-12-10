@@ -359,11 +359,22 @@ export function PerfilUsuario() {
   }
 
   if (cargando && !tienda) {
-    return <p className="perfil-usuario-mensaje">Cargando tu perfil…</p>;
+    return (
+      <div className="perfil-usuario">
+        <p className="perfil-usuario-mensaje">Cargando tu perfil…</p>
+      </div>
+    );
   }
 
   return (
     <div className="perfil-usuario">
+      <header className="perfil-usuario-cabeza">
+        <p className="perfil-usuario-kicker">Cuenta</p>
+        <p className="perfil-usuario-lead">
+          Nombre comercial, teléfonos, RIF y el pin del mapa. El comprador ve estos datos al contactarte.
+        </p>
+      </header>
+
       {tienda ? (
         <EstadoCuentaNegocioBanner
           etiqueta="Vendedor / tienda"
@@ -375,12 +386,15 @@ export function PerfilUsuario() {
           })}
         />
       ) : null}
-      <section className="perfil-usuario-seccion">
-        <h3 className="perfil-usuario-titulo">Datos de acceso</h3>
+
+      <section className="perfil-usuario-seccion" aria-labelledby="pu-acceso">
+        <h3 id="pu-acceso" className="perfil-usuario-titulo">
+          Datos de acceso
+        </h3>
         <div className="perfil-usuario-grid">
           <div className="perfil-usuario-campo">
-            <label>Correo de acceso</label>
-            <input type="email" value={user.email ?? ''} disabled />
+            <label htmlFor="pu-correo">Correo de acceso</label>
+            <input id="pu-correo" type="email" value={user.email ?? ''} disabled />
           </div>
         </div>
         <CambiarCorreoAcceso />
@@ -393,246 +407,273 @@ export function PerfilUsuario() {
       )}
 
       {!(esCuentaRegistradaComoTaller(user) && !tienda) && (
-        <section className="perfil-usuario-seccion">
-        <h3 className="perfil-usuario-titulo">Resumen del registro del vendedor</h3>
-        {mensaje && (
-          <p
-            className={`perfil-usuario-mensaje ${
-              estado === 'error' ? 'error' : estado === 'ok' ? 'ok' : ''
-            }`}
-          >
-            {mensaje}
-          </p>
-        )}
-        {tienda ? (
-          <form onSubmit={guardarPerfil} className="perfil-usuario-form">
-            <div className="perfil-usuario-grid">
-              <div className="perfil-usuario-campo">
-                <label>Nombre jurídico</label>
-                <input
-                  type="text"
-                  value={tienda.nombre ?? ''}
-                  onChange={(e) =>
-                    setTienda({ ...tienda, nombre: e.target.value })
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                />
-              </div>
-              <div className="perfil-usuario-campo">
-                <label>Nombre comercial</label>
-                <input
-                  type="text"
-                  value={tienda.nombre_comercial ?? ''}
-                  onChange={(e) =>
-                    setTienda({ ...tienda, nombre_comercial: e.target.value })
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                />
-              </div>
-              <div className="perfil-usuario-campo">
-                <label>RIF</label>
-                <input
-                  type="text"
-                  value={tienda.rif ?? ''}
-                  onChange={(e) =>
-                    setTienda({ ...tienda, rif: e.target.value })
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                />
-              </div>
-              <div className="perfil-usuario-campo">
-                <label>Teléfono 1</label>
-                <input
-                  type="tel"
-                  inputMode="tel"
-                  value={tienda.telefono ?? tienda.telefono_whatsapp ?? ''}
-                  onChange={(e) =>
-                    setTienda((prev) =>
-                      prev
-                        ? {
-                            ...prev,
-                            telefono: e.target.value,
-                          }
-                        : prev
-                    )
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                />
-              </div>
-              {([2, 3, 4] as const).map((n) => {
-                const clave = `telefono_${n}` as 'telefono_2' | 'telefono_3' | 'telefono_4';
-                return (
-                  <div className="perfil-usuario-campo perfil-usuario-campo-full" key={clave}>
-                    <label>{`Teléfono ${n}`}</label>
+        <section className="perfil-usuario-seccion" aria-labelledby="pu-tienda">
+          <h3 id="pu-tienda" className="perfil-usuario-titulo">
+            Datos de la tienda
+          </h3>
+          {mensaje && (
+            <p
+              className={`perfil-usuario-mensaje ${
+                estado === 'error' ? 'error' : estado === 'ok' ? 'ok' : ''
+              }`}
+            >
+              {mensaje}
+            </p>
+          )}
+          {tienda ? (
+            <form onSubmit={guardarPerfil} className="perfil-usuario-form">
+              <div className="perfil-usuario-bloque">
+                <p className="perfil-usuario-bloque-titulo">Identificación</p>
+                <div className="perfil-usuario-grid">
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-nombre">Nombre jurídico</label>
                     <input
-                      type="tel"
-                      inputMode="tel"
-                      value={tienda[clave] ?? ''}
-                      onChange={(e) =>
-                        setTienda((prev) => (prev ? { ...prev, [clave]: e.target.value } : prev))
-                      }
+                      id="pu-nombre"
+                      type="text"
+                      value={tienda.nombre ?? ''}
+                      onChange={(e) => setTienda({ ...tienda, nombre: e.target.value })}
                       disabled={!editando || estado === 'guardando'}
-                      placeholder="Opcional"
                     />
                   </div>
-                );
-              })}
-              <div className="perfil-usuario-campo">
-                <label>Estado</label>
-                <select
-                  value={tienda.estado ?? ''}
-                  onChange={(e) =>
-                    setTienda({
-                      ...tienda,
-                      estado: e.target.value || null,
-                      ciudad: '',
-                    })
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                >
-                  <option value="">Selecciona el estado</option>
-                  {ESTADOS_VENEZUELA.map((e) => (
-                    <option key={e} value={e}>
-                      {e}
-                    </option>
-                  ))}
-                </select>
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-nombre-com">Nombre comercial</label>
+                    <input
+                      id="pu-nombre-com"
+                      type="text"
+                      value={tienda.nombre_comercial ?? ''}
+                      onChange={(e) =>
+                        setTienda({ ...tienda, nombre_comercial: e.target.value })
+                      }
+                      disabled={!editando || estado === 'guardando'}
+                    />
+                  </div>
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-rif">RIF</label>
+                    <input
+                      id="pu-rif"
+                      type="text"
+                      value={tienda.rif ?? ''}
+                      onChange={(e) => setTienda({ ...tienda, rif: e.target.value })}
+                      disabled={!editando || estado === 'guardando'}
+                    />
+                  </div>
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-tel">Teléfono 1</label>
+                    <input
+                      id="pu-tel"
+                      type="tel"
+                      inputMode="tel"
+                      value={tienda.telefono ?? tienda.telefono_whatsapp ?? ''}
+                      onChange={(e) =>
+                        setTienda((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                telefono: e.target.value,
+                              }
+                            : prev
+                        )
+                      }
+                      disabled={!editando || estado === 'guardando'}
+                    />
+                  </div>
+                  {([2, 3, 4] as const).map((n) => {
+                    const clave = `telefono_${n}` as 'telefono_2' | 'telefono_3' | 'telefono_4';
+                    return (
+                      <div className="perfil-usuario-campo" key={clave}>
+                        <label htmlFor={`pu-tel-${n}`}>{`Teléfono ${n}`}</label>
+                        <input
+                          id={`pu-tel-${n}`}
+                          type="tel"
+                          inputMode="tel"
+                          value={tienda[clave] ?? ''}
+                          onChange={(e) =>
+                            setTienda((prev) =>
+                              prev ? { ...prev, [clave]: e.target.value } : prev
+                            )
+                          }
+                          disabled={!editando || estado === 'guardando'}
+                          placeholder="Opcional"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="perfil-usuario-campo">
-                <label>Ciudad / Municipio</label>
-                <select
-                  value={tienda.ciudad ?? ''}
-                  onChange={(e) =>
-                    setTienda({
-                      ...tienda,
-                      ciudad: e.target.value || null,
-                    })
-                  }
-                  disabled={!editando || estado === 'guardando' || !tienda.estado}
-                >
-                  <option value="">Selecciona ciudad o municipio</option>
-                  {(tienda.estado ? getCiudadesPorEstado(tienda.estado) : []).map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="perfil-usuario-campo">
-                <label>Latitud</label>
-                <input
-                  type="text"
-                  value={tienda.latitud != null ? String(tienda.latitud) : ''}
-                  onChange={(e) =>
-                    setTienda({ ...tienda, latitud: parseCoord(e.target.value) })
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                />
-              </div>
-              <div className="perfil-usuario-campo">
-                <label>Longitud</label>
-                <input
-                  type="text"
-                  value={tienda.longitud != null ? String(tienda.longitud) : ''}
-                  onChange={(e) =>
-                    setTienda({ ...tienda, longitud: parseCoord(e.target.value) })
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                />
-              </div>
-              <div className="perfil-usuario-campo perfil-usuario-campo-full">
-                <label>Métodos de pago (separados por coma)</label>
-                <input
-                  type="text"
-                  value={(tienda.metodos_pago ?? []).join(', ')}
-                  onChange={(e) =>
-                    setTienda({
-                      ...tienda,
-                      metodos_pago: e.target.value
-                        .split(',')
-                        .map((x) => x.trim())
-                        .filter(Boolean),
-                    })
-                  }
-                  disabled={!editando || estado === 'guardando'}
-                />
-              </div>
-            </div>
-            {mensaje && (
-              <p
-                className={`perfil-usuario-mensaje ${
-                  estado === 'error' ? 'error' : estado === 'ok' ? 'ok' : ''
-                }`}
-              >
-                {mensaje}
-              </p>
-            )}
-            {!editando ? (
-              <button
-                type="button"
-                className="perfil-usuario-boton-secundario"
-                onClick={() => {
-                  setTiendaSnapshot(
-                    tienda
-                      ? {
+
+              <div className="perfil-usuario-bloque">
+                <p className="perfil-usuario-bloque-titulo">Ubicación y mapa</p>
+                <div className="perfil-usuario-grid">
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-estado">Estado</label>
+                    <select
+                      id="pu-estado"
+                      value={tienda.estado ?? ''}
+                      onChange={(e) =>
+                        setTienda({
                           ...tienda,
-                          metodos_pago: Array.isArray(tienda.metodos_pago)
-                            ? [...tienda.metodos_pago]
-                            : tienda.metodos_pago,
-                        }
-                      : null
-                  );
-                  setEstado('idle');
-                  setMensaje('');
-                  setEditando(true);
-                }}
-                disabled={estado === 'guardando'}
-              >
-                Editar perfil
-              </button>
-            ) : (
-              <div className="perfil-usuario-botones-editar">
-                <button
-                  type="submit"
-                  className="perfil-usuario-boton"
-                  disabled={estado === 'guardando'}
+                          estado: e.target.value || null,
+                          ciudad: '',
+                        })
+                      }
+                      disabled={!editando || estado === 'guardando'}
+                    >
+                      <option value="">Selecciona el estado</option>
+                      {ESTADOS_VENEZUELA.map((e) => (
+                        <option key={e} value={e}>
+                          {e}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-ciudad">Ciudad / Municipio</label>
+                    <select
+                      id="pu-ciudad"
+                      value={tienda.ciudad ?? ''}
+                      onChange={(e) =>
+                        setTienda({
+                          ...tienda,
+                          ciudad: e.target.value || null,
+                        })
+                      }
+                      disabled={!editando || estado === 'guardando' || !tienda.estado}
+                    >
+                      <option value="">Selecciona ciudad o municipio</option>
+                      {(tienda.estado ? getCiudadesPorEstado(tienda.estado) : []).map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-lat">Latitud</label>
+                    <input
+                      id="pu-lat"
+                      type="text"
+                      value={tienda.latitud != null ? String(tienda.latitud) : ''}
+                      onChange={(e) =>
+                        setTienda({ ...tienda, latitud: parseCoord(e.target.value) })
+                      }
+                      disabled={!editando || estado === 'guardando'}
+                    />
+                  </div>
+                  <div className="perfil-usuario-campo">
+                    <label htmlFor="pu-lng">Longitud</label>
+                    <input
+                      id="pu-lng"
+                      type="text"
+                      value={tienda.longitud != null ? String(tienda.longitud) : ''}
+                      onChange={(e) =>
+                        setTienda({ ...tienda, longitud: parseCoord(e.target.value) })
+                      }
+                      disabled={!editando || estado === 'guardando'}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="perfil-usuario-bloque">
+                <p className="perfil-usuario-bloque-titulo">Formas de pago</p>
+                <div className="perfil-usuario-grid">
+                  <div className="perfil-usuario-campo perfil-usuario-campo-full">
+                    <label htmlFor="pu-pagos">Métodos de pago (separados por coma)</label>
+                    <input
+                      id="pu-pagos"
+                      type="text"
+                      value={(tienda.metodos_pago ?? []).join(', ')}
+                      onChange={(e) =>
+                        setTienda({
+                          ...tienda,
+                          metodos_pago: e.target.value
+                            .split(',')
+                            .map((x) => x.trim())
+                            .filter(Boolean),
+                        })
+                      }
+                      disabled={!editando || estado === 'guardando'}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {mensaje && (
+                <p
+                  className={`perfil-usuario-mensaje ${
+                    estado === 'error' ? 'error' : estado === 'ok' ? 'ok' : ''
+                  }`}
                 >
-                  {estado === 'guardando' ? 'Guardando...' : 'Guardar cambios'}
-                </button>
+                  {mensaje}
+                </p>
+              )}
+              {!editando ? (
                 <button
                   type="button"
-                  className="btn-cancelar-editar"
+                  className="perfil-usuario-boton-secundario"
                   onClick={() => {
-                    setEditando(false);
+                    setTiendaSnapshot(
+                      tienda
+                        ? {
+                            ...tienda,
+                            metodos_pago: Array.isArray(tienda.metodos_pago)
+                              ? [...tienda.metodos_pago]
+                              : tienda.metodos_pago,
+                          }
+                        : null
+                    );
                     setEstado('idle');
                     setMensaje('');
-                    if (tiendaSnapshot) setTienda(tiendaSnapshot);
-                    setTiendaSnapshot(null);
+                    setEditando(true);
                   }}
                   disabled={estado === 'guardando'}
                 >
-                  Cancelar
+                  Editar perfil
                 </button>
-              </div>
-            )}
-          </form>
-        ) : (
-          <>
+              ) : (
+                <div className="perfil-usuario-botones-editar">
+                  <button
+                    type="submit"
+                    className="perfil-usuario-boton"
+                    disabled={estado === 'guardando'}
+                  >
+                    {estado === 'guardando' ? 'Guardando…' : 'Guardar perfil'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-cancelar-editar"
+                    onClick={() => {
+                      setEditando(false);
+                      setEstado('idle');
+                      setMensaje('');
+                      if (tiendaSnapshot) setTienda(tiendaSnapshot);
+                      setTiendaSnapshot(null);
+                    }}
+                    disabled={estado === 'guardando'}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              )}
+            </form>
+          ) : (
             <p className="perfil-usuario-mensaje">
               {mensaje || 'No se encontró una tienda registrada para este usuario.'}
             </p>
-          </>
-        )}
+          )}
         </section>
       )}
 
-      <section className="perfil-usuario-seccion">
-        <h3 className="perfil-usuario-titulo">Cambiar contraseña</h3>
+      <section className="perfil-usuario-seccion" aria-labelledby="pu-pass">
+        <h3 id="pu-pass" className="perfil-usuario-titulo">
+          Cambiar contraseña
+        </h3>
         <form onSubmit={guardarPassword} className="perfil-usuario-form">
           <div className="perfil-usuario-grid">
             <div className="perfil-usuario-campo">
-              <label>Nueva contraseña</label>
+              <label htmlFor="pu-pass-nueva">Nueva contraseña</label>
               <input
+                id="pu-pass-nueva"
                 type="password"
                 value={passwordNueva}
                 onChange={(e) => setPasswordNueva(e.target.value)}
@@ -640,8 +681,9 @@ export function PerfilUsuario() {
               />
             </div>
             <div className="perfil-usuario-campo">
-              <label>Confirmar contraseña</label>
+              <label htmlFor="pu-pass-confirm">Confirmar contraseña</label>
               <input
+                id="pu-pass-confirm"
                 type="password"
                 value={passwordConfirm}
                 onChange={(e) => setPasswordConfirm(e.target.value)}
@@ -660,12 +702,10 @@ export function PerfilUsuario() {
           )}
           <button
             type="submit"
-            className="perfil-usuario-boton-secundario"
+            className="perfil-usuario-boton"
             disabled={estadoPassword === 'guardando'}
           >
-            {estadoPassword === 'guardando'
-              ? 'Actualizando...'
-              : 'Actualizar contraseña'}
+            {estadoPassword === 'guardando' ? 'Actualizando…' : 'Actualizar contraseña'}
           </button>
         </form>
       </section>

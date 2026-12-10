@@ -62,6 +62,20 @@ function AppShell() {
     if (!user) setMostrarPanel(false);
   }, [user]);
 
+  /** Login desde maqueta (?panel=1#access_token=…): abrir panel al tener sesión. */
+  useEffect(() => {
+    if (loading || !user) return;
+    const params = new URLSearchParams(location.search);
+    if (params.get('panel') !== '1') return;
+    setMostrarPanel(true);
+    params.delete('panel');
+    const search = params.toString();
+    navigate(
+      { pathname: location.pathname, search: search ? `?${search}` : '', hash: '' },
+      { replace: true }
+    );
+  }, [loading, user, location.pathname, location.search, navigate]);
+
   useEffect(() => {
     if (loading || user) return;
     const flash = leerYConsumirMensajeAuthFlash();
